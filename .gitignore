@@ -6,6 +6,7 @@ venv/
 android-app/
 pyss-yayin/
 Pyss-Android.apk
+Pyss-Android-*.apk
 data/ilerleme.json
 data/profiles/
 data/.gitkeep

@@ -310,6 +310,7 @@ function mobilMenuyuDegistir() {
   if (window.innerWidth <= 820) {
     const acik = el.sidebar?.classList.toggle("mobile-open");
     el.mobileBackdrop?.classList.toggle("hidden", !acik);
+    document.body.style.overflow = acik ? "hidden" : "";
   } else {
     el.workspace?.classList.toggle("sidebar-collapsed");
   }
@@ -318,6 +319,7 @@ function mobilMenuyuDegistir() {
 function mobilMenuyuKapat() {
   el.sidebar?.classList.remove("mobile-open");
   el.mobileBackdrop?.classList.add("hidden");
+  document.body.style.overflow = "";
 }
 
 async function apiIstegi(yol, secenekler = {}) {
