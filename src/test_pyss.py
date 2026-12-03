@@ -41,7 +41,7 @@ class TestPyss(unittest.TestCase):
         self.hizli_basvuru = hizli_basvuru_yukle(DATA_DIZINI / "hizli_basvuru.json")
 
     def test_tum_ders_ornek_cozumleri_gecer(self) -> None:
-        self.assertEqual(len(self.dersler), 14)
+        self.assertEqual(len(self.dersler), 20)
         tum_soru_idleri = set()
         for ders in self.dersler:
             self.assertGreaterEqual(
@@ -78,7 +78,7 @@ class TestPyss(unittest.TestCase):
 
     def test_bug_avi_ve_hizli_basvuru(self) -> None:
         self.assertEqual(len(self.buglar), 10)
-        self.assertEqual(len(self.hizli_basvuru), 14)
+        self.assertEqual(len(self.hizli_basvuru), 18)
         for bug in self.buglar:
             hatali = gorevi_kontrol_et(bug["gorev"]["baslangic_kodu"], bug)
             self.assertFalse(
@@ -113,13 +113,13 @@ class TestPyss(unittest.TestCase):
 
             shutil.copy(DATA_DIZINI / "dersler.json", uzak_kok / "data" / "dersler.json")
             (uzak_kok / "src" / "web" / "index.html").write_text(
-                "<html><body>Pyss v1.6.0 OTA</body></html>", encoding="utf-8"
+                "<html><body>Pyss v9.9.9 OTA</body></html>", encoding="utf-8"
             )
             (uzak_kok / "data" / "surum.json").write_text(
                 json.dumps(
                     {
                         "uygulama": "Pyss",
-                        "surum": "1.6.0",
+                        "surum": "9.9.9",
                         "notlar": "OTA test güncellemesi",
                         "dosyalar": ["data/dersler.json", "src/web/index.html"],
                     }
@@ -151,12 +151,12 @@ class TestPyss(unittest.TestCase):
                 kontrol = guncelleme_kontrol_et(yerel_data, kaynak_url=taban)
                 self.assertTrue(kontrol["basarili"])
                 self.assertTrue(kontrol["guncelleme_var"])
-                self.assertEqual(kontrol["yeni_surum"], "1.6.0")
+                self.assertEqual(kontrol["yeni_surum"], "9.9.9")
 
                 uygulama = guncelleme_uygula(yerel_data, yerel_web, kaynak_url=taban)
                 self.assertTrue(uygulama["basarili"])
-                self.assertEqual(uygulama["yeni_surum"], "1.6.0")
-                self.assertIn("Pyss v1.6.0 OTA", (yerel_web / "index.html").read_text(encoding="utf-8"))
+                self.assertEqual(uygulama["yeni_surum"], "9.9.9")
+                self.assertIn("Pyss v9.9.9 OTA", (yerel_web / "index.html").read_text(encoding="utf-8"))
                 # Kullanicinin ilerleme.json dosyasi kesinlikle korunmali
                 self.assertEqual(
                     json.loads((yerel_data / "ilerleme.json").read_text(encoding="utf-8"))["xp"],
@@ -249,7 +249,7 @@ class TestPyss(unittest.TestCase):
                 "pyss_mezunu",
             ):
                 self.assertIn(rozet_id, ozet["rozetler"])
-            self.assertEqual(len(ozet["tamamlanan_dersler"]), 14)
+            self.assertEqual(len(ozet["tamamlanan_dersler"]), 20)
             self.assertEqual(len(ozet["tamamlanan_oyunlar"]), 5)
 
     def test_http_api_uctan_uca(self) -> None:
@@ -321,7 +321,7 @@ class TestPyss(unittest.TestCase):
                 with opener.open(f"{base}/api/state") as resp:
                     durum = json.loads(resp.read().decode("utf-8"))
                     self.assertEqual(durum["uygulama"], "Pyss")
-                    self.assertEqual(len(durum["dersler"]), 14)
+                    self.assertEqual(len(durum["dersler"]), 20)
                     self.assertEqual(len(durum["oyunlar"]), 5)
                     self.assertNotIn("dogru_indeks", durum["dersler"][0]["quiz"][0])
                     self.assertNotIn("ornek_cozum", durum["oyunlar"][0]["gorev"])

@@ -98,6 +98,34 @@
       "baslik": "Veri Tabanı (sqlite3)",
       "ozet": "sqlite3 ek kurulum gerektirmeden SQL veri tabanı yönetir. Sorgularda SQL enjeksiyonunu önlemek için ? yer tutucusu ve parametre demeti kullanılır; yazma sonrası commit() çağrılır.",
       "kod": "import sqlite3\nconn = sqlite3.connect(\":memory:\")          # Bellek içi VT\ncur = conn.cursor()\ncur.execute(\"CREATE TABLE notlar (ad TEXT, puan INT)\")\ncur.execute(\"INSERT INTO notlar VALUES (?, ?)\", (\"Ada\", 95))\nconn.commit()                               # Değişiklikleri kaydet\nprint(cur.execute(\"SELECT * FROM notlar\").fetchall())\nconn.close()"
+    },
+    {
+      "id": "hb-15",
+      "kategori": "İleri",
+      "baslik": "Liste & Sözlük Üreteçleri",
+      "ozet": "Tek satırda filtreleme, dönüştürme ve sözlük/küme üretimi.",
+      "kod": "cift_kare = [x ** 2 for x in range(1, 9) if x % 2 == 0]\netiket = ['Çift' if x % 2 == 0 else 'Tek' for x in [1, 2]]\nsozluk = {x: x * 10 for x in range(1, 4)}"
+    },
+    {
+      "id": "hb-16",
+      "kategori": "İleri",
+      "baslik": "lambda, sorted(key) & *args",
+      "ozet": "Özel sıralama ve esnek parametre kabul eden fonksiyon kalıpları.",
+      "kod": "veri = [('Ali', 70), ('Ece', 95)]\nsirali = sorted(veri, key=lambda x: x[1], reverse=True)\ndef topla(*args, **kwargs):\n    return sum(args)"
+    },
+    {
+      "id": "hb-17",
+      "kategori": "İleri",
+      "baslik": "Decorator (@) & Generator (yield)",
+      "ozet": "Fonksiyon sarmalama ve RAM dostu tembel veri üretimi.",
+      "kod": "def cift_uret(n):\n    for i in range(0, n + 1, 2):\n        yield i\nprint(list(cift_uret(6)))  # [0, 2, 4, 6]"
+    },
+    {
+      "id": "hb-18",
+      "kategori": "İleri",
+      "baslik": "@dataclass, Regex (re) & Counter",
+      "ozet": "Modern veri sınıfları, metinden desen ayıklama ve frekans sayma.",
+      "kod": "from dataclasses import dataclass\nfrom collections import Counter\nimport re\nsayilar = re.findall(r'\\d+', 'Kod 42 ve 99')\nsayim = Counter(['py', 'sql', 'py']).most_common(1)"
     }
   ]
 }

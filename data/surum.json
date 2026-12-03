@@ -1,7 +1,7 @@
 {
   "uygulama": "Pyss",
-  "surum": "1.5.3",
-  "notlar": "Android HTTPS (certifi) desteği eklendi — uygulama içi güncelleme artık Android'de tam çalışıyor!",
+  "surum": "1.6.0",
+  "notlar": "6 yeni Orta / Orta-İleri seviye ders eklendi (Ders 15-20: Comprehensions, İleri Fonksiyonlar, Decorator & Generator, İleri OOP, JSON/CSV/Regex, Algoritmalar & Counter) — Toplam 20 ders, 140 soru!",
   "kaynak_url": "https://raw.githubusercontent.com/seyitsemihporsuk/pyssa/main",
   "dosyalar": [
     "data/dersler.json",

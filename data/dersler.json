@@ -1,6 +1,6 @@
 {
   "uygulama": "Pyss",
-  "surum": "1.3.0",
+  "surum": "1.6.0",
   "dersler": [
     {
       "id": "ders-1",
@@ -2045,6 +2045,864 @@
           ],
           "dogru_indeks": 0,
           "aciklama": "Demetteki değerleri tek satırda ayrı değişkenlere dağıtma işlemine tuple unpacking denir."
+        }
+      ]
+    },
+    {
+      "id": "ders-15",
+      "sira": 15,
+      "baslik": "Liste & Sözlük Üreteçleri (Comprehensions)",
+      "alt_baslik": "Tek satırda filtreleme, dönüştürme ve sözlük/küme üretimi",
+      "sure_dk": 13,
+      "zorluk": "Orta",
+      "gorev_xp": 120,
+      "quiz_xp": 50,
+      "anlatim": [
+        {
+          "baslik": "Koşullu Liste Üreteci (Filtering)",
+          "metin": "Bir listedeki elemanları hem dönüştürüp hem filtrelemek için for döngüsü + append yerine tek satırda [ifade for x in kaynak if kosul] yazabiliriz. Hem daha okunaklı hem de C hızında çalışır.",
+          "kod": "sayilar = [1, 2, 3, 4, 5, 6]\ncift_kare = [x ** 2 for x in sayilar if x % 2 == 0]\nprint(cift_kare)  # [4, 16, 36]"
+        },
+        {
+          "baslik": "Üreteç İçinde if / else Dönüşümü",
+          "metin": "Elemanı elemek değil de koşula göre iki farklı değere çevirmek istiyorsan if / else bloğu for'dan ÖNCE yazılır: ['Çift' if x % 2 == 0 else 'Tek' for x in sayilar].",
+          "kod": "etiketler = [\"Çift\" if s % 2 == 0 else \"Tek\" for s in range(1, 5)]\nprint(etiketler)  # ['Tek', 'Çift', 'Tek', 'Çift']",
+          "ipucu": "Sadece if (filtreleme) en sonda, if/else (değer seçimi) ise for'dan önce yer alır!"
+        },
+        {
+          "baslik": "Sözlük Üreteci (Dict Comprehension)",
+          "metin": "Süslü parantez içinde {anahtar: deger for ...} yazarak listelerden veya mevcut sözlüklerden anında yeni sözlükler üretebilirsin.",
+          "kod": "fiyatlar = {\"elma\": 20, \"armut\": 30, \"muz\": 50}\nzamli = {ad: round(f * 1.1, 1) for ad, f in fiyatlar.items() if f >= 25}\nprint(zamli)  # {'armut': 33.0, 'muz': 55.0}"
+        },
+        {
+          "baslik": "Küme Üreteci (Set Comprehension)",
+          "metin": "Tekrar eden değerleri baştan eleyerek benzersiz bir küme oluşturmak için {ifade for x in kaynak} yapısı kullanılır.",
+          "kod": "kelimeler = [\"Python\", \"pyss\", \"kod\", \"KOD\"]\nbas_harfler = {k[0].upper() for k in kelimeler}\nprint(sorted(bas_harfler))  # ['K', 'P']"
+        },
+        {
+          "baslik": "İç İçe Üreteçler ve Okunabilirlik Sınırı",
+          "metin": "2 boyutlu bir matrisi düzleştirmek gibi işlerde [x for satir in matris for x in satir] kullanılabilir. Ancak 2'den fazla iç içe döngü gerekiyorsa normal for döngüsü yazmak her zaman daha temizdir.",
+          "kod": "matris = [[1, 2], [3, 4], [5, 6]]\nduz = [eleman for satir in matris for eleman in satir]\nprint(duz)  # [1, 2, 3, 4, 5, 6]"
+        }
+      ],
+      "ornek_kod": "sayilar = range(1, 11)\ncift_kare = [s * s for s in sayilar if s % 2 == 0]\nprint(\"Çift kareler:\", cift_kare)\n\nnotlar = {\"Ali\": 45, \"Ece\": 92, \"Mert\": 78}\ngecenler = {ad: puan for ad, puan in notlar.items() if puan >= 50}\nprint(\"Geçenler:\", gecenler)",
+      "gorev": {
+        "baslik": "Çift Sayıların Karelerini Üret",
+        "aciklama": "sayilar = [1, 2, 3, 4, 5, 6, 7, 8] verildi. Liste üreteci ([... for ... if ...]) kullanarak sadece çift sayıların karelerini tutan cift_kareler listesini oluştur ve ekrana [4, 16, 36, 64] yazdır.",
+        "baslangic_kodu": "sayilar = [1, 2, 3, 4, 5, 6, 7, 8]\n\n# Liste üreteci ile çift sayıların karelerini cift_kareler değişkenine ata ve yazdır\ncift_kareler = []\nprint(cift_kareler)\n",
+        "ornek_cozum": "sayilar = [1, 2, 3, 4, 5, 6, 7, 8]\ncift_kareler = [s ** 2 for s in sayilar if s % 2 == 0]\nprint(cift_kareler)",
+        "beklenen_cikti": "[4, 16, 36, 64]",
+        "gerekli_ifadeler": [
+          "for",
+          "if",
+          "[",
+          "]"
+        ],
+        "gerekli_degiskenler": {
+          "cift_kareler": [
+            4,
+            16,
+            36,
+            64
+          ]
+        },
+        "ipuclari": [
+          "Bir sayının çift olduğunu s % 2 == 0 koşuluyla kontrol edebilirsin.",
+          "Kare almak için s ** 2 veya s * s kullan.",
+          "Tam çözüm:\ncift_kareler = [s ** 2 for s in sayilar if s % 2 == 0]\nprint(cift_kareler)"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d15-q1",
+          "soru": "[x * 2 for x in range(1, 5) if x > 2] ifadesinin sonucu nedir?",
+          "secenekler": [
+            "[2, 4, 6, 8]",
+            "[6, 8]",
+            "[4, 6, 8]",
+            "[3, 4]"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "range(1, 5) -> 1,2,3,4 üretir; x > 2 koşuluna 3 ve 4 uyar, 2 ile çarpılınca [6, 8] olur."
+        },
+        {
+          "id": "d15-q2",
+          "soru": "Liste üretecinde if / else ile değer seçimi yaparken if/else nereye yazılır?",
+          "secenekler": [
+            "for ifadesinden ÖNCE",
+            "for ifadesinden SONRA",
+            "Köşeli parantezin dışına",
+            "Üreteçlerde else kullanılamaz"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Değer seçimi [A if kosul else B for x in liste] şeklinde for'dan önce yazılır."
+        },
+        {
+          "id": "d15-q3",
+          "soru": "{x: x ** 2 for x in [2, 3]} ifadesi hangi sonucu verir?",
+          "secenekler": [
+            "[4, 9]",
+            "{4, 9}",
+            "{2: 4, 3: 9}",
+            "(2, 4, 3, 9)"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Anahtar: değer biçimi kullanıldığı için {2: 4, 3: 9} sözlüğü oluşur."
+        },
+        {
+          "id": "d15-q4",
+          "soru": "{len(k) for k in ['ali', 'ece', 'pyss']} ifadesinin sonucu nedir?",
+          "secenekler": [
+            "[3, 3, 4]",
+            "{3, 4}",
+            "{3: 2, 4: 1}",
+            "Hata verir"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Küme üreteci tekrar eden 3 uzunluğunu tekilleştirir ve {3, 4} kümesini döndürür."
+        },
+        {
+          "id": "d15-q5",
+          "soru": "matris = [[1, 2], [3, 4]] listesini tek listeye ([1, 2, 3, 4]) çeviren ifade hangisidir?",
+          "secenekler": [
+            "[x for satir in matris for x in satir]",
+            "[satir for x in matris]",
+            "[x for x in matris]",
+            "matris.flat()"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Dış döngü solda (for satir in matris), iç döngü sağda (for x in satir) yazılır."
+        },
+        {
+          "id": "d15-q6",
+          "soru": "Liste üreteçleri neden genellikle aynı işi yapan for + .append() döngüsünden daha hızlıdır?",
+          "secenekler": [
+            "Python yorumlayıcısı üreteçleri iç düzeyde optimize edilmiş döngüyle çalıştırır",
+            "İnternet kullanır",
+            "Listeyi sıralamaz",
+            "Sadece tam sayılarda çalışır"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Her adımda Python seviyesinde .append() metodunu arayıp çağırmak yerine doğrudan bytecode LIST_APPEND kullanır."
+        },
+        {
+          "id": "d15-q7",
+          "soru": "Çok karmaşık 3-4 iç içe döngü gerektiren bir durumda en iyi pratik hangisidir?",
+          "secenekler": [
+            "Tek satırda 300 karakterlik üreteç yazmak",
+            "Okunabilirlik için normal for döngüsü veya yardımcı fonksiyon yazmak",
+            "Tüm kodları eval() içine almak",
+            "Döngü kullanmaktan vazgeçmek"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Python felsefesinde (Zen of Python) okunabilirlik her zaman kısalıktan önemlidir."
+        }
+      ]
+    },
+    {
+      "id": "ders-16",
+      "sira": 16,
+      "baslik": "İleri Fonksiyonlar (*args, **kwargs, lambda)",
+      "alt_baslik": "Esnek parametreler, key=lambda sıralama, map/filter ve closure",
+      "sure_dk": 14,
+      "zorluk": "Orta",
+      "gorev_xp": 125,
+      "quiz_xp": 50,
+      "anlatim": [
+        {
+          "baslik": "*args ve **kwargs ile Esnek Fonksiyonlar",
+          "metin": "*args sınırsız sayıda pozisyonel argümanı demet (tuple) olarak, **kwargs ise sınırsız sayıda isimli argümanı sözlük (dict) olarak toplar. Kütüphane ve API yazarken vazgeçilmezdir.",
+          "kod": "def profil_olustur(ad, *yetenekler, **detaylar):\n    print(ad, \"| Yetenekler:\", yetenekler, \"| Detay:\", detaylar)\n\nprofil_olustur(\"Ada\", \"Python\", \"SQL\", sehir=\"Ankara\", seviye=5)"
+        },
+        {
+          "baslik": "lambda ve sorted(..., key=...) ile Özel Sıralama",
+          "metin": "Karmaşık nesneleri veya demet listelerini belirli bir alana göre sıralamak için sorted() fonksiyonuna key=lambda ... verilir. reverse=True büyükten küçüğe sıralar.",
+          "kod": "oyuncular = [(\"Kaan\", 720), (\"Ada\", 950), (\"Mert\", 840)]\nsirali = sorted(oyuncular, key=lambda x: x[1], reverse=True)\nprint(\"Şampiyon:\", sirali[0][0])  # Ada",
+          "ipucu": "key fonksiyonu her elemanın sıralamada hangi değere göre kıyaslanacağını söyler."
+        },
+        {
+          "baslik": "map() ve filter() Fonksiyonel Araçları",
+          "metin": "map(fonk, dizi) her elemana aynı fonksiyonu uygular; filter(kosul_fonk, dizi) ise sadece True dönen elemanları seçer. İkisi de tembel (lazy) yineleyici döndürür, görmek için list() ile sarılır.",
+          "kod": "sayilar = [1, 2, 3, 4, 5]\nciftler = list(filter(lambda x: x % 2 == 0, sayilar))\nkareler = list(map(lambda x: x ** 2, ciftler))\nprint(kareler)  # [4, 16]"
+        },
+        {
+          "baslik": "İç İçe Fonksiyonlar ve Closure (Kapanış)",
+          "metin": "Bir fonksiyon başka bir fonksiyon döndürebilir. İçerideki fonksiyon, dışarıdaki fonksiyonun parametrelerini sonradan bile hatırlar — buna Closure denir.",
+          "kod": "def carpan_uret(katsayi):\n    def carp(x):\n        return x * katsayi\n    return carp\n\nuc_kati = carpan_uret(3)\nprint(uc_kati(10))  # 30"
+        },
+        {
+          "baslik": "Parametre Açma (* ve **) Operatörleri",
+          "metin": "Fonksiyon çağırırken elindeki bir listeyi *liste ile pozisyonel argümanlara, bir sözlüğü **sozluk ile isimli argümanlara dağıtabilirsin.",
+          "kod": "def selam(ad, rol):\n    return f\"{ad} ({rol})\"\n\nveri = {\"ad\": \"Ece\", \"rol\": \"Geliştirici\"}\nprint(selam(**veri))"
+        }
+      ],
+      "ornek_kod": "ogrenciler = [(\"Ali\", 70), (\"Ece\", 95), (\"Mert\", 85)]\nsirali = sorted(ogrenciler, key=lambda o: o[1], reverse=True)\nfor sira, (ad, puan) in enumerate(sirali, start=1):\n    print(f\"{sira}. {ad}: {puan}\")\n\ndef ozet(*notlar, **bilgi):\n    return f\"{bilgi.get('ders', 'Genel')} ortalaması: {sum(notlar)/len(notlar):.1f}\"\n\nprint(ozet(80, 90, 100, ders=\"Python\"))",
+      "gorev": {
+        "baslik": "Puanına Göre Şampiyonu Bul",
+        "aciklama": "ogrenciler = [(\"Ali\", 70), (\"Ece\", 95), (\"Mert\", 85)] listesini sorted() ve key=lambda kullanarak puana göre büyükten küçüğe (reverse=True) sırala; en yüksek puanlı öğrencinin adını (\"Ece\") ekrana yazdır.",
+        "baslangic_kodu": "ogrenciler = [(\"Ali\", 70), (\"Ece\", 95), (\"Mert\", 85)]\n\n# sorted(..., key=lambda ..., reverse=True) ile sıralayıp 1. olanın adını yazdır\n",
+        "ornek_cozum": "ogrenciler = [(\"Ali\", 70), (\"Ece\", 95), (\"Mert\", 85)]\nsirali = sorted(ogrenciler, key=lambda o: o[1], reverse=True)\nprint(sirali[0][0])",
+        "beklenen_cikti": "Ece",
+        "gerekli_ifadeler": [
+          "sorted(",
+          "lambda",
+          "reverse=True"
+        ],
+        "ipuclari": [
+          "Her öğe (ad, puan) demeti olduğu için puan x[1] indeksindedir.",
+          "sirali = sorted(ogrenciler, key=lambda o: o[1], reverse=True) şeklinde sırala.",
+          "En baştaki öğrencinin adı sirali[0][0] olur: print(sirali[0][0])"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d16-q1",
+          "soru": "Bir fonksiyondaki **kwargs parametresi gönderilen isimli argümanları hangi veri tipinde tutar?",
+          "secenekler": [
+            "list",
+            "tuple",
+            "dict",
+            "set"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "**kwargs anahtar=değer biçimindeki argümanları bir sözlük (dict) içinde toplar."
+        },
+        {
+          "id": "d16-q2",
+          "soru": "sorted(['elma', 'su', 'karpuz'], key=lambda k: len(k)) hangi sırayı verir?",
+          "secenekler": [
+            "['elma', 'karpuz', 'su']",
+            "['su', 'elma', 'karpuz']",
+            "['karpuz', 'elma', 'su']",
+            "Hata verir"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "key=len uzunluğa göre küçükten büyüğe sıralar: 2 ('su'), 4 ('elma'), 6 ('karpuz')."
+        },
+        {
+          "id": "d16-q3",
+          "soru": "list(filter(lambda x: x > 5, [2, 6, 4, 9])) sonucu nedir?",
+          "secenekler": [
+            "[2, 4]",
+            "[6, 9]",
+            "[True, False]",
+            "[12, 18]"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "filter() yalnızca verilen koşul fonksiyonundan True döndüren öğeleri (6 ve 9) seçer."
+        },
+        {
+          "id": "d16-q4",
+          "soru": "*args parametresi fonksiyon içinde hangi veri tipindedir?",
+          "secenekler": [
+            "tuple",
+            "dict",
+            "str",
+            "int"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "*args pozisyonel argümanları bir demet (tuple) olarak toplar."
+        },
+        {
+          "id": "d16-q5",
+          "soru": "Dış fonksiyonun değişkenlerini hatırlayan iç fonksiyon yapısına ne ad verilir?",
+          "secenekler": [
+            "Closure (Kapanış)",
+            "Inheritance",
+            "Slicing",
+            "Casting"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Dış fonksiyon bitse bile onun kapsamındaki değerleri saklayan iç fonksiyona closure denir."
+        },
+        {
+          "id": "d16-q6",
+          "soru": "def topla(a, b): return a + b fonksiyonunu sayilar = [4, 6] listesiyle nasıl çağırırız?",
+          "secenekler": [
+            "topla(sayilar)",
+            "topla(*sayilar)",
+            "topla(**sayilar)",
+            "topla(&sayilar)"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "*sayilar listeyi 4 ve 6 şeklinde iki ayrı pozisyonel argümana açar."
+        },
+        {
+          "id": "d16-q7",
+          "soru": "list(map(lambda x: x + 1, [10, 20, 30])) ifadesinin sonucu nedir?",
+          "secenekler": [
+            "[11, 21, 31]",
+            "60",
+            "[10, 20, 30, 1]",
+            "[1, 1, 1]"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "map() listedeki her elemana x + 1 işlemini uygular ve [11, 21, 31] üretir."
+        }
+      ]
+    },
+    {
+      "id": "ders-17",
+      "sira": 17,
+      "baslik": "Decorator'lar ve Generator'lar (@ & yield)",
+      "alt_baslik": "Fonksiyonları sarmala ve bellek dostu veri akışları üret",
+      "sure_dk": 14,
+      "zorluk": "Orta-İleri",
+      "gorev_xp": 135,
+      "quiz_xp": 55,
+      "anlatim": [
+        {
+          "baslik": "Decorator (@) Nedir?",
+          "metin": "Decorator, mevcut bir fonksiyonun kodunu değiştirmeden onun önüne ve arkasına yeni davranış (loglama, süre ölçme, yetki kontrolü) ekleyen sarmalayıcı fonksiyondur.",
+          "kod": "def logla(fonk):\n    def sarmal(*args, **kwargs):\n        print(\"Çalışıyor:\", fonk.__name__)\n        return fonk(*args, **kwargs)\n    return sarmal\n\n@logla\ndef selam():\n    print(\"Merhaba!\")\n\nselam()"
+        },
+        {
+          "baslik": "functools.wraps Neden Kullanılır?",
+          "metin": "Decorator yazarken sarmalayıcı iç fonksiyonun üstüne @functools.wraps(fonk) eklemek, orijinal fonksiyonun adını (__name__) ve açıklama metnini (__doc__) korumanı sağlar.",
+          "kod": "from functools import wraps\n\ndef zamanla(fonk):\n    @wraps(fonk)\n    def sarmal(*args, **kwargs):\n        return fonk(*args, **kwargs)\n    return sarmal"
+        },
+        {
+          "baslik": "Generator Fonksiyonları ve yield",
+          "metin": "Normal fonksiyon return ile tek seferde biter ve tüm listeyi RAM'de tutar. Generator fonksiyonu ise yield kullanır: her istendiğinde sıradaki tek değeri üretir, duraklar ve bir sonraki çağrıda kaldığı yerden devam eder!",
+          "kod": "def geri_say(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor s in geri_say(3):\n    print(s)  # 3, 2, 1",
+          "ipucu": "1 milyon sayılık bir akışı yield ile işlerken RAM'de sadece 1 sayı yer kaplar!"
+        },
+        {
+          "baslik": "next() ve StopIteration",
+          "metin": "Bir generator'dan değerleri tek tek elle çekmek için next(gen) kullanılır. Üretilecek eleman kalmadığında Python StopIteration sinyali verir (for döngüsü bunu otomatik yönetir).",
+          "kod": "g = (x * 10 for x in range(1, 3))\nprint(next(g))  # 10\nprint(next(g))  # 20"
+        },
+        {
+          "baslik": "Generator İfadeleri: ( ... for ... )",
+          "metin": "Köşeli parantez [...] yerine normal parantez (...) yazdığında liste değil bellek dostu bir generator ifadesi oluşur; sum(x*x for x in range(1000)) gibi işlemlerde sıfır geçici liste harcar.",
+          "kod": "toplam = sum(x * x for x in range(1, 6))\nprint(\"Kareler toplamı:\", toplam)  # 55"
+        }
+      ],
+      "ornek_kod": "from functools import wraps\n\ndef duyur(fonk):\n    @wraps(fonk)\n    def sarmal(*args, **kwargs):\n        print(f\"▶ {fonk.__name__} başladı\")\n        return fonk(*args, **kwargs)\n    return sarmal\n\n@duyur\ndef kare_uret(n):\n    for i in range(1, n + 1):\n        yield i * i\n\nprint(list(kare_uret(4)))",
+      "gorev": {
+        "baslik": "Çift Sayı Generator'ı Yaz",
+        "aciklama": "yield kullanarak 0'dan başlayıp sinir dahil çift sayıları üreten cift_uret(sinir) generator fonksiyonunu yaz ve print(list(cift_uret(6))) ile ekrana [0, 2, 4, 6] yazdır.",
+        "baslangic_kodu": "def cift_uret(sinir):\n    # 0'dan sinir dahil çift sayıları yield ile üret\n    pass\n\nprint(list(cift_uret(6)))\n",
+        "ornek_cozum": "def cift_uret(sinir):\n    for sayi in range(0, sinir + 1, 2):\n        yield sayi\n\nprint(list(cift_uret(6)))",
+        "beklenen_cikti": "[0, 2, 4, 6]",
+        "gerekli_ifadeler": [
+          "def cift_uret",
+          "yield"
+        ],
+        "ipuclari": [
+          "range(0, sinir + 1, 2) ifadesi 0'dan sinir dahil 2'şer artan sayıları üretir.",
+          "Döngünün içinde return değil yield sayi kullan.",
+          "Tam çözüm:\ndef cift_uret(sinir):\n    for sayi in range(0, sinir + 1, 2):\n        yield sayi\n\nprint(list(cift_uret(6)))"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d17-q1",
+          "soru": "Bir fonksiyonu generator (üreteç) haline getiren anahtar kelime hangisidir?",
+          "secenekler": [
+            "return",
+            "yield",
+            "break",
+            "async"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "İçinde yield bulunan her Python fonksiyonu çağrıldığında bir generator nesnesi döndürür."
+        },
+        {
+          "id": "d17-q2",
+          "soru": "Generator kullanmanın listelere göre en büyük avantajı nedir?",
+          "secenekler": [
+            "Tüm elemanları aynı anda bellekte tutmaz, istendikçe üreterek RAM tasarrufu sağlar",
+            "Elemanları otomatik sıralar",
+            "Sadece metinlerle çalışır",
+            "İndeksleme [0] ile daha hızlı erişir"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Generator'lar tembel (lazy) değerlendirme yapar; büyük veri akışlarında çok az bellek kullanır."
+        },
+        {
+          "id": "d17-q3",
+          "soru": "Bir fonksiyonun üstüne @logla yazmak ne ile eşdeğerdir?",
+          "secenekler": [
+            "fonk = logla(fonk)",
+            "logla = fonk()",
+            "import logla",
+            "fonk.logla()"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "@decorator sözdizimi, altındaki fonksiyonu decorator fonksiyonuna geçirip sonucu aynı isme atar."
+        },
+        {
+          "id": "d17-q4",
+          "soru": "Generator tükendikten sonra tekrar next(g) çağrılırsa hangi istisna oluşur?",
+          "secenekler": [
+            "IndexError",
+            "StopIteration",
+            "ValueError",
+            "KeyError"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Üretecek eleman kalmadığında next() StopIteration hatası fırlatır."
+        },
+        {
+          "id": "d17-q5",
+          "soru": "Decorator yazarken @functools.wraps(fonk) ne işe yarar?",
+          "secenekler": [
+            "Fonksiyonu 2 kez çalıştırır",
+            "Orijinal fonksiyonun __name__ ve __doc__ bilgilerini korur",
+            "Hataları gizler",
+            "Fonksiyonu siler"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "@wraps sarmalanan fonksiyonun kimlik ve dokümantasyon bilgilerinin kaybolmasını önler."
+        },
+        {
+          "id": "d17-q6",
+          "soru": "Hangisi bir generator ifadesidir (list comprehension değildir)?",
+          "secenekler": [
+            "[x for x in range(5)]",
+            "{x for x in range(5)}",
+            "(x for x in range(5))",
+            "{x: x for x in range(5)}"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Normal parantez (...) içindeki üreteç ifadesi anında liste oluşturmaz, generator döndürür."
+        },
+        {
+          "id": "d17-q7",
+          "soru": "Bir generator üzerinden for döngüsüyle bir kez geçtikten sonra aynı generator'ı tekrar for ile gezersen ne olur?",
+          "secenekler": [
+            "Baştan tekrar tüm elemanları verir",
+            "Tükenmiş olduğu için hiçbir eleman üretmez",
+            "Ters sırayla verir",
+            "SyntaxError verir"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Generator tek kullanımlıktır; tekrar gezmek için fonksiyonu yeniden çağırmak gerekir."
+        }
+      ]
+    },
+    {
+      "id": "ders-18",
+      "sira": 18,
+      "baslik": "İleri OOP (@property, @dataclass, Magic Methods)",
+      "alt_baslik": "Modern Python sınıfları, güvenli özellikler ve dunder metotlar",
+      "sure_dk": 14,
+      "zorluk": "Orta-İleri",
+      "gorev_xp": 135,
+      "quiz_xp": 55,
+      "anlatim": [
+        {
+          "baslik": "@dataclass ile Tertemiz Veri Sınıfları",
+          "metin": "Python'ın yerleşik dataclasses modülündeki @dataclass dekoratörü, __init__, __repr__ ve __eq__ metotlarını senin yerine otomatik yazar. Tekrar eden kalıp kodları tamamen bitirir!",
+          "kod": "from dataclasses import dataclass\n\n@dataclass\nclass Kitap:\n    ad: str\n    sayfa: int\n\nk = Kitap(\"Python 101\", 240)\nprint(k)  # Kitap(ad='Python 101', sayfa=240)"
+        },
+        {
+          "baslik": "@property ile Güvenli Kapsülleme",
+          "metin": "@property bir metodu normal özellik (nesne.fiyat) gibi okumanı, @fiyat.setter ise değer atanırken doğrulama (ör. negatif fiyatı engelleme) yapmanı sağlar.",
+          "kod": "class Hesap:\n    def __init__(self, bakiye):\n        self._bakiye = bakiye\n    @property\n    def bakiye(self):\n        return self._bakiye\n    @bakiye.setter\n    def bakiye(self, deger):\n        if deger < 0:\n            raise ValueError(\"Bakiye negatif olamaz\")\n        self._bakiye = deger"
+        },
+        {
+          "baslik": "@classmethod ve @staticmethod Farkı",
+          "metin": "@classmethod ilk parametre olarak sınıfı (cls) alır ve alternatif kurucular için kullanılır. @staticmethod ise ne self ne cls alır; sınıfla mantıksal olarak ilgili yardımcı fonksiyondur.",
+          "kod": "class Kullanici:\n    def __init__(self, ad):\n        self.ad = ad\n    @classmethod\n    def epostadan(cls, eposta):\n        return cls(eposta.split(\"@\")[0])\n    @staticmethod\n    def gecerli_mi(eposta):\n        return \"@\" in eposta"
+        },
+        {
+          "baslik": "Özel (Magic / Dunder) Metotlar",
+          "metin": "__len__ yazarsan len(nesne), __eq__ yazarsan nesne1 == nesne2, __add__ yazarsan nesne1 + nesne2 çalışır! Kendi sınıflarına Python'ın yerleşik tipleri gibi doğal davranışlar kazandırırsın.",
+          "kod": "class Vektor:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __add__(self, diger):\n        return Vektor(self.x + diger.x, self.y + diger.y)\n    def __repr__(self):\n        return f\"Vektor({self.x}, {self.y})\""
+        },
+        {
+          "baslik": "isinstance() ve Çok Biçimlilik (Polymorphism)",
+          "metin": "Aynı metot adına sahip farklı sınıflar (ör. Kedi.ses() ve Kopek.ses()) tek bir listede aynı döngüyle çağrılabilir. Bir nesnenin tipini kontrol ederken type() yerine kalıtımı da tanıyan isinstance() tercih edilir.",
+          "kod": "print(isinstance(True, int))  # True (bool, int'ten miras alır)",
+          "ipucu": "Dataclass alanlarında varsayılan liste kullanırken field(default_factory=list) kullanmalısın."
+        }
+      ],
+      "ornek_kod": "from dataclasses import dataclass\n\n@dataclass\nclass Urun:\n    ad: str\n    fiyat: float\n\n    def indirimli(self, oran: float) -> float:\n        return round(self.fiyat * (1 - oran / 100), 2)\n\nu1 = Urun(\"Kulaklık\", 800)\nu2 = Urun(\"Kulaklık\", 800)\nprint(u1)\nprint(\"Eşit mi?\", u1 == u2)\nprint(\"%25 indirimli:\", u1.indirimli(25))",
+      "gorev": {
+        "baslik": "Dataclass ile KDV Hesaplayan Urun Sınıfı",
+        "aciklama": "@dataclass kullanarak Urun(ad: str, fiyat: float) sınıfını tanımla. kdvli_fiyat(self) metodu round(self.fiyat * 1.20, 2) döndürsün. Urun(\"Klavye\", 500) nesnesi oluşturup kdvli_fiyat() sonucunu (600.0) yazdır.",
+        "baslangic_kodu": "from dataclasses import dataclass\n\n# @dataclass ile Urun sınıfını ve kdvli_fiyat(self) metodunu yaz\n\n# Urun(\"Klavye\", 500) oluşturup print(u.kdvli_fiyat()) yazdır\n",
+        "ornek_cozum": "from dataclasses import dataclass\n\n@dataclass\nclass Urun:\n    ad: str\n    fiyat: float\n\n    def kdvli_fiyat(self) -> float:\n        return round(self.fiyat * 1.20, 2)\n\nu = Urun(\"Klavye\", 500)\nprint(u.kdvli_fiyat())",
+        "beklenen_cikti": "600.0",
+        "gerekli_ifadeler": [
+          "@dataclass",
+          "class Urun",
+          "def kdvli_fiyat"
+        ],
+        "ipuclari": [
+          "class Urun: üzerine @dataclass koy ve içine ad: str ile fiyat: float alanlarını yaz.",
+          "def kdvli_fiyat(self): return round(self.fiyat * 1.20, 2) metodunu ekle.",
+          "u = Urun(\"Klavye\", 500) ardından print(u.kdvli_fiyat()) yaz."
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d18-q1",
+          "soru": "@dataclass dekoratörü bir sınıf için hangi metotları otomatik oluşturur?",
+          "secenekler": [
+            "Yalnızca __del__",
+            "__init__, __repr__ ve __eq__",
+            "Sadece __add__",
+            "Hiçbirini"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "@dataclass kurucu (__init__), temsil (__repr__) ve eşitlik (__eq__) metotlarını otomatik üretir."
+        },
+        {
+          "id": "d18-q2",
+          "soru": "Bir metodu parantezsiz özellik gibi (nesne.bakiye) okumamızı sağlayan dekoratör hangisidir?",
+          "secenekler": [
+            "@property",
+            "@staticmethod",
+            "@classmethod",
+            "@wraps"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "@property metodu getter özelliğine çevirir ve doğrulamalı kapsülleme sağlar."
+        },
+        {
+          "id": "d18-q3",
+          "soru": "Kendi sınıfımızda len(nesne) çağrısının çalışması için hangi özel metodu tanımlamalıyız?",
+          "secenekler": [
+            "__size__",
+            "__count__",
+            "__len__",
+            "__length__"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Python'da yerleşik len() fonksiyonu nesnenin __len__(self) metodunu çağırır."
+        },
+        {
+          "id": "d18-q4",
+          "soru": "@classmethod metodunun ilk parametresi geleneksel olarak nedir?",
+          "secenekler": [
+            "self",
+            "cls",
+            "obj",
+            "this"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "@classmethod nesneyi değil sınıfın kendisini (cls) ilk parametre olarak alır."
+        },
+        {
+          "id": "d18-q5",
+          "soru": "İki nesneyi nesne1 + nesne2 şeklinde toplayabilmek için hangi magic metot tanımlanır?",
+          "secenekler": [
+            "__plus__",
+            "__sum__",
+            "__add__",
+            "__concat__"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "+ operatörü arka planda soldaki nesnenin __add__(self, other) metodunu çalıştırır."
+        },
+        {
+          "id": "d18-q6",
+          "soru": "Bir nesnenin belirli bir sınıfa (veya alt sınıfına) ait olduğunu en doğru hangi fonksiyon kontrol eder?",
+          "secenekler": [
+            "isinstance(nesne, Sinif)",
+            "same(nesne, Sinif)",
+            "check(nesne)",
+            "is_class(nesne)"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "isinstance() kalıtım hiyerarşisini de dikkate alarak güvenli tip kontrolü yapar."
+        },
+        {
+          "id": "d18-q7",
+          "soru": "@staticmethod hakkında hangisi doğrudur?",
+          "secenekler": [
+            "İlk parametre olarak mutlaka self alır",
+            "Ne self ne de cls parametresi alır",
+            "Sadece dataclass içinde çalışır",
+            "Nesne üzerinden çağrılamaz"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "@staticmethod sınıf ad alanı içinde duran ama self/cls gerektirmeyen yardımcı fonksiyondur."
+        }
+      ]
+    },
+    {
+      "id": "ders-19",
+      "sira": 19,
+      "baslik": "JSON, CSV ve Regular Expressions (re)",
+      "alt_baslik": "Yapılandırılmış verileri işle ve metinlerden desenle veri ayıkla",
+      "sure_dk": 14,
+      "zorluk": "Orta",
+      "gorev_xp": 130,
+      "quiz_xp": 55,
+      "anlatim": [
+        {
+          "baslik": "JSON Okuma ve Yazma (json)",
+          "metin": "Web API'leri ve ayar dosyaları JSON kullanır. json.dumps() Python verisini JSON metnine, json.loads() ise JSON metnini Python sözlüğüne/listesine çevirir. Dosyayla çalışırken json.dump / json.load kullanılır.",
+          "kod": "import json\nmetin = '{\"ad\": \"Pyss\", \"ders\": 20}'\nveri = json.loads(metin)\nprint(veri[\"ad\"], veri[\"ders\"])"
+        },
+        {
+          "baslik": "CSV Tablo Verileri (csv.DictReader)",
+          "metin": "Excel/Google Sheets dışa aktarımları genelde CSV biçimindedir. csv.DictReader her satırı sütun adlarıyla bir sözlük olarak okuduğu için veriyi işlemek çok kolaylaşır.",
+          "kod": "import csv, io\ncsv_metin = \"ad,puan\\nAli,85\\nEce,95\"\nfor satir in csv.DictReader(io.StringIO(csv_metin)):\n    print(satir[\"ad\"], \"->\", satir[\"puan\"])"
+        },
+        {
+          "baslik": "Regular Expressions (re) Temel Desenleri",
+          "metin": "Düzenli ifadeler (Regex) karmaşık metinlerin içinden telefon, e-posta veya sayı gibi kalıpları bulmanı sağlar. \\d rakam, \\w harf/rakam, + '1 veya daha fazla' anlamına gelir. Desenleri daima r\"...\" (raw string) ile yaz!",
+          "kod": "import re\nprint(re.findall(r\"\\d+\", \"Fiyat: 45 TL, İndirim: 10 TL\"))\n# ['45', '10']",
+          "ipucu": "Regex yazarken tırnağın başına r koymak (r\"\\d+\") ters eğik çizgilerin bozulmasını önler."
+        },
+        {
+          "baslik": "re.search(), re.findall() ve re.sub()",
+          "metin": "re.search() ilk eşleşmeyi bulur, re.findall() tüm eşleşmeleri liste olarak döndürür, re.sub(desen, yeni, metin) ise eşleşen kısımları temizler veya değiştirir.",
+          "kod": "import re\ntemiz = re.sub(r\"\\s+\", \" \", \"Pyss   ile   temiz   metin\")\nprint(temiz)  # Pyss ile temiz metin"
+        },
+        {
+          "baslik": "Doğrulama Desenleri (^ ve $)",
+          "metin": "^ metnin başını, $ ise metnin sonunu temsil eder. Örneğin r\"^\\d{4}$\" yalnızca tam 4 basamaklı bir yıl metniyle eşleşir.",
+          "kod": "import re\nprint(bool(re.match(r\"^\\d{4}$\", \"2026\")))  # True\nprint(bool(re.match(r\"^\\d{4}$\", \"2026a\"))) # False"
+        }
+      ],
+      "ornek_kod": "import json\nimport re\n\nkayit = '{\"mesaj\": \"Sipariş #105 için 350 TL ve 50 TL kargo\"}'\nveri = json.loads(kayit)\nsayilar = [int(s) for s in re.findall(r\"\\d+\", veri[\"mesaj\"])]\nprint(\"Bulunan sayılar:\", sayilar)\nprint(\"Toplam:\", sum(sayilar))",
+      "gorev": {
+        "baslik": "Metindeki Sayıları Regex ile Topla",
+        "aciklama": "re modülünü kullanarak metin = \"Sipariş #402 tutarı 1250 TL, kod: 99\" içindeki tüm sayıları re.findall(r\"\\d+\", metin) ile bul, tam sayıya (int) çevir ve toplamını (1751) ekrana yazdır.",
+        "baslangic_kodu": "import re\n\nmetin = \"Sipariş #402 tutarı 1250 TL, kod: 99\"\n\n# re.findall(r\"\\d+\", metin) ile tüm sayıları bul, int() yap ve toplamını yazdır\n",
+        "ornek_cozum": "import re\n\nmetin = \"Sipariş #402 tutarı 1250 TL, kod: 99\"\nsayilar = [int(x) for x in re.findall(r\"\\d+\", metin)]\nprint(sum(sayilar))",
+        "beklenen_cikti": "1751",
+        "gerekli_ifadeler": [
+          "import re",
+          "findall",
+          "sum("
+        ],
+        "ipuclari": [
+          "re.findall(r\"\\d+\", metin) sana [\"402\", \"1250\", \"99\"] metin listesini döndürür.",
+          "Metinleri tam sayıya çevirmek için [int(x) for x in ...] kullanabilirsin.",
+          "Tam çözüm:\nsayilar = [int(x) for x in re.findall(r\"\\d+\", metin)]\nprint(sum(sayilar))"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d19-q1",
+          "soru": "Bir JSON metnini Python sözlüğüne (dict) dönüştüren fonksiyon hangisidir?",
+          "secenekler": [
+            "json.dumps()",
+            "json.loads()",
+            "json.write()",
+            "json.parse()"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "json.loads() (load string) JSON biçimli bir metni Python nesnesine çevirir."
+        },
+        {
+          "id": "d19-q2",
+          "soru": "Regex deseninde r\"\\d+\" ifadesi ne ile eşleşir?",
+          "secenekler": [
+            "Bir veya daha fazla ardışık rakam",
+            "Sadece boşluklar",
+            "Büyük harfler",
+            "Satır sonu"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "\\d tek bir rakamı (0-9), + ise 1 veya daha fazla tekrarını ifade eder."
+        },
+        {
+          "id": "d19-q3",
+          "soru": "Bir metindeki eşleşen desenleri başka bir metinle değiştiren re fonksiyonu hangisidir?",
+          "secenekler": [
+            "re.replace()",
+            "re.sub()",
+            "re.change()",
+            "re.swap()"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "re.sub(desen, yeni_metin, kaynak) regex tabanlı değiştirme yapar."
+        },
+        {
+          "id": "d19-q4",
+          "soru": "csv.DictReader ile okunan her satır hangi veri tipinde gelir?",
+          "secenekler": [
+            "dict (sütun adı -> değer)",
+            "tuple",
+            "set",
+            "int"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "DictReader ilk satırı başlık kabul edip sonraki her satırı sözlük olarak sunar."
+        },
+        {
+          "id": "d19-q5",
+          "soru": "Regex desenlerini neden r\"...\" (raw string) şeklinde yazarız?",
+          "secenekler": [
+            "Daha hızlı internete bağlanır",
+            "Python'ın \\n veya \\d gibi ters eğik çizgileri kaçış karakteri sanmasını önler",
+            "Sadece küçük harf kabul eder",
+            "Zorunlu değildir, sadece rengi değiştirir"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Raw string ters eğik çizgileri olduğu gibi regex motoruna iletir."
+        },
+        {
+          "id": "d19-q6",
+          "soru": "Regex'te ^ ve $ karakterleri neyi temsil eder?",
+          "secenekler": [
+            "Üs alma ve para birimi",
+            "Metnin başlangıcı ve sonu",
+            "Başlık ve alt bilgi",
+            "Toplama ve çıkarma"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "^ başlangıcı, $ ise sonu sabitleyerek tüm metnin kalıba uymasını kontrol eder."
+        },
+        {
+          "id": "d19-q7",
+          "soru": "json.dumps() içinde Türkçe karakterlerin \\u015f gibi kaçış koduna dönmemesi için hangi parametre verilir?",
+          "secenekler": [
+            "utf8=True",
+            "turkish=True",
+            "ensure_ascii=False",
+            "raw=True"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "ensure_ascii=False parametresi Türkçe harflerin JSON çıktısında okunaklı kalmasını sağlar."
+        }
+      ]
+    },
+    {
+      "id": "ders-20",
+      "sira": 20,
+      "baslik": "Algoritmalar, collections ve Birim Test",
+      "alt_baslik": "Counter, deque, zaman karmaşıklığı (Big-O) ve assert ile test",
+      "sure_dk": 15,
+      "zorluk": "Orta-İleri",
+      "gorev_xp": 150,
+      "quiz_xp": 60,
+      "anlatim": [
+        {
+          "baslik": "collections.Counter ile Anında Frekans Sayma",
+          "metin": "Bir listede veya metinde hangi öğenin kaç kez geçtiğini saymak için sözlük döngüsü kurmak yerine Counter kullan! .most_common(1) en çok tekrar eden öğeyi anında verir.",
+          "kod": "from collections import Counter\noylama = [\"Python\", \"JS\", \"Python\", \"Python\", \"SQL\"]\nsayim = Counter(oylama)\nprint(sayim.most_common(1))  # [('Python', 3)]"
+        },
+        {
+          "baslik": "defaultdict ve deque (Hızlı Kuyruk)",
+          "metin": "defaultdict(list) anahtar yoksa otomatik boş liste açarak gruplama kodlarını kısaltır. deque ise hem baştan (popleft) hem sondan O(1) hızında eleman ekleme/çıkarma yapar.",
+          "kod": "from collections import defaultdict, deque\ngruplar = defaultdict(list)\ngruplar[\"A\"].append(\"Ali\")\n\nkuyruk = deque([\"ilk\", \"ikinci\"])\nprint(kuyruk.popleft())  # ilk"
+        },
+        {
+          "baslik": "Zaman Karmaşıklığı (Big-O) ve Veri Yapısı Seçimi",
+          "metin": "1 milyon elemanlı bir listede 'x in liste' araması O(n) sürer (hepsini tek tek tarar). Aynı arama küme (set) veya sözlükte (dict) hash tablosu sayesinde O(1) — yani anlıktır!",
+          "kod": "# O(1) arama için list yerine set/dict seç!\nizinliler = {\"ada\", \"kaan\", \"ece\"}\nprint(\"ada\" in izinliler)  # Anlık O(1)"
+        },
+        {
+          "baslik": "İkili Arama (Binary Search) — O(log n)",
+          "metin": "Sıralı bir dizide aranan değeri ortadan ikiye bölerek bulmak 1 milyon elemanda bile en fazla ~20 adım sürer. Python'ın yerleşik bisect modülü bunu hazır sunar.",
+          "kod": "import bisect\nsirali = [10, 20, 30, 40, 50]\nkonum = bisect.bisect_left(sirali, 30)\nprint(\"30'un indeksi:\", konum)  # 2"
+        },
+        {
+          "baslik": "assert ve Tip İpuçları ile Profesyonel Kod",
+          "metin": "Profesyonel Python geliştiricileri fonksiyonlara tip ipuçları (def kare(x: int) -> int:) yazar ve kodun beklenen sonucu verdiğini assert ifadeleri veya unittest ile otomatik test eder.",
+          "kod": "def iki_kati(x: int) -> int:\n    return x * 2\n\nassert iki_kati(5) == 10\nassert iki_kati(0) == 0\nprint(\"Tüm testler geçti!\")"
+        }
+      ],
+      "ornek_kod": "from collections import Counter, defaultdict\n\nveriler = [\"pyss\", \"python\", \"pyss\", \"sql\", \"pyss\"]\nsayim = Counter(veriler)\nen_sik, adet = sayim.most_common(1)[0]\nprint(f\"En sık: {en_sik} ({adet} kez)\")\n\nassert adet == 3\nprint(\"Test doğrulandı!\")",
+      "gorev": {
+        "baslik": "En Sık Geçen Kelimeyi Bul (Counter)",
+        "aciklama": "collections.Counter kullanarak kelimeler = [\"python\", \"sql\", \"python\", \"oop\", \"python\", \"sql\"] listesindeki en sık geçen kelimeyi ve sayısını bul; ekrana tam olarak \"python: 3\" yazdır.",
+        "baslangic_kodu": "from collections import Counter\n\nkelimeler = [\"python\", \"sql\", \"python\", \"oop\", \"python\", \"sql\"]\n\n# Counter ve most_common(1) kullanarak ekrana \"python: 3\" yazdır\n",
+        "ornek_cozum": "from collections import Counter\n\nkelimeler = [\"python\", \"sql\", \"python\", \"oop\", \"python\", \"sql\"]\nsayim = Counter(kelimeler)\nkelime, adet = sayim.most_common(1)[0]\nprint(f\"{kelime}: {adet}\")",
+        "beklenen_cikti": "python: 3",
+        "gerekli_ifadeler": [
+          "Counter",
+          "most_common"
+        ],
+        "ipuclari": [
+          "sayim = Counter(kelimeler) her kelimenin kaç kez geçtiğini sayar.",
+          "sayim.most_common(1)[0] sana ('python', 3) demetini döndürür.",
+          "Tam çözüm:\nsayim = Counter(kelimeler)\nkelime, adet = sayim.most_common(1)[0]\nprint(f\"{kelime}: {adet}\")"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d20-q1",
+          "soru": "Bir listedeki öğelerin tekrar sayılarını en pratik hesaplayan standart sınıf hangisidir?",
+          "secenekler": [
+            "collections.Counter",
+            "math.count",
+            "sys.freq",
+            "list.tally"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "collections.Counter herhangi bir yinelenebilir nesnedeki frekansları otomatik sayar."
+        },
+        {
+          "id": "d20-q2",
+          "soru": "Büyük bir veri grubunda 'deger in koleksiyon' üyelik kontrolü en hızlı (O(1)) hangisinde çalışır?",
+          "secenekler": [
+            "list",
+            "tuple",
+            "set veya dict",
+            "str"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "set ve dict arka planda hash tablosu kullandığı için ortalama O(1) sürede arama yapar."
+        },
+        {
+          "id": "d20-q3",
+          "soru": "Kuyruğun en başından O(1) hızında eleman çıkarmak için hangi yapı tercih edilmelidir?",
+          "secenekler": [
+            "collections.deque (.popleft())",
+            "list (.pop(0))",
+            "tuple",
+            "int"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "list.pop(0) tüm elemanları kaydırdığı için O(n) sürer; deque.popleft() ise O(1) sabit zamandadır."
+        },
+        {
+          "id": "d20-q4",
+          "soru": "Sıralı bir listede İkili Arama (Binary Search) algoritmasının zaman karmaşıklığı nedir?",
+          "secenekler": [
+            "O(n²)",
+            "O(n)",
+            "O(log n)",
+            "O(n!)"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Her adımda arama aralığını yarıya indirdiği için O(log n) karmaşıklığa sahiptir."
+        },
+        {
+          "id": "d20-q5",
+          "soru": "assert 2 + 2 == 5 satırı çalıştırıldığında hangi hata fırlatılır?",
+          "secenekler": [
+            "ValueError",
+            "AssertionError",
+            "SyntaxError",
+            "TypeError"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "assert yanındaki koşul False olursa Python AssertionError üretir."
+        },
+        {
+          "id": "d20-q6",
+          "soru": "Counter(['a', 'b', 'a']).most_common(1) ifadesi ne döndürür?",
+          "secenekler": [
+            "'a'",
+            "[('a', 2)]",
+            "{'a': 2}",
+            "2"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "most_common(n) en sık geçen n öğeyi (eleman, adet) demetlerinden oluşan liste olarak döndürür."
+        },
+        {
+          "id": "d20-q7",
+          "soru": "def hesapla(x: int) -> float: satırındaki ': int' ve '-> float' ne işe yarar?",
+          "secenekler": [
+            "Tip ipuçlarıdır (type hints); okunabilirliği ve editör analizini güçlendirir",
+            "Kodu C diline çevirir",
+            "Sadece döngüleri hızlandırır",
+            "Yorum satırı olduğu için silinir"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Tip ipuçları (PEP 484) kodun hangi tipleri bekleyip döndürdüğünü netleştirir ve hata yakalamayı kolaylaştırır."
         }
       ]
     }
