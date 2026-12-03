@@ -1,0 +1,19 @@
+{
+  "name": "Pyss — Sıfırdan Python Öğren",
+  "short_name": "Pyss",
+  "description": "Sıfırdan etkileşimli Python dersleri, 5 Boss arenası ve 4 şıklı Hız Yarışı.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pyss" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <title>Pyss — Sıfırdan Python Öğren &amp; Oyun Arenası</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Üst Gezinme Çubuğu -->
+    <header class="topbar">
+      <div class="brand-group">
+        <button class="btn btn-icon mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Ders menüsünü aç" title="Dersler ve Bosslar">
+          ☰
+        </button>
+        <div class="brand" id="brandHome" title="Derslere dön">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#pyssGrad)"/>
+            <path d="M12 13.5C12 11.567 13.567 10 15.5 10H20.5C22.433 10 24 11.567 24 13.5V16.5C24 18.433 22.433 20 20.5 20H15.5C13.567 20 12 21.567 12 23.5V26" stroke="#08111F" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="15.5" cy="14" r="1.6" fill="#08111F"/>
+            <circle cx="21.5" cy="24.5" r="2.2" fill="#FDE047"/>
+            <defs>
+              <linearGradient id="pyssGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#34D399"/>
+                <stop offset="1" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Pyss</span>
+          <span class="brand-tag">Python RPG &amp; Eğitim</span>
+        </div>
+      </div>
+      </div>
+
+      <div class="xp-hud" aria-label="Seviye, Seri, Kombo ve XP Durumu">
+        <div class="xp-meta">
+          <span class="level-pill" id="levelPill">Seviye 1 · Python Çırağı</span>
+          <span class="streak-pill" id="streakPill" title="Günlük çalışma serin">🔥 0 Gün</span>
+          <span class="combo-pill hidden" id="comboPill" title="Üst üste doğru çözerek +10 XP bonus kazan!">🔥 x0</span>
+          <span class="xp-numbers" id="xpNumbers">0 XP</span>
+        </div>
+        <div class="xp-bar-track">
+          <div class="xp-bar-fill" id="xpBarFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-bug" id="bugBtn" type="button" title="10 hatalı Python kodunu bul ve düzelt">
+          <span class="icon">🐛</span>
+          <span class="btn-label">Bug Avı</span>
+          <span class="count-pill" id="bugCount">0/10</span>
+        </button>
+        <button class="btn btn-speed" id="speedBtn" type="button" title="4 şıklı süreli Python hız yarışı">
+          <span class="icon">⚡</span>
+          <span class="btn-label">Hız Yarışı</span>
+        </button>
+        <button class="btn btn-arena" id="arenaBtn" type="button" title="5 Boss savaşı ve oyun tarzı mini projeler">
+          <span class="icon">🎮</span>
+          <span class="btn-label">Bosslar</span>
+          <span class="count-pill" id="arenaCount">0/5</span>
+        </button>
+        <button class="btn btn-ghost" id="cheatBtn" type="button" title="Python hızlı kopya kağıdı">
+          <span class="icon">📖</span>
+          <span class="btn-label">Rehber</span>
+        </button>
+        <button class="btn btn-ghost" id="playgroundBtn" type="button" title="Serbest Python deneme alanı">
+          <span class="icon">🧪</span>
+          <span class="btn-label">Serbest</span>
+        </button>
+        <button class="btn btn-ghost" id="badgesBtn" type="button" title="Kazanılan rozetler">
+          <span class="icon">🏅</span>
+          <span class="btn-label">Rozetler</span>
+          <span class="count-pill" id="badgeCount">0/14</span>
+        </button>
+        <button class="btn btn-icon" id="soundToggleBtn" type="button" title="Ses efektlerini aç/kapat" aria-label="Ses efektleri">
+          🔊
+        </button>
+        <button class="btn btn-icon" id="themeToggleBtn" type="button" title="Tema değiştir" aria-label="Tema değiştir">
+          ☀️
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobil Menü Arka Planı -->
+    <div class="mobile-backdrop hidden" id="mobileBackdrop"></div>
+
+    <!-- Ana Çalışma Alanı -->
+    <div class="workspace" id="workspace">
+      <!-- Sol Kenar Çubuğu: Ders Yolculuğu & Boss Arenası -->
+      <aside class="sidebar" id="sidebar">
+        <div class="mobile-drawer-head">
+          <strong>🐍 Pyss Menü</strong>
+          <button class="btn btn-icon" id="closeMobileMenuBtn" type="button" aria-label="Menüyü kapat">✕</button>
+        </div>
+        <div class="sidebar-section daily-quests-box">
+          <div class="sidebar-header">
+            <h2>🔥 Günün Görevleri</h2>
+            <span class="progress-text streak-side-text" id="sidebarStreakText">0 Gün Seri</span>
+          </div>
+          <div class="daily-quests-list" id="dailyQuestsList"></div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-header">
+            <h2>⚔️ Oyun Modları</h2>
+            <span class="progress-text arena-text" id="arenaProgressText">0 / 5 Boss</span>
+          </div>
+          <nav class="boss-mini-list" id="bossSidebarList" aria-label="Boss Oyun Projeleri"></nav>
+          <button class="boss-mini-btn bug-mini-btn" id="sidebarBugBtn" type="button">
+            <span class="boss-mini-icon">🐛</span>
+            <span class="boss-mini-text">
+              <span class="boss-mini-name">Bug Avı (Hata Düzelt)</span>
+              <span class="boss-mini-sub" id="sidebarBugSub">0 / 10 Bug</span>
+            </span>
+          </button>
+          <button class="boss-mini-btn speed-mini-btn" id="sidebarSpeedBtn" type="button">
+            <span class="boss-mini-icon">⚡</span>
+            <span class="boss-mini-text">
+              <span class="boss-mini-name">Hız Yarışı (4 Şıklı)</span>
+              <span class="boss-mini-sub" id="sidebarSpeedSub">Rekor: 0 Puan</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-header">
+          <h2>📚 Ders Yolculuğu</h2>
+          <span class="progress-text" id="courseProgressText">0 / 14 Ders</span>
+        </div>
+        <div class="course-bar-track">
+          <div class="course-bar-fill" id="courseBarFill" style="width: 0%"></div>
+        </div>
+
+        <nav class="lesson-list" id="lessonList" aria-label="Python Dersleri">
+          <!-- JS ile doldurulur -->
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="ota-footer-row">
+            <span class="version-pill" id="appVersionPill">v1.5.0</span>
+            <button class="btn btn-xs btn-secondary" id="checkUpdateBtn" type="button" title="GitHub üzerinden yeni ders ve güncellemeleri kontrol et">
+              🔄 Güncelle
+            </button>
+          </div>
+          <button class="btn-link-danger" id="resetProgressBtn" type="button">
+            İlerlemeyi Sıfırla
+          </button>
+        </div>
+      </aside>
+
+      <!-- Orta Panel: Ders, Boss Arenası veya Serbest Alan -->
+      <main class="content-pane" id="contentPane">
+        <!-- Ders Modu -->
+        <div id="lessonView">
+          <div class="lesson-header">
+            <div class="lesson-badges">
+              <span class="meta-chip" id="lessonOrderChip">Ders 1</span>
+              <span class="meta-chip" id="lessonLevelChip">Başlangıç</span>
+              <span class="meta-chip" id="lessonTimeChip">~5 dk</span>
+            </div>
+            <h1 id="lessonTitle">Yükleniyor...</h1>
+            <p class="lesson-subtitle" id="lessonSubtitle"></p>
+
+            <div class="tab-bar" role="tablist">
+              <button class="tab-btn active" id="tabLearn" type="button" role="tab" aria-selected="true">
+                📖 Konu &amp; Görev
+                <span class="tab-status" id="taskTabStatus"></span>
+              </button>
+              <button class="tab-btn" id="tabQuiz" type="button" role="tab" aria-selected="false">
+                📝 Mini Quiz
+                <span class="tab-status" id="quizTabStatus"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sekme 1: Konu Anlatımı + Görev -->
+          <section class="tab-panel" id="learnPanel">
+            <div class="concepts-stack" id="conceptsContainer"></div>
+
+            <div class="card example-card">
+              <div class="card-header">
+                <span class="card-title">💡 Örnek Kod</span>
+                <button class="btn btn-sm btn-secondary" id="tryExampleBtn" type="button">
+                  Editörde Dene ↗
+                </button>
+              </div>
+              <pre class="code-snippet"><code id="exampleCode"></code></pre>
+            </div>
+
+            <div class="card mission-card">
+              <div class="card-header">
+                <span class="card-title">🎯 Kod Görevi: <span id="missionTitle"></span></span>
+                <span class="xp-badge" id="missionXpBadge">+50 XP</span>
+              </div>
+              <p class="mission-desc" id="missionDesc"></p>
+
+              <div class="hints-area">
+                <div class="hints-toolbar">
+                  <button class="btn btn-sm btn-ghost" id="hintBtn" type="button">
+                    💡 İpucu Al (<span id="hintCounter">0/3</span>)
+                  </button>
+                  <button class="btn btn-sm btn-ghost hidden" id="restoreTaskBtn" type="button">
+                    ↩ Görev Koduna Dön
+                  </button>
+                </div>
+                <div class="hints-list" id="hintsList"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sekme 2: Mini Quiz -->
+          <section class="tab-panel hidden" id="quizPanel">
+            <div class="quiz-intro">
+              <div>
+                <h3>Konu Sonu Mini Quiz (<span id="quizCountLabel">7 Soru</span>)</h3>
+                <p id="quizIntroText">En az 5/7 doğru yaparak bonus XP kazan ve dersi tamamla.</p>
+              </div>
+              <span class="xp-badge" id="quizXpBadge">+35 XP</span>
+            </div>
+
+            <div class="quiz-questions" id="quizContainer"></div>
+
+            <div class="quiz-actions">
+              <button class="btn btn-primary" id="submitQuizBtn" type="button">
+                ✓ Cevapları Kontrol Et
+              </button>
+            </div>
+
+            <div class="quiz-result hidden" id="quizResultBox"></div>
+          </section>
+        </div>
+
+        <!-- Boss Oyun Arenası Modu -->
+        <div id="arenaView" class="hidden">
+          <div class="arena-top-nav">
+            <button class="btn btn-sm btn-ghost" id="arenaBackBtn" type="button">
+              ← Derslere Dön
+            </button>
+            <div class="arena-switcher" id="arenaSwitcher"></div>
+          </div>
+
+          <div class="boss-stage-card" id="bossStageCard">
+            <div class="boss-stage-head">
+              <div class="boss-avatar-wrap" id="bossAvatarWrap">
+                <span class="boss-avatar" id="bossAvatar">🎯</span>
+              </div>
+              <div class="boss-info">
+                <div class="lesson-badges">
+                  <span class="meta-chip boss-chip" id="bossDiffChip">Boss · Temel</span>
+                  <span class="xp-badge" id="bossXpBadge">+150 XP</span>
+                </div>
+                <h1 id="bossName">Sayı Büyücüsü</h1>
+                <p class="lesson-subtitle" id="bossProjectTitle"></p>
+              </div>
+            </div>
+
+            <div class="boss-hp-block">
+              <div class="boss-hp-meta">
+                <span id="bossHpLabel">❤️ Boss Canı (HP)</span>
+                <span class="boss-hp-numbers" id="bossHpNumbers">100 / 100 HP</span>
+              </div>
+              <div class="boss-hp-track">
+                <div class="boss-hp-fill" id="bossHpFill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="boss-tags" id="bossTags"></div>
+          </div>
+
+          <div class="card story-card">
+            <div class="card-header">
+              <span class="card-title">📜 Savaş Hikayesi</span>
+            </div>
+            <p class="story-text" id="bossStory"></p>
+          </div>
+
+          <div class="card mission-card boss-mission-card">
+            <div class="card-header">
+              <span class="card-title">⚔️ Boss'u Yenmek İçin Görev Adımları</span>
+            </div>
+            <ul class="boss-goals" id="bossGoals"></ul>
+
+            <div class="hints-area">
+              <div class="hints-toolbar">
+                <button class="btn btn-sm btn-ghost" id="bossHintBtn" type="button">
+                  💡 Savaş İpucu Al (<span id="bossHintCounter">0/3</span>)
+                </button>
+              </div>
+              <div class="hints-list" id="bossHintsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bug Avı Modu -->
+        <div id="bugView" class="hidden">
+          <div class="arena-top-nav">
+            <button class="btn btn-sm btn-ghost" id="bugBackBtn" type="button">
+              ← Derslere Dön
+            </button>
+            <div class="arena-switcher" id="bugSwitcher"></div>
+          </div>
+
+          <div class="bug-stage-card" id="bugStageCard">
+            <div class="boss-stage-head">
+              <div class="boss-avatar-wrap bug-avatar-wrap">
+                <span class="boss-avatar" id="bugAvatar">🐛</span>
+              </div>
+              <div class="boss-info">
+                <div class="lesson-badges">
+                  <span class="meta-chip bug-chip" id="bugDiffChip">Kolay</span>
+                  <span class="meta-chip" id="bugCategoryChip">Yazım Hatası</span>
+                  <span class="xp-badge" id="bugXpBadge">+45 XP</span>
+                </div>
+                <h1 id="bugTitle">Bug #1</h1>
+                <p class="lesson-subtitle" id="bugStory"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mission-card bug-mission-card">
+            <div class="card-header">
+              <span class="card-title">🔧 Düzeltme Görevi: <span id="bugMissionTitle"></span></span>
+            </div>
+            <p class="mission-desc" id="bugMissionDesc"></p>
+            <div class="hints-area">
+              <div class="hints-toolbar">
+                <button class="btn btn-sm btn-ghost" id="bugHintBtn" type="button">
+                  💡 İpucu Al (<span id="bugHintCounter">0/3</span>)
+                </button>
+              </div>
+              <div class="hints-list" id="bugHintsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hız Yarışı Modu -->
+        <div id="speedView" class="hidden">
+          <div class="speed-shell">
+            <!-- 1. Başlangıç Lobisi -->
+            <div id="speedLobby" class="speed-lobby">
+              <div class="speed-hero">
+                <div class="speed-hero-badge">⚡ ARCADE MODU · 4 ŞIKLI TEST</div>
+                <h1>Pyss Hız Yarışı</h1>
+                <p>
+                  Süreye karşı Python bilginle yarış! Her <strong>doğru cevap</strong> puan, seri bonusu ve ekstra süre kazandırır.
+                  Her <strong>yanlış cevapta hasar yersin</strong> — canın sıfırlanmadan en yüksek skoru kır!
+                </p>
+
+                <div class="speed-records">
+                  <div class="record-box">
+                    <span class="record-label">🏆 En Yüksek Skor</span>
+                    <strong id="speedBestScore">0</strong>
+                  </div>
+                  <div class="record-box">
+                    <span class="record-label">🔥 En İyi Seri</span>
+                    <strong id="speedBestStreak">0</strong>
+                  </div>
+                  <div class="record-box">
+                    <span class="record-label">🎮 Oynanan Tur</span>
+                    <strong id="speedPlayCount">0</strong>
+                  </div>
+                </div>
+
+                <div class="speed-diff-picker" role="radiogroup" aria-label="Hız yarışı zorluğu">
+                  <button class="diff-card active" data-diff="classic" type="button">
+                    <strong>⚡ Klasik Mod</strong>
+                    <span>60 sn · 100 HP · Yanlışta -25 HP · Doğruda +2 sn</span>
+                  </button>
+                  <button class="diff-card" data-diff="hard" type="button">
+                    <strong>🔥 Zorlu Mod</strong>
+                    <span>45 sn · 100 HP · Yanlışta -34 HP · Doğruda +1 sn</span>
+                  </button>
+                </div>
+
+                <div class="speed-lobby-actions">
+                  <button class="btn btn-speed-start" id="startSpeedBtn" type="button">
+                    ⚡ Yarışı Başlat!
+                  </button>
+                  <button class="btn btn-ghost" id="speedBackBtn" type="button">
+                    ← Derslere Dön
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Canlı Yarış Ekranı -->
+            <div id="speedPlaying" class="hidden">
+              <div class="speed-hud">
+                <div class="player-hp-card" id="playerHpCard">
+                  <div class="player-hp-meta">
+                    <span>❤️ Senin Canın</span>
+                    <span id="playerHpText">100 / 100 HP</span>
+                  </div>
+                  <div class="player-hp-track">
+                    <div class="player-hp-fill" id="playerHpFill" style="width: 100%"></div>
+                  </div>
+                  <span class="damage-float hidden" id="damageFloat">-25 HP!</span>
+                </div>
+
+                <div class="speed-stat-pill timer-pill" id="speedTimerPill">
+                  <span>⏱️ Süre</span>
+                  <strong id="speedTimerText">60s</strong>
+                </div>
+
+                <div class="speed-stat-pill">
+                  <span>⭐ Skor</span>
+                  <strong id="speedScoreText">0</strong>
+                </div>
+
+                <div class="speed-stat-pill">
+                  <span>🔥 Seri</span>
+                  <strong id="speedStreakText">x0</strong>
+                </div>
+              </div>
+
+              <div class="speed-time-track">
+                <div class="speed-time-fill" id="speedTimeFill" style="width: 100%"></div>
+              </div>
+
+              <div class="speed-question-card" id="speedQuestionCard">
+                <div class="speed-q-meta">
+                  <span class="meta-chip" id="speedTopicChip">Konu</span>
+                  <span class="meta-chip" id="speedQCounter">Soru 1</span>
+                  <span class="shortcut-hint">Klavye: 1 - 4</span>
+                </div>
+                <h2 class="speed-q-title" id="speedQuestionText">Soru yükleniyor...</h2>
+                <div class="speed-options-grid" id="speedOptionsGrid"></div>
+                <div class="speed-feedback hidden" id="speedFeedback"></div>
+              </div>
+
+              <div class="speed-footer-bar">
+                <button class="btn btn-sm btn-ghost" id="stopSpeedBtn" type="button">
+                  ⏹ Yarışı Bitir
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Yarış Sonu Özet Ekranı -->
+            <div id="speedSummary" class="hidden">
+              <div class="speed-summary-card">
+                <div class="summary-icon" id="speedSummaryIcon">🏁</div>
+                <h1 id="speedSummaryTitle">Yarış Bitti!</h1>
+                <p class="lesson-subtitle" id="speedSummarySubtitle"></p>
+
+                <div class="speed-records">
+                  <div class="record-box">
+                    <span class="record-label">⭐ Toplam Skor</span>
+                    <strong id="sumScore">0</strong>
+                  </div>
+                  <div class="record-box">
+                    <span class="record-label">✅ Doğru / ❌ Yanlış</span>
+                    <strong id="sumAccuracy">0 / 0</strong>
+                  </div>
+                  <div class="record-box">
+                    <span class="record-label">❤️ Kalan Can</span>
+                    <strong id="sumHp">0 HP</strong>
+                  </div>
+                  <div class="record-box">
+                    <span class="record-label">✨ Kazanılan XP</span>
+                    <strong id="sumXp">+0 XP</strong>
+                  </div>
+                </div>
+
+                <div class="speed-lobby-actions">
+                  <button class="btn btn-speed-start" id="retrySpeedBtn" type="button">
+                    🔁 Tekrar Yarış
+                  </button>
+                  <button class="btn btn-ghost" id="summaryBackBtn" type="button">
+                    📚 Derslere Dön
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Serbest Kod Alanı Modu -->
+        <div id="playgroundView" class="hidden">
+          <div class="lesson-header">
+            <div class="lesson-badges">
+              <span class="meta-chip">Serbest Mod</span>
+              <span class="meta-chip">Python 3</span>
+            </div>
+            <h1>Serbest Kod Alanı</h1>
+            <p class="lesson-subtitle">
+              Burada öğrendiğin tüm Python komutlarını özgürce deneyebilirsin. Hata yaparsan Türkçe hata rehberi yanında!
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">⚡ Hızlı Deneme Şablonları</span>
+            </div>
+            <div class="template-chips">
+              <button class="btn btn-sm btn-secondary template-btn" data-template="hello" type="button">Merhaba &amp; f-string</button>
+              <button class="btn btn-sm btn-secondary template-btn" data-template="loop" type="button">Çarpım Tablosu</button>
+              <button class="btn btn-sm btn-secondary template-btn" data-template="func" type="button">Sözlük &amp; Fonksiyon</button>
+              <button class="btn btn-sm btn-secondary template-btn" data-template="error" type="button">Hata Rehberini Test Et</button>
+            </div>
+          </div>
+
+          <div class="playground-back-wrap">
+            <button class="btn btn-ghost" id="backToLessonsBtn" type="button">
+              ← Derslere Geri Dön
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Sağ Panel: Canlı Kod Editörü ve Çıktı Konsolu -->
+      <section class="editor-pane" aria-label="Python Kod Editörü">
+        <div class="editor-topbar">
+          <div class="editor-file">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="filename" id="editorFilename">kodun.py</span>
+            <span class="shortcut-hint">Ctrl + Enter: Çalıştır</span>
+          </div>
+          <div class="editor-tools">
+            <button class="btn btn-xs btn-ghost" id="resetCodeBtn" type="button" title="Başlangıç koduna dön">
+              ↺ Sıfırla
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-wrap">
+          <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+          <div class="editor-stage">
+            <pre class="code-highlight" id="codeHighlight" aria-hidden="true"></pre>
+            <textarea
+              id="codeEditor"
+              class="code-editor"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              autocorrect="off"
+              placeholder="# Python kodunu buraya yaz..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="stdin-bar">
+          <details id="stdinDetails">
+            <summary>⌨️ Girdi (<code>input()</code> değerleri — her satır bir girdi)</summary>
+            <textarea
+              id="stdinInput"
+              class="stdin-textarea"
+              rows="2"
+              placeholder="Örnek:&#10;Semih&#10;20"
+            ></textarea>
+          </details>
+        </div>
+
+        <div class="editor-actions">
+          <button class="btn btn-secondary" id="runCodeBtn" type="button">
+            ▶ Çalıştır
+          </button>
+          <button class="btn btn-primary" id="checkTaskBtn" type="button">
+            ✓ Görevi Kontrol Et
+          </button>
+        </div>
+
+        <!-- Çıktı ve Türkçe Hata Rehberi -->
+        <div class="console-pane">
+          <div class="console-header">
+            <span>Çıktı &amp; Sonuç</span>
+            <span class="exec-time" id="execTime"></span>
+          </div>
+          <div class="console-body" id="consoleBody">
+            <div class="console-empty">
+              Kodunu yazıp <strong>Çalıştır</strong> veya <strong>Görevi Kontrol Et</strong> butonuna bas.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Rozetler Modalı -->
+  <div class="modal-backdrop hidden" id="badgesModal" role="dialog" aria-modal="true" aria-labelledby="badgesModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="badgesModalTitle">🏅 Pyss Rozetlerin</h2>
+        <button class="btn btn-icon" id="closeBadgesBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+  </div>
+
+  <!-- Hızlı Başvuru (Python Kopya Kağıdı) Modalı -->
+  <div class="modal-backdrop hidden" id="cheatModal" role="dialog" aria-modal="true" aria-labelledby="cheatModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="cheatModalTitle">📖 Python Hızlı Başvuru (Kopya Kağıdı)</h2>
+        <button class="btn btn-icon" id="closeCheatBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="cheat-toolbar">
+        <input
+          type="search"
+          id="cheatSearchInput"
+          class="cheat-search"
+          placeholder="🔍 Ara: for, dict, sqlite, class, open..."
+        />
+        <div class="cheat-cats" id="cheatCats"></div>
+      </div>
+      <div class="cheat-grid" id="cheatGrid"></div>
+    </div>
+  </div>
+
+  <!-- Konfeti ve Bildirim (Toast) Alanı -->
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/syntax.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+{
+  "uygulama": "Pyss",
+  "surum": "1.0.0",
+  "buglar": [
+    {
+      "id": "bug-1",
+      "sira": 1,
+      "baslik": "Kayıp Tırnak ve Büyük Harf",
+      "zorluk": "Kolay",
+      "kategori": "Yazım Hatası",
+      "xp_odulu": 40,
+      "hikaye": "Yeni stajyer karşılama mesajını ekrana basmak istedi ama Python ilk satırda hata fırlattı. İki küçük yazım hatasını yakalayıp kodu kurtar!",
+      "gorev": {
+        "baslik": "print() Yazım Hatasını Düzelt",
+        "aciklama": "Kodun hatasız çalışmasını sağla ve ekrana tam olarak \"Pyss Bug Avı Başladı!\" yazdır.",
+        "baslangic_kodu": "mesaj = \"Pyss Bug Avı Başladı!\nPrint(mesaj)",
+        "ornek_cozum": "mesaj = \"Pyss Bug Avı Başladı!\"\nprint(mesaj)",
+        "beklenen_cikti": "Pyss Bug Avı Başladı!",
+        "gerekli_ifadeler": [
+          "mesaj",
+          "print("
+        ],
+        "ipuclari": [
+          "Metin (str) ifadelerinin başında açılan tırnak işareti satır sonunda kapatılmalıdır.",
+          "Python büyük/küçük harfe duyarlıdır; Print yerine küçük harflerle print yazmalısın.",
+          "Tam çözüm:\nmesaj = \"Pyss Bug Avı Başladı!\"\nprint(mesaj)"
+        ]
+      }
+    },
+    {
+      "id": "bug-2",
+      "sira": 2,
+      "baslik": "Metin ile Sayı Toplanır mı?",
+      "zorluk": "Kolay",
+      "kategori": "Veri Tipi Hatası",
+      "xp_odulu": 45,
+      "hikaye": "Sepet toplamını hesaplayan betik, formdan metin (str) olarak gelen ürün fiyatını doğrudan tam sayıyla toplamaya çalışınca TypeError verip çöktü.",
+      "gorev": {
+        "baslik": "Tip Dönüşümüyle Toplamı Hesapla",
+        "aciklama": "fiyat değerini int() ile tam sayıya çevirip kargo ücretiyle topla ve ekrana tam olarak \"Toplam: 150 TL\" yazdır.",
+        "baslangic_kodu": "fiyat = \"120\"\nkargo = 30\ntoplam = fiyat + kargo\nprint(f\"Toplam: {toplam} TL\")",
+        "ornek_cozum": "fiyat = \"120\"\nkargo = 30\ntoplam = int(fiyat) + kargo\nprint(f\"Toplam: {toplam} TL\")",
+        "beklenen_cikti": "Toplam: 150 TL",
+        "gerekli_ifadeler": [
+          "int(",
+          "toplam",
+          "print("
+        ],
+        "ipuclari": [
+          "\"120\" tırnak içinde olduğu için str tipindedir ve bir int ile doğrudan toplanamaz.",
+          "Toplama işleminden önce fiyat değişkenini int(fiyat) ile tam sayıya dönüştür.",
+          "Tam çözüm:\nfiyat = \"120\"\nkargo = 30\ntoplam = int(fiyat) + kargo\nprint(f\"Toplam: {toplam} TL\")"
+        ]
+      }
+    },
+    {
+      "id": "bug-3",
+      "sira": 3,
+      "baslik": "İki Nokta ve Girinti Tuzağı",
+      "zorluk": "Kolay",
+      "kategori": "Koşul / Girinti",
+      "xp_odulu": 50,
+      "hikaye": "Sınav geçme kontrolü yapan kodda karşılaştırma operatörü, iki nokta ve girinti birbirine karışmış. Tam 70 puan alan öğrencinin geçmesi gerekiyor!",
+      "gorev": {
+        "baslik": "Koşul İfadesini ve Girintiyi Düzelt",
+        "aciklama": "puan 70 veya üzeri olduğunda (puan >= 70) ekrana \"Geçti\", aksi halde \"Kaldı\" yazdıracak şekilde if/else bloğunu düzelt.",
+        "baslangic_kodu": "puan = 70\nif puan = 70\nprint(\"Geçti\")\nelse:\n    print(\"Kaldı\")",
+        "ornek_cozum": "puan = 70\nif puan >= 70:\n    print(\"Geçti\")\nelse:\n    print(\"Kaldı\")",
+        "beklenen_cikti": "Geçti",
+        "gerekli_ifadeler": [
+          "if ",
+          ">=",
+          "else:",
+          "print("
+        ],
+        "ipuclari": [
+          "Koşul satırında = atama operatörüdür; 'büyük veya eşit' için >= kullanmalı ve satırı iki nokta (:) ile bitirmelisin.",
+          "if bloğunun içindeki print(\"Geçti\") satırını 4 boşluk içeri girintile.",
+          "Tam çözüm:\npuan = 70\nif puan >= 70:\n    print(\"Geçti\")\nelse:\n    print(\"Kaldı\")"
+        ]
+      }
+    },
+    {
+      "id": "bug-4",
+      "sira": 4,
+      "baslik": "Eksik Kalan Toplam Döngüsü",
+      "zorluk": "Kolay",
+      "kategori": "Döngü Mantığı",
+      "xp_odulu": 55,
+      "hikaye": "1'den 5'e kadar (5 dahil) olan sayıların toplamını 15 bulması gereken döngü, hem range() üst sınırı hem de toplama ataması yüzünden yanlış sonuç üretiyor.",
+      "gorev": {
+        "baslik": "range() Sınırını ve Toplamı Düzelt",
+        "aciklama": "1'den 5'e kadar (5 dahil) tüm tam sayıları toplayıp ekrana tam olarak \"15\" yazdır.",
+        "baslangic_kodu": "toplam = 0\nfor sayi in range(1, 5):\n    toplam = sayi\nprint(toplam)",
+        "ornek_cozum": "toplam = 0\nfor sayi in range(1, 6):\n    toplam += sayi\nprint(toplam)",
+        "beklenen_cikti": "15",
+        "gerekli_ifadeler": [
+          "for ",
+          "range(",
+          "print("
+        ],
+        "ipuclari": [
+          "range(1, 5) üst sınırı dahil etmez (1, 2, 3, 4 üretir); 5'i dahil etmek için range(1, 6) yaz.",
+          "toplam = sayi önceki değeri siler; üzerine eklemek için toplam += sayi kullanmalısın.",
+          "Tam çözüm:\ntoplam = 0\nfor sayi in range(1, 6):\n    toplam += sayi\nprint(toplam)"
+        ]
+      }
+    },
+    {
+      "id": "bug-5",
+      "sira": 5,
+      "baslik": "Sınırı Aşan Liste İndeksi",
+      "zorluk": "Orta",
+      "kategori": "Liste İndeksi",
+      "xp_odulu": 60,
+      "hikaye": "Liderlik tablosunun son sırasındaki oyuncuyu yazdırmak isteyen kod IndexError verip durdu. Python'da indekslerin 0'dan başladığını hatırlama vakti!",
+      "gorev": {
+        "baslik": "Son Elemana Güvenle Eriş",
+        "aciklama": "oyuncular listesindeki son oyuncuyu (\"Zeynep\") doğru indeksle seç ve ekrana tam olarak \"Son oyuncu: Zeynep\" yazdır.",
+        "baslangic_kodu": "oyuncular = [\"Ali\", \"Ayşe\", \"Kerem\", \"Zeynep\"]\nson_oyuncu = oyuncular[len(oyuncular)]\nprint(f\"Son oyuncu: {son_oyuncu}\")",
+        "ornek_cozum": "oyuncular = [\"Ali\", \"Ayşe\", \"Kerem\", \"Zeynep\"]\nson_oyuncu = oyuncular[-1]\nprint(f\"Son oyuncu: {son_oyuncu}\")",
+        "beklenen_cikti": "Son oyuncu: Zeynep",
+        "gerekli_ifadeler": [
+          "oyuncular[",
+          "print("
+        ],
+        "ipuclari": [
+          "4 elemanlı bir listede geçerli pozitif indeksler 0, 1, 2 ve 3'tür; 4 sınırı aşar.",
+          "Son elemanı almak için oyuncular[-1] veya oyuncular[len(oyuncular) - 1] kullanabilirsin.",
+          "Tam çözüm:\noyuncular = [\"Ali\", \"Ayşe\", \"Kerem\", \"Zeynep\"]\nson_oyuncu = oyuncular[-1]\nprint(f\"Son oyuncu: {son_oyuncu}\")"
+        ]
+      }
+    },
+    {
+      "id": "bug-6",
+      "sira": 6,
+      "baslik": "Kayıp Anahtarın Peşinde",
+      "zorluk": "Orta",
+      "kategori": "Sözlük Erişimi",
+      "xp_odulu": 65,
+      "hikaye": "Kullanıcı profili sözlüğünde tanımlı olmayan 'sehir' anahtarına köşeli parantezle erişilince KeyError fırlatıldı. Eksik alanlarda varsayılan değer dönmek şart!",
+      "gorev": {
+        "baslik": "Sözlükten .get() ile Güvenli Okuma Yap",
+        "aciklama": "profil sözlüğünde \"sehir\" anahtarı yoksa hata vermek yerine \"Belirtilmedi\" döndürmek için .get() kullan ve ekrana \"Şehir: Belirtilmedi\" yazdır.",
+        "baslangic_kodu": "profil = {\"ad\": \"Deniz\", \"seviye\": 4}\nsehir = profil[\"sehir\"]\nprint(f\"Şehir: {sehir}\")",
+        "ornek_cozum": "profil = {\"ad\": \"Deniz\", \"seviye\": 4}\nsehir = profil.get(\"sehir\", \"Belirtilmedi\")\nprint(f\"Şehir: {sehir}\")",
+        "beklenen_cikti": "Şehir: Belirtilmedi",
+        "gerekli_ifadeler": [
+          ".get(",
+          "profil",
+          "print("
+        ],
+        "ipuclari": [
+          "Sözlükte olmayan bir anahtarı profil[\"sehir\"] ile okumak KeyError üretir.",
+          "profil.get(\"sehir\", \"Belirtilmedi\") kullanarak anahtar yoksa varsayılan değer döndürebilirsin.",
+          "Tam çözüm:\nprofil = {\"ad\": \"Deniz\", \"seviye\": 4}\nsehir = profil.get(\"sehir\", \"Belirtilmedi\")\nprint(f\"Şehir: {sehir}\")"
+        ]
+      }
+    },
+    {
+      "id": "bug-7",
+      "sira": 7,
+      "baslik": "None Döndüren İndirim Fonksiyonu",
+      "zorluk": "Orta",
+      "kategori": "Fonksiyon Dönüşü",
+      "xp_odulu": 70,
+      "hikaye": "İndirimli fiyatı hesaplayan fonksiyon sonucu ekrana yazdırıyor ama return ile geri döndürmeyi unutmuş. Üzerine kargo eklenmeye çalışılınca None + 15 hatası patlıyor!",
+      "gorev": {
+        "baslik": "return Ekleyip Fonksiyonu Düzelt",
+        "aciklama": "indirimli_fiyat(fiyat, oran) fonksiyonunun hesaplanan yeni fiyatı return ile döndürmesini sağla. Ardından indirimli_fiyat(200, 20) + 15 sonucunu (175) ekrana yazdır.",
+        "baslangic_kodu": "def indirimli_fiyat(fiyat, oran):\n    yeni_fiyat = fiyat - (fiyat * oran // 100)\n    print(yeni_fiyat)\n\n\ntoplam = indirimli_fiyat(200, 20) + 15\nprint(toplam)",
+        "ornek_cozum": "def indirimli_fiyat(fiyat, oran):\n    yeni_fiyat = fiyat - (fiyat * oran // 100)\n    return yeni_fiyat\n\n\ntoplam = indirimli_fiyat(200, 20) + 15\nprint(toplam)",
+        "beklenen_cikti": "175",
+        "gerekli_ifadeler": [
+          "def indirimli_fiyat",
+          "return",
+          "print("
+        ],
+        "fonksiyon_testleri": [
+          {
+            "ad": "indirimli_fiyat",
+            "argumanlar": [
+              200,
+              20
+            ],
+            "beklenen": 160
+          },
+          {
+            "ad": "indirimli_fiyat",
+            "argumanlar": [
+              100,
+              10
+            ],
+            "beklenen": 90
+          }
+        ],
+        "ipuclari": [
+          "return ifadesi olmayan fonksiyonlar otomatik olarak None döndürür.",
+          "Fonksiyon içindeki print(yeni_fiyat) satırını return yeni_fiyat ile değiştir.",
+          "Tam çözüm:\ndef indirimli_fiyat(fiyat, oran):\n    yeni_fiyat = fiyat - (fiyat * oran // 100)\n    return yeni_fiyat\n\n\ntoplam = indirimli_fiyat(200, 20) + 15\nprint(toplam)"
+        ]
+      }
+    },
+    {
+      "id": "bug-8",
+      "sira": 8,
+      "baslik": "Sıfıra Bölme Çöküşü",
+      "zorluk": "Zor",
+      "kategori": "Hata Yönetimi",
+      "xp_odulu": 80,
+      "hikaye": "Ortalama hesaplayan fonksiyon boş bir liste aldığında ZeroDivisionError fırlatarak tüm raporlama akışını durduruyor. Hata yönetimiyle fonksiyonu zırhla!",
+      "gorev": {
+        "baslik": "ZeroDivisionError Hatasını Yakala",
+        "aciklama": "ortalama_hesapla(sayilar) fonksiyonunu try / except ZeroDivisionError ile koru ve boş liste geldiğinde 0 döndür. Program [10, 20, 30] için 20.0, [] için 0 yazdırmalıdır.",
+        "baslangic_kodu": "def ortalama_hesapla(sayilar):\n    return sum(sayilar) / len(sayilar)\n\n\nprint(ortalama_hesapla([10, 20, 30]))\nprint(ortalama_hesapla([]))",
+        "ornek_cozum": "def ortalama_hesapla(sayilar):\n    try:\n        return sum(sayilar) / len(sayilar)\n    except ZeroDivisionError:\n        return 0\n\n\nprint(ortalama_hesapla([10, 20, 30]))\nprint(ortalama_hesapla([]))",
+        "beklenen_cikti": "20.0\n0",
+        "gerekli_ifadeler": [
+          "def ortalama_hesapla",
+          "try:",
+          "except ZeroDivisionError:"
+        ],
+        "fonksiyon_testleri": [
+          {
+            "ad": "ortalama_hesapla",
+            "argumanlar": [
+              [
+                10,
+                20,
+                30
+              ]
+            ],
+            "beklenen": 20.0
+          },
+          {
+            "ad": "ortalama_hesapla",
+            "argumanlar": [
+              []
+            ],
+            "beklenen": 0
+          }
+        ],
+        "ipuclari": [
+          "len([]) değeri 0 olduğu için bölme işlemi ZeroDivisionError üretir.",
+          "Bölme satırını try: bloğuna al, except ZeroDivisionError: bloğunda return 0 yaz.",
+          "Tam çözüm:\ndef ortalama_hesapla(sayilar):\n    try:\n        return sum(sayilar) / len(sayilar)\n    except ZeroDivisionError:\n        return 0\n\n\nprint(ortalama_hesapla([10, 20, 30]))\nprint(ortalama_hesapla([]))"
+        ]
+      }
+    },
+    {
+      "id": "bug-9",
+      "sira": 9,
+      "baslik": "Kendini Unutan Sınıf Metodu",
+      "zorluk": "Zor",
+      "kategori": "OOP (self)",
+      "xp_odulu": 85,
+      "hikaye": "Karakter sınıfının kurucu metodu özellikleri nesneye bağlamayı unutmuş, tanit() metodu da self parametresini kaybetmiş. Kahraman kendini tanıtamadan hata veriyor!",
+      "gorev": {
+        "baslik": "__init__ ve self Kullanımını Düzelt",
+        "aciklama": "__init__ içinde ad ve guc özelliklerini self ile nesneye ata, tanit(self) metoduna self parametresini ekle. Ekrana tam olarak \"Kahraman: Ada (Güç: 90)\" yazdır.",
+        "baslangic_kodu": "class Karakter:\n    def __init__(self, ad, guc):\n        ad = ad\n        guc = guc\n\n    def tanit():\n        return f\"Kahraman: {self.ad} (Güç: {self.guc})\"\n\n\nk = Karakter(\"Ada\", 90)\nprint(k.tanit())",
+        "ornek_cozum": "class Karakter:\n    def __init__(self, ad, guc):\n        self.ad = ad\n        self.guc = guc\n\n    def tanit(self):\n        return f\"Kahraman: {self.ad} (Güç: {self.guc})\"\n\n\nk = Karakter(\"Ada\", 90)\nprint(k.tanit())",
+        "beklenen_cikti": "Kahraman: Ada (Güç: 90)",
+        "gerekli_ifadeler": [
+          "class Karakter",
+          "self.ad",
+          "self.guc",
+          "def tanit(self)"
+        ],
+        "ipuclari": [
+          "__init__ içindeki ad = ad ataması yerel değişkene yapılır; nesne özelliği için self.ad = ad ve self.guc = guc yazmalısın.",
+          "Sınıf içindeki tüm örnek metotları ilk parametre olarak self almalıdır: def tanit(self):",
+          "Tam çözüm:\nclass Karakter:\n    def __init__(self, ad, guc):\n        self.ad = ad\n        self.guc = guc\n\n    def tanit(self):\n        return f\"Kahraman: {self.ad} (Güç: {self.guc})\"\n\n\nk = Karakter(\"Ada\", 90)\nprint(k.tanit())"
+        ]
+      }
+    },
+    {
+      "id": "bug-10",
+      "sira": 10,
+      "baslik": "Bozuk SQLite Sorgusu ve Parametre",
+      "zorluk": "Zor",
+      "kategori": "SQLite Sorgusu",
+      "xp_odulu": 90,
+      "hikaye": "Bellek içi SQLite veri tabanından puanı 80'in üzerindeki öğrencileri çekmeye çalışan sorguda hem SQL anahtar kelimesi hem de tek elemanlı parametre demeti hatalı yazılmış.",
+      "gorev": {
+        "baslik": "SQLite Sorgusunu ve Parametreyi Düzelt",
+        "aciklama": "SELECT sorgusundaki \"FORM\" yazım hatasını \"FROM\" yap ve parametre olarak tek elemanlı demet (80,) gönder. Ekrana alfabetik sırayla \"Ece\" ve \"Mert\" alt alta yazdırılmalıdır.",
+        "baslangic_kodu": "import sqlite3\n\nbaglanti = sqlite3.connect(\":memory:\")\nimlec = baglanti.cursor()\nimlec.execute(\"CREATE TABLE ogrenciler (ad TEXT, puan INTEGER)\")\nimlec.executemany(\n    \"INSERT INTO ogrenciler VALUES (?, ?)\",\n    [(\"Mert\", 92), (\"Ali\", 65), (\"Ece\", 88)],\n)\n\nimlec.execute(\n    \"SELECT ad FORM ogrenciler WHERE puan > ? ORDER BY ad\",\n    (80),\n)\nfor satir in imlec.fetchall():\n    print(satir[0])\n\nbaglanti.close()",
+        "ornek_cozum": "import sqlite3\n\nbaglanti = sqlite3.connect(\":memory:\")\nimlec = baglanti.cursor()\nimlec.execute(\"CREATE TABLE ogrenciler (ad TEXT, puan INTEGER)\")\nimlec.executemany(\n    \"INSERT INTO ogrenciler VALUES (?, ?)\",\n    [(\"Mert\", 92), (\"Ali\", 65), (\"Ece\", 88)],\n)\n\nimlec.execute(\n    \"SELECT ad FROM ogrenciler WHERE puan > ? ORDER BY ad\",\n    (80,),\n)\nfor satir in imlec.fetchall():\n    print(satir[0])\n\nbaglanti.close()",
+        "beklenen_cikti": "Ece\nMert",
+        "gerekli_ifadeler": [
+          "import sqlite3",
+          "SELECT",
+          "FROM ogrenciler",
+          "WHERE"
+        ],
+        "ipuclari": [
+          "SQL sorgusunda tablo adı belirtilirken FORM değil FROM anahtar kelimesi kullanılır.",
+          "Python'da (80) yalnızca bir tam sayıdır; tek elemanlı demet (tuple) oluşturmak için virgül koymalısın: (80,)",
+          "Tam çözüm: Sorguyu \"SELECT ad FROM ogrenciler WHERE puan > ? ORDER BY ad\" ve parametreyi (80,) olarak güncelle."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "uygulama": "Pyss",
+  "surum": "1.1.0",
+  "oyunlar": [
+    {
+      "id": "boss-1",
+      "sira": 1,
+      "boss_adi": "Sayı Büyücüsü",
+      "boss_ikon": "🎯",
+      "baslik": "Mini Proje 1: Sayı Tahmin Motoru",
+      "alt_baslik": "Koşullar ve fonksiyonlarla akıllı tahmin motoru yaz",
+      "zorluk": "Boss · Temel",
+      "xp_odulu": 150,
+      "max_hp": 100,
+      "etiketler": [
+        "if / elif / else",
+        "def & return",
+        "Karşılaştırma"
+      ],
+      "hikaye": "Sayı Büyücüsü aklından gizli bir sayı tuttu! Onu yenmek için oyuncunun tahminini değerlendirip doğru yönlendirmeyi döndüren tahmin motorunu kodlamalısın.",
+      "hedefler": [
+        "tahmin_kontrol(gizli, tahmin) fonksiyonunu tanımla.",
+        "tahmin < gizli ise \"Yukarı!\" döndür.",
+        "tahmin > gizli ise \"Aşağı!\" döndür.",
+        "tahmin == gizli ise \"Bildin!\" döndür ve print(tahmin_kontrol(42, 42)) ile \"Bildin!\" yazdır."
+      ],
+      "gorev": {
+        "baslik": "Sayı Büyücüsü'nü Yen",
+        "aciklama": "tahmin_kontrol(gizli, tahmin) fonksiyonunu tamamla: küçükse \"Yukarı!\", büyükse \"Aşağı!\", eşitse \"Bildin!\" döndürsün ve ekrana \"Bildin!\" yazdırsın.",
+        "baslangic_kodu": "# Boss 1: Sayı Tahmin Motoru\ndef tahmin_kontrol(gizli, tahmin):\n    # tahmin < gizli -> \"Yukarı!\"\n    # tahmin > gizli -> \"Aşağı!\"\n    # eşitse -> \"Bildin!\"\n    pass\n\nprint(tahmin_kontrol(42, 42))\n",
+        "ornek_cozum": "def tahmin_kontrol(gizli, tahmin):\n    if tahmin < gizli:\n        return \"Yukarı!\"\n    elif tahmin > gizli:\n        return \"Aşağı!\"\n    else:\n        return \"Bildin!\"\n\nprint(tahmin_kontrol(42, 42))",
+        "beklenen_cikti": "Bildin!",
+        "gerekli_ifadeler": [
+          "def tahmin_kontrol",
+          "if",
+          "return"
+        ],
+        "fonksiyon_testleri": [
+          {
+            "ad": "tahmin_kontrol",
+            "argumanlar": [
+              50,
+              20
+            ],
+            "beklenen": "Yukarı!"
+          },
+          {
+            "ad": "tahmin_kontrol",
+            "argumanlar": [
+              50,
+              80
+            ],
+            "beklenen": "Aşağı!"
+          },
+          {
+            "ad": "tahmin_kontrol",
+            "argumanlar": [
+              50,
+              50
+            ],
+            "beklenen": "Bildin!"
+          }
+        ],
+        "ipuclari": [
+          "İlk koşul: if tahmin < gizli: return \"Yukarı!\"",
+          "İkinci koşul: elif tahmin > gizli: return \"Aşağı!\" ve else: return \"Bildin!\"",
+          "Tam çözüm:\ndef tahmin_kontrol(gizli, tahmin):\n    if tahmin < gizli:\n        return \"Yukarı!\"\n    elif tahmin > gizli:\n        return \"Aşağı!\"\n    else:\n        return \"Bildin!\"\n\nprint(tahmin_kontrol(42, 42))"
+        ]
+      }
+    },
+    {
+      "id": "boss-2",
+      "sira": 2,
+      "boss_adi": "Zindan Muhafızı",
+      "boss_ikon": "🧙",
+      "baslik": "Mini Proje 2: RPG Kahraman & İksir Envanteri",
+      "alt_baslik": "OOP (class) ve Sözlük (dict) ile gerçek bir oyun karakteri geliştir",
+      "zorluk": "Boss · Orta",
+      "xp_odulu": 200,
+      "max_hp": 120,
+      "etiketler": [
+        "OOP (class)",
+        "Sözlük (dict)",
+        "Metotlar"
+      ],
+      "hikaye": "Zindan Muhafızı kahramanına saldırdı ve canı 60'a düştü! Çantandaki iksirleri yöneten ve canını 100'ü aşmadan yenileyen Kahraman sınıfını yazarak savaşı kazan.",
+      "hedefler": [
+        "Kahraman sınıfında __init__(self, ad, can=100, iksir=2) kurucusunu yaz.",
+        "self.envanter = {\"iksir\": iksir} sözlüğünde iksir sayısını tut.",
+        "iksir_ic(self) metodu: iksir > 0 ise iksiri 1 azalt, canı +25 artır (en fazla 100 olsun) ve yeni canı döndür; iksir 0 ise \"İksir kalmadı\" döndür.",
+        "k = Kahraman(\"Aria\", 60, 1) oluşturup print(k.iksir_ic()) ve print(k.iksir_ic()) ile alt alta \"85\" ve \"İksir kalmadı\" yazdır."
+      ],
+      "gorev": {
+        "baslik": "Zindan Muhafızı'nı Yen",
+        "aciklama": "Kahraman sınıfını ve iksir_ic() metodunu tamamla. Aria (can=60, iksir=1) ilk içişte 85 cana ulaşmalı, ikinci denemede \"İksir kalmadı\" yazmalı.",
+        "baslangic_kodu": "# Boss 2: RPG Kahraman & Envanter Sistemi\nclass Kahraman:\n    def __init__(self, ad, can=100, iksir=2):\n        self.ad = ad\n        self.can = can\n        self.envanter = {\"iksir\": iksir}\n\n    def iksir_ic(self):\n        # Eğer envanterde iksir > 0 ise 1 azalt, canı 25 artır (maks 100) ve self.can döndür\n        # İksir yoksa \"İksir kalmadı\" döndür\n        pass\n\nk = Kahraman(\"Aria\", 60, 1)\nprint(k.iksir_ic())\nprint(k.iksir_ic())\n",
+        "ornek_cozum": "class Kahraman:\n    def __init__(self, ad, can=100, iksir=2):\n        self.ad = ad\n        self.can = can\n        self.envanter = {\"iksir\": iksir}\n\n    def iksir_ic(self):\n        if self.envanter.get(\"iksir\", 0) > 0:\n            self.envanter[\"iksir\"] -= 1\n            self.can = min(100, self.can + 25)\n            return self.can\n        return \"İksir kalmadı\"\n\nk = Kahraman(\"Aria\", 60, 1)\nprint(k.iksir_ic())\nprint(k.iksir_ic())",
+        "beklenen_cikti": "85\nİksir kalmadı",
+        "gerekli_ifadeler": [
+          "class Kahraman",
+          "self.envanter",
+          "def iksir_ic",
+          "return"
+        ],
+        "ipuclari": [
+          "Önce if self.envanter.get(\"iksir\", 0) > 0: ile çantada iksir olup olmadığını kontrol et.",
+          "İksir varsa self.envanter[\"iksir\"] -= 1 yap ve self.can = min(100, self.can + 25) ile canı 100 ile sınırla.",
+          "Tam çözüm:\n    def iksir_ic(self):\n        if self.envanter.get(\"iksir\", 0) > 0:\n            self.envanter[\"iksir\"] -= 1\n            self.can = min(100, self.can + 25)\n            return self.can\n        return \"İksir kalmadı\""
+        ]
+      }
+    },
+    {
+      "id": "boss-3",
+      "sira": 3,
+      "boss_adi": "Veri Ejderhası",
+      "boss_ikon": "🐉",
+      "baslik": "Mini Proje 3: Arena Liderlik Tablosu (SQLite)",
+      "alt_baslik": "SQLite veri tabanı ile en yüksek skorlu şampiyonu bul",
+      "zorluk": "Boss · Final",
+      "xp_odulu": 250,
+      "max_hp": 150,
+      "etiketler": [
+        "sqlite3",
+        "ORDER BY DESC",
+        "SQL CRUD"
+      ],
+      "hikaye": "Final Boss: Veri Ejderhası arena skorlarını karıştırdı! SQLite ile skor tablosunu kur, 3 kahramanın puanını kaydet ve en yüksek puanlı şampiyonu SQL ile sıralayıp ortaya çıkar.",
+      "hedefler": [
+        "sqlite3.connect(\":memory:\") ile skorlar (oyuncu TEXT, puan INTEGER) tablosunu oluştur.",
+        "3 kayıt ekle: (\"Kaan\", 720), (\"Ada\", 950), (\"Mert\", 840).",
+        "SELECT oyuncu, puan FROM skorlar ORDER BY puan DESC LIMIT 1 sorgusuyla şampiyonu çek.",
+        "Ekrana tam olarak \"Şampiyon: Ada (950)\" yazdır."
+      ],
+      "gorev": {
+        "baslik": "Veri Ejderhası'nı Yen",
+        "aciklama": "SQLite tablosuna Kaan (720), Ada (950) ve Mert (840) kayıtlarını ekle, puana göre azalan sıralayıp ekrana \"Şampiyon: Ada (950)\" yazdır.",
+        "baslangic_kodu": "# Final Boss 3: Arena Liderlik Tablosu\nimport sqlite3\n\nbaglanti = sqlite3.connect(\":memory:\")\nimlec = baglanti.cursor()\n\n# 1. skorlar (oyuncu TEXT, puan INTEGER) tablosunu oluştur\n# 2. Kaan (720), Ada (950), Mert (840) kayıtlarını ekle\n# 3. ORDER BY puan DESC ile en yüksek skorlu oyuncuyu bulup \"Şampiyon: Ada (950)\" yazdır\n",
+        "ornek_cozum": "import sqlite3\n\nbaglanti = sqlite3.connect(\":memory:\")\nimlec = baglanti.cursor()\n\nimlec.execute(\"CREATE TABLE skorlar (oyuncu TEXT, puan INTEGER)\")\nimlec.executemany(\n    \"INSERT INTO skorlar VALUES (?, ?)\",\n    [(\"Kaan\", 720), (\"Ada\", 950), (\"Mert\", 840)],\n)\nbaglanti.commit()\n\nimlec.execute(\"SELECT oyuncu, puan FROM skorlar ORDER BY puan DESC LIMIT 1\")\noyuncu, puan = imlec.fetchone()\nprint(f\"Şampiyon: {oyuncu} ({puan})\")\nbaglanti.close()",
+        "beklenen_cikti": "Şampiyon: Ada (950)",
+        "gerekli_ifadeler": [
+          "sqlite3",
+          "CREATE TABLE",
+          "INSERT INTO",
+          "ORDER BY"
+        ],
+        "ipuclari": [
+          "Tablo için: imlec.execute(\"CREATE TABLE skorlar (oyuncu TEXT, puan INTEGER)\")",
+          "Sıralama için: imlec.execute(\"SELECT oyuncu, puan FROM skorlar ORDER BY puan DESC LIMIT 1\")",
+          "Çıktı için: oyuncu, puan = imlec.fetchone() ardından print(f\"Şampiyon: {oyuncu} ({puan})\")"
+        ]
+      }
+    },
+    {
+      "id": "boss-4",
+      "sira": 4,
+      "boss_adi": "Şifre Kırıcı Golem",
+      "boss_ikon": "🔐",
+      "baslik": "Mini Proje 4: Akıllı Şifre Kalkanı",
+      "alt_baslik": "Karakter dizileri, döngüler ve fonksiyonlarla güçlü şifre denetleyici yaz",
+      "zorluk": "Boss · Orta",
+      "xp_odulu": 220,
+      "max_hp": 130,
+      "etiketler": [
+        "Karakter Dizileri",
+        "Döngüler",
+        "def & return"
+      ],
+      "hikaye": "Şifre Kırıcı Golem zayıf parolaları anında kırarak kale kapısına yaklaşıyor! Bir şifrenin en az 8 karakter uzunluğunda ve içinde en az bir rakam barındırdığını doğrulayan kalkan fonksiyonunu kodla.",
+      "hedefler": [
+        "sifre_kontrol(sifre) fonksiyonunu tanımla.",
+        "len(sifre) >= 8 ve şifrede en az 1 rakam (.isdigit()) varsa \"Güçlü\" döndür.",
+        "Bu şartlardan biri bile sağlanmazsa \"Zayıf\" döndür.",
+        "print(sifre_kontrol(\"Pyss2026\")) ile ekrana \"Güçlü\" yazdır."
+      ],
+      "gorev": {
+        "baslik": "Şifre Kırıcı Golem'i Yen",
+        "aciklama": "sifre_kontrol(sifre) fonksiyonunu tamamla: uzunluk en az 8 ve içinde en az bir rakam varsa \"Güçlü\", değilse \"Zayıf\" döndürsün ve \"Pyss2026\" için \"Güçlü\" yazdırsın.",
+        "baslangic_kodu": "# Boss 4: Akıllı Şifre Kalkanı\ndef sifre_kontrol(sifre):\n    # Uzunluk >= 8 VE içinde en az bir rakam varsa \"Güçlü\", yoksa \"Zayıf\" döndür\n    pass\n\nprint(sifre_kontrol(\"Pyss2026\"))\n",
+        "ornek_cozum": "def sifre_kontrol(sifre):\n    rakam_var = False\n    for karakter in sifre:\n        if karakter.isdigit():\n            rakam_var = True\n    if len(sifre) >= 8 and rakam_var:\n        return \"Güçlü\"\n    return \"Zayıf\"\n\nprint(sifre_kontrol(\"Pyss2026\"))",
+        "beklenen_cikti": "Güçlü",
+        "gerekli_ifadeler": [
+          "def sifre_kontrol",
+          "len(",
+          "isdigit",
+          "return"
+        ],
+        "fonksiyon_testleri": [
+          {
+            "ad": "sifre_kontrol",
+            "argumanlar": [
+              "Pyss2026"
+            ],
+            "beklenen": "Güçlü"
+          },
+          {
+            "ad": "sifre_kontrol",
+            "argumanlar": [
+              "kisa1"
+            ],
+            "beklenen": "Zayıf"
+          },
+          {
+            "ad": "sifre_kontrol",
+            "argumanlar": [
+              "SadeceHarf"
+            ],
+            "beklenen": "Zayıf"
+          }
+        ],
+        "ipuclari": [
+          "Bir for döngüsüyle sifre içindeki her karakteri gezip karakter.isdigit() ile rakam olup olmadığını kontrol edebilirsin.",
+          "Sonunda if len(sifre) >= 8 and rakam_var: return \"Güçlü\" else: return \"Zayıf\" yaz.",
+          "Tam çözüm:\ndef sifre_kontrol(sifre):\n    rakam_var = any(k.isdigit() for k in sifre)\n    if len(sifre) >= 8 and rakam_var:\n        return \"Güçlü\"\n    return \"Zayıf\"\n\nprint(sifre_kontrol(\"Pyss2026\"))"
+        ]
+      }
+    },
+    {
+      "id": "boss-5",
+      "sira": 5,
+      "boss_adi": "Kaos Lordu",
+      "boss_ikon": "⚡",
+      "baslik": "Final Boss 5: Hata Korumalı Skor Raporlayıcı",
+      "alt_baslik": "Dosya yönetimi (with open) ve hata yönetimini (try/except) birleştir",
+      "zorluk": "Final Boss",
+      "xp_odulu": 300,
+      "max_hp": 180,
+      "etiketler": [
+        "Dosya Yönetimi",
+        "try / except",
+        "Listeler & def"
+      ],
+      "hikaye": "Final Boss Kaos Lordu boş skor listeleri göndererek raporlama sistemini çökertmeye çalışıyor! ZeroDivisionError hatasını yakalayan ve geçerli puanların ortalamasını dosyaya yazıp geri okuyan sarsılmaz fonksiyonu inşa et.",
+      "hedefler": [
+        "rapor_olustur(dosya_adi, puanlar) fonksiyonunu tanımla.",
+        "try / except ZeroDivisionError kullanarak sum(puanlar) / len(puanlar) ortalamasını hesapla; liste boşsa \"Veri yok\" döndür.",
+        "Ortalama hesaplanırsa with open(dosya_adi, \"w\", encoding=\"utf-8\") ile f\"Ortalama: {ort}\" yaz, ardından \"r\" ile okuyup içeriği döndür.",
+        "print(rapor_olustur(\"skor.txt\", [80, 90, 100])) ve print(rapor_olustur(\"bos.txt\", [])) ile alt alta \"Ortalama: 90.0\" ve \"Veri yok\" yazdır."
+      ],
+      "gorev": {
+        "baslik": "Kaos Lordu'nu Yen",
+        "aciklama": "rapor_olustur(dosya_adi, puanlar) fonksiyonunu try/except ZeroDivisionError ve with open(...) ile tamamla.",
+        "baslangic_kodu": "# Final Boss 5: Hata Korumalı Skor Raporlayıcı\ndef rapor_olustur(dosya_adi, puanlar):\n    # 1. try içinde sum(puanlar) / len(puanlar) hesapla (boşsa ZeroDivisionError -> \"Veri yok\")\n    # 2. with open(dosya_adi, \"w\", encoding=\"utf-8\") ile f\"Ortalama: {ort}\" yaz\n    # 3. Dosyayı \"r\" ile okuyup döndür\n    pass\n\nprint(rapor_olustur(\"skor.txt\", [80, 90, 100]))\nprint(rapor_olustur(\"bos.txt\", []))\n",
+        "ornek_cozum": "def rapor_olustur(dosya_adi, puanlar):\n    try:\n        ort = sum(puanlar) / len(puanlar)\n    except ZeroDivisionError:\n        return \"Veri yok\"\n    with open(dosya_adi, \"w\", encoding=\"utf-8\") as f:\n        f.write(f\"Ortalama: {ort}\")\n    with open(dosya_adi, \"r\", encoding=\"utf-8\") as f:\n        return f.read()\n\nprint(rapor_olustur(\"skor.txt\", [80, 90, 100]))\nprint(rapor_olustur(\"bos.txt\", []))",
+        "beklenen_cikti": "Ortalama: 90.0\nVeri yok",
+        "gerekli_ifadeler": [
+          "def rapor_olustur",
+          "try:",
+          "ZeroDivisionError",
+          "with open("
+        ],
+        "fonksiyon_testleri": [
+          {
+            "ad": "rapor_olustur",
+            "argumanlar": [
+              "t1.txt",
+              [
+                60,
+                80
+              ]
+            ],
+            "beklenen": "Ortalama: 70.0"
+          },
+          {
+            "ad": "rapor_olustur",
+            "argumanlar": [
+              "t2.txt",
+              []
+            ],
+            "beklenen": "Veri yok"
+          }
+        ],
+        "ipuclari": [
+          "Önce try: ort = sum(puanlar) / len(puanlar) ardından except ZeroDivisionError: return \"Veri yok\" yaz.",
+          "Dosyaya yazmak için with open(dosya_adi, \"w\", encoding=\"utf-8\") as f: f.write(f\"Ortalama: {ort}\") kullan.",
+          "Sonra aynı dosyayı \"r\" moduyla açıp return f.read() ile içeriği döndür."
+        ]
+      }
+    }
+  ]
+}

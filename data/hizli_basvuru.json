@@ -1,0 +1,103 @@
+{
+  "uygulama": "Pyss",
+  "kartlar": [
+    {
+      "id": "hb-1",
+      "kategori": "Temel",
+      "baslik": "print() ve f-string",
+      "ozet": "print() ekrana çıktı verir; sep değerler arasındaki ayırıcıyı, end ise satır sonunu belirler. f-string ile süslü parantez içine doğrudan değişken ve ifadeler yazılır.",
+      "kod": "ad = \"Pyss\"\nsurum = 1.4\nprint(\"Merhaba\", ad, sep=\" - \")      # Merhaba - Pyss\nprint(\"Yükleniyor\", end=\"...\")       # Alt satıra geçmez\nprint(\"Hazır!\")\nprint(f\"{ad} v{surum:.1f} aktif!\")   # Pyss v1.4 aktif!"
+    },
+    {
+      "id": "hb-2",
+      "kategori": "Temel",
+      "baslik": "Değişkenler & Tipler",
+      "ozet": "Python dinamik tiplidir: str, int, float ve bool en temel veri tipleridir. type() ile tip kontrolü, int()/float()/str() ile tip dönüşümü yapılır.",
+      "kod": "isim = \"Ada\"          # str\nyas = 24              # int\npuan = 92.5           # float\naktif = True          # bool\nprint(type(puan))     # <class 'float'>\nsayi = int(\"42\") + 8  # Metinden tam sayıya dönüşüm -> 50"
+    },
+    {
+      "id": "hb-3",
+      "kategori": "Temel",
+      "baslik": "Karakter Dizileri (str)",
+      "ozet": "Metinler indekslenebilir, dilimlenebilir ([başlangıç:bitiş]) ve değiştirilemez (immutable) yapılardır. strip(), lower(), replace() ve split() yeni bir metin döndürür.",
+      "kod": "metin = \"  Python Öğren  \"\ntemiz = metin.strip()                # Kenar boşluklarını siler\nprint(temiz.upper())                 # PYTHON ÖĞREN\nprint(temiz[0:6])                    # Python\nprint(temiz.replace(\"Öğren\", \"Yaz\")) # Python Yaz\nkelimeler = temiz.split()            # ['Python', 'Öğren']"
+    },
+    {
+      "id": "hb-4",
+      "kategori": "Temel",
+      "baslik": "Operatörler",
+      "ozet": "Aritmetik (// tam bölme, % mod, ** üs), karşılaştırma (==, !=, >=) ve mantıksal (and, or, not) operatörler hesaplama ve karar süreçlerinin temelidir.",
+      "kod": "print(17 // 5)       # Tam bölme -> 3\nprint(17 % 5)        # Kalan (mod) -> 2\nprint(2 ** 4)        # Üs alma -> 16\npuan = 85\npuan += 5            # Kısaltılmış atama -> 90\nprint(puan >= 80 and not puan > 100)  # True"
+    },
+    {
+      "id": "hb-5",
+      "kategori": "Kontrol",
+      "baslik": "if / elif / else",
+      "ozet": "Koşullu dallanma ilk doğru bloğu çalıştırır ve kalanları atlar. Her koşul iki nokta (:) ile biter ve bloğun içi 4 boşluk girintilenir.",
+      "kod": "not_puani = 82\nif not_puani >= 90:\n    sonuc = \"Pekiyi\"\nelif not_puani >= 70:\n    sonuc = \"İyi\"\nelse:\n    sonuc = \"Geliştirilmeli\"\nprint(sonuc)  # İyi"
+    },
+    {
+      "id": "hb-6",
+      "kategori": "Kontrol",
+      "baslik": "for & while Döngüleri",
+      "ozet": "for bilinen bir dizi veya range() üzerinde gezinir; while ise koşul True kaldıkça tekrarlar. break döngüyü sonlandırır, continue o adımı atlar.",
+      "kod": "for i in range(1, 6):\n    if i == 3:\n        continue          # 3'ü atla\n    print(i, end=\" \")     # 1 2 4 5\n\nsayac = 3\nwhile sayac > 0:\n    sayac -= 1            # Koşulu bozmayı unutma!"
+    },
+    {
+      "id": "hb-7",
+      "kategori": "Veri Yapıları",
+      "baslik": "Listeler (list)",
+      "ozet": "Listeler sıralı ve değiştirilebilir koleksiyonlardır; indeksleme 0'dan, sondan erişim -1'den başlar. append(), pop(), sort() ve liste üreteci (comprehension) sık kullanılır.",
+      "kod": "diller = [\"Python\", \"Go\"]\ndiller.append(\"Rust\")             # Sona ekle\nprint(diller[-1])                 # Son eleman -> Rust\nson = diller.pop()                # Son elemanı çıkarır\nkareler = [x * x for x in range(1, 5)]  # [1, 4, 9, 16]\nprint(len(kareler), sum(kareler))       # 4 30"
+    },
+    {
+      "id": "hb-8",
+      "kategori": "Veri Yapıları",
+      "baslik": "Sözlük, Demet, Küme",
+      "ozet": "dict anahtar:değer eşler ve .get() ile güvenli okunur; tuple değiştirilemez sıralı yapıdır; set ise benzersiz elemanlar tutar.",
+      "kod": "kisi = {\"ad\": \"Ece\", \"xp\": 120}\nprint(kisi.get(\"rol\", \"Üye\"))     # Güvenli okuma -> Üye\nfor k, v in kisi.items():\n    print(k, v)\nkoordinat = (41.0, 29.0)          # Demet (değiştirilemez)\netiketler = {\"py\", \"kod\", \"py\"}   # Küme -> {'py', 'kod'}"
+    },
+    {
+      "id": "hb-9",
+      "kategori": "Kontrol",
+      "baslik": "Fonksiyonlar (def)",
+      "ozet": "def ile tanımlanan fonksiyonlar kodu tekrar kullanılabilir kılar; varsayılan parametre alabilir ve return ile çağıran yere değer döndürür.",
+      "kod": "def selamla(ad, unvan=\"Geliştirici\"):\n    \"\"\"Kişiye özel karşılama metni döndürür.\"\"\"\n    return f\"Merhaba {unvan} {ad}!\"\n\nprint(selamla(\"Kerem\"))           # Merhaba Geliştirici Kerem!\nprint(selamla(\"Deniz\", \"Kaptan\")) # Merhaba Kaptan Deniz!"
+    },
+    {
+      "id": "hb-10",
+      "kategori": "İleri",
+      "baslik": "Hata Yönetimi (try/except)",
+      "ozet": "Riskli kodlar try içine, özel hata yakalama except bloğuna yazılır. else hata olmadığında, finally ise her durumda çalışır.",
+      "kod": "def guvenli_bol(a, b):\n    try:\n        sonuc = a / b\n    except ZeroDivisionError:\n        return \"Sıfıra bölünemez\"\n    else:\n        return sonuc\nprint(guvenli_bol(10, 0))         # Sıfıra bölünemez"
+    },
+    {
+      "id": "hb-11",
+      "kategori": "İleri",
+      "baslik": "Modüller (import)",
+      "ozet": "Python standart kütüphanesindeki hazır araçları import veya from ... import ile projene dahil edebilirsin; as ile kısa takma ad verilebilir.",
+      "kod": "import math\nimport random as rnd\nfrom datetime import date\n\nprint(math.sqrt(81))              # 9.0\nprint(rnd.choice([\"A\", \"B\"]))     # Rastgele seçim\nprint(date.today().year)          # Güncel yıl"
+    },
+    {
+      "id": "hb-12",
+      "kategori": "İleri",
+      "baslik": "Dosya Yönetimi (with open)",
+      "ozet": "with open(...) bağlam yöneticisi dosyayı iş bitince otomatik kapatır. 'w' yazar (sıfırlar), 'a' sona ekler, 'r' okur; Türkçe için encoding='utf-8' belirt.",
+      "kod": "with open(\"notlar.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Python harika!\\n\")\n\nwith open(\"notlar.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"İkinci satır\\n\")\n\nwith open(\"notlar.txt\", \"r\", encoding=\"utf-8\") as f:\n    icerik = f.read()"
+    },
+    {
+      "id": "hb-13",
+      "kategori": "İleri",
+      "baslik": "Sınıflar ve OOP (class)",
+      "ozet": "class ile kendi nesne şablonunu oluşturursun; __init__ kurucu metodu başlangıç özelliklerini self üzerine atar, metotlar nesnenin davranışlarını tanımlar.",
+      "kod": "class Oyuncu:\n    def __init__(self, ad, xp=0):     # Kurucu metot\n        self.ad, self.xp = ad, xp\n    def puan_ekle(self, miktar):      # Nesne metodu\n        self.xp += miktar\n\no = Oyuncu(\"Ada\")\no.puan_ekle(50)"
+    },
+    {
+      "id": "hb-14",
+      "kategori": "İleri",
+      "baslik": "Veri Tabanı (sqlite3)",
+      "ozet": "sqlite3 ek kurulum gerektirmeden SQL veri tabanı yönetir. Sorgularda SQL enjeksiyonunu önlemek için ? yer tutucusu ve parametre demeti kullanılır; yazma sonrası commit() çağrılır.",
+      "kod": "import sqlite3\nconn = sqlite3.connect(\":memory:\")          # Bellek içi VT\ncur = conn.cursor()\ncur.execute(\"CREATE TABLE notlar (ad TEXT, puan INT)\")\ncur.execute(\"INSERT INTO notlar VALUES (?, ?)\", (\"Ada\", 95))\nconn.commit()                               # Değişiklikleri kaydet\nprint(cur.execute(\"SELECT * FROM notlar\").fetchall())\nconn.close()"
+    }
+  ]
+}

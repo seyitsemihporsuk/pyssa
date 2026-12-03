@@ -1,0 +1,2052 @@
+{
+  "uygulama": "Pyss",
+  "surum": "1.3.0",
+  "dersler": [
+    {
+      "id": "ders-1",
+      "sira": 1,
+      "baslik": "Merhaba Python & print()",
+      "alt_baslik": "İlk Python kodunu yaz, ekrana çıktı ver ve sözdizimini kavra",
+      "sure_dk": 8,
+      "zorluk": "Başlangıç",
+      "gorev_xp": 50,
+      "quiz_xp": 35,
+      "anlatim": [
+        {
+          "baslik": "Python Nedir ve Nasıl Çalışır?",
+          "metin": "Python, okunması İngilizceye çok benzeyen, hem yeni başlayanların hem de profesyonellerin kullandığı modern bir programlama dilidir. Yazdığın komutları yukarıdan aşağıya satır satır okur ve sırayla çalıştırır.",
+          "kod": "print(\"1. satır çalışır\")\nprint(\"2. satır sonra çalışır\")",
+          "ipucu": "Python büyük/küçük harfe duyarlıdır; print() doğru, Print() ise hata verir."
+        },
+        {
+          "baslik": "Ekrana Yazı Yazdırmak: print()",
+          "metin": "Programın ürettiği sonuçları kullanıcıya göstermek için yerleşik print() fonksiyonunu kullanırız. Parantez içine bir veya virgülle ayrılmış birden fazla değer yazabilirsin.",
+          "kod": "print(\"Merhaba Pyss!\")\nprint(\"Python\", 3, \"ile başlıyoruz\")"
+        },
+        {
+          "baslik": "Metinler ve Tırnak İşaretleri",
+          "metin": "Metin ifadeleri mutlaka çift tırnak (\"...\") veya tek tırnak ('...') içine alınır. Metnin içinde kesme işareti geçiyorsa dışarıda çift tırnak kullanmak işini çok kolaylaştırır.",
+          "kod": "print(\"Türkiye'nin en keyifli Python rehberi\")\nprint('Tek tırnak da geçerlidir')",
+          "ipucu": "Tırnak açıp kapatmayı unutursan SyntaxError (Yazım Hatası) alırsın."
+        },
+        {
+          "baslik": "sep ve end Parametreleri",
+          "metin": "print() birden fazla değer yazarken aralarına varsayılan olarak tek boşluk koyar (sep=' ') ve satır sonunda alt satıra geçer (end='\\n'). Bu davranışı sep ve end ile değiştirebilirsin.",
+          "kod": "print(\"2026\", \"12\", \"01\", sep=\"-\")\nprint(\"Aynı\", end=\" \")\nprint(\"satırda!\")"
+        },
+        {
+          "baslik": "Yorum Satırları (#) ile Not Almak",
+          "metin": "# işaretiyle başlayan kısımlar yorum satırıdır; Python bu metinleri tamamen görmezden gelir. Karmaşık adımları kendine veya takım arkadaşlarına açıklamak için kullanılır.",
+          "kod": "# Bu satır çalışmaz, sadece nottur\nprint(\"Kod çalıştı!\")  # Satır sonuna da yorum yazılabilir"
+        }
+      ],
+      "ornek_kod": "# Bu bir yorum satırıdır, ekrana yazılmaz\nprint(\"Pyss ile Python öğreniyorum!\")\nprint(\"Yıl:\", 2026)\nprint(\"A\", \"B\", \"C\", sep=\"-\")",
+      "gorev": {
+        "baslik": "İlk Çıktını Yazdır",
+        "aciklama": "print() fonksiyonunu kullanarak ekrana tam olarak \"Merhaba Pyss\" yazdır.",
+        "baslangic_kodu": "# Aşağıya ekrana Merhaba Pyss yazdıran Python kodunu yaz\n",
+        "ornek_cozum": "print(\"Merhaba Pyss\")",
+        "beklenen_cikti": "Merhaba Pyss",
+        "gerekli_ifadeler": [
+          "print("
+        ],
+        "ipuclari": [
+          "Ekrana yazı yazdırmak için print(...) komutunu kullanmalısın.",
+          "Metin ifadesini tırnak içine almayı unutma: \"Merhaba Pyss\"",
+          "Tam çözüm: print(\"Merhaba Pyss\")"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d1-q1",
+          "soru": "Python'da ekrana yazı yazdırmak için hangi fonksiyon kullanılır?",
+          "secenekler": [
+            "echo()",
+            "print()",
+            "write()",
+            "show()"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "print() Python'ın yerleşik ekrana yazdırma fonksiyonudur."
+        },
+        {
+          "id": "d1-q2",
+          "soru": "Python kodunda # işareti ne işe yarar?",
+          "secenekler": [
+            "Yorum satırı ekler, Python bu satırı çalıştırmaz",
+            "Kodu kalıcı olarak siler",
+            "İki sayıyı çarpar",
+            "Programı durdurur"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "# işareti ile başlayan kısımlar kodun içine açıklama notu yazmak için kullanılır."
+        },
+        {
+          "id": "d1-q3",
+          "soru": "print(\"A\", \"B\", \"C\", sep=\"-\") komutunun çıktısı nedir?",
+          "secenekler": [
+            "A B C",
+            "ABC",
+            "A-B-C",
+            "A,B,C"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "sep parametresi, print() içine verilen değerlerin arasına hangi ayırıcının konacağını belirler."
+        },
+        {
+          "id": "d1-q4",
+          "soru": "Aşağıdaki print kullanımlarından hangisi büyük/küçük harf kuralı yüzünden hata verir?",
+          "secenekler": [
+            "print(\"Merhaba\")",
+            "print('Merhaba')",
+            "print(2026)",
+            "Print(\"Merhaba\")"
+          ],
+          "dogru_indeks": 3,
+          "aciklama": "Python büyük/küçük harfe duyarlıdır; fonksiyon adı küçük harflerle print olmalıdır."
+        },
+        {
+          "id": "d1-q5",
+          "soru": "print(\"İlk\", end=\" \") ve hemen ardından print(\"İkinci\") çalışırsa çıktı nasıl görünür?",
+          "secenekler": [
+            "İki ayrı satırda yazılır",
+            "İlk İkinci (aynı satırda)",
+            "Hata verir",
+            "Sadece İlk yazılır"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "end=\" \" satır sonunda alt satıra geçmek yerine tek boşluk bırakır."
+        },
+        {
+          "id": "d1-q6",
+          "soru": "İçinde kesme işareti bulunan Ali'nin kitabı metnini en temiz nasıl yazdırırız?",
+          "secenekler": [
+            "print('Ali'nin kitabı')",
+            "print(\"Ali'nin kitabı\")",
+            "print(\"Ali'nin kitabı\"\")",
+            "print(Ali'nin kitabı)"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Dışarıda çift tırnak (\"Ali'nin kitabı\") kullanıldığında içerideki tek kesme işareti sorun çıkarmaz."
+        },
+        {
+          "id": "d1-q7",
+          "soru": "Python yazdığın bir dosyadaki satırları hangi sırayla çalıştırır?",
+          "secenekler": [
+            "Aşağıdan yukarıya",
+            "Rastgele sırayla",
+            "Yukarıdan aşağıya sırayla",
+            "Önce yorum satırlarını"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Python betikleri aksi belirtilmedikçe (döngü/fonksiyon çağrısı gibi) yukarıdan aşağıya doğru sırayla çalışır."
+        }
+      ]
+    },
+    {
+      "id": "ders-2",
+      "sira": 2,
+      "baslik": "Değişkenler ve Veri Tipleri",
+      "alt_baslik": "Verileri sakla, tiplerini tanı ve birbirine dönüştür",
+      "sure_dk": 10,
+      "zorluk": "Başlangıç",
+      "gorev_xp": 60,
+      "quiz_xp": 35,
+      "anlatim": [
+        {
+          "baslik": "Değişken Nedir ve Nasıl Tanımlanır?",
+          "metin": "Değişkenler verileri bellekte bir isim altında saklamanı sağlar. Eşittir (=) işareti matematikteki eşitlik değil, 'sağdaki değeri soldaki değişkene ata' anlamına gelir.",
+          "kod": "isim = \"Ayşe\"\npuan = 100\npuan = 120  # Değişkenin değeri sonradan güncellenebilir"
+        },
+        {
+          "baslik": "Değişken İsimlendirme Kuralları (PEP 8)",
+          "metin": "Değişken adları harf veya alt çizgi (_) ile başlamalıdır; rakamla başlayamaz ve boşluk içeremez. Python'da çok kelimeli değişkenlerde küçük harf ve alt çizgi (snake_case) tercih edilir.",
+          "kod": "ogrenci_adi = \"Kerem\"\nders_sayisi = 13\n# Yanlış örnekler: 1sayi = 5, ogrenci adi = 'Ali'",
+          "ipucu": "if, for, class, True gibi Python'ın kendi anahtar kelimelerini değişken adı yapamazsın."
+        },
+        {
+          "baslik": "4 Temel Veri Tipi ve type() Fonksiyonu",
+          "metin": "Python'da en sık kullanılan 4 temel tip: str (metin), int (tam sayı), float (ondalıklı sayı) ve bool (True / False). Bir değişkenin tipini öğrenmek için type() kullanılır.",
+          "kod": "ad = \"Pyss\"        # str\nyas = 22           # int\nortalama = 88.5    # float\nmezun_mu = False   # bool\nprint(type(yas))   # <class 'int'>"
+        },
+        {
+          "baslik": "Tip Dönüşümleri: int(), float(), str()",
+          "metin": "Bazen metin olarak gelen \"42\" değerini matematik işleminde kullanmak için int(\"42\") ile tam sayıya çevirmemiz gerekir. Tam tersi olarak bir sayıyı str(42) ile metne dönüştürebilirsin.",
+          "kod": "metin_sayi = \"42\"\ngercek_sayi = int(metin_sayi) + 8\nprint(gercek_sayi)  # 50",
+          "ipucu": "int(\"merhaba\") gibi sayı olmayan bir metni int() içine verirsen ValueError alırsın."
+        },
+        {
+          "baslik": "f-string ile Temiz Metin Biçimlendirme",
+          "metin": "Tırnağın hemen başına f koyarak süslü parantez { } içine değişkenleri ve hatta küçük hesaplamaları yazabilirsin. Hem okunaklıdır hem de sayı-metin birleştirme hatalarını önler.",
+          "kod": "ad = \"Pyss\"\nyil = 2026\nprint(f\"{ad} {yil} sürümü hazır!\")"
+        }
+      ],
+      "ornek_kod": "isim = \"Ayşe\"\nyas = 20\npuan = 95.5\nogrenci_mi = True\n\nprint(f\"Ad: {isim}, Yaş: {yas}\")\nprint(\"Puan tipi:\", type(puan))\nprint(\"Gelecek yıl yaşı:\", yas + 1)",
+      "gorev": {
+        "baslik": "Değişkenleri Tanımla ve Yazdır",
+        "aciklama": "ad değişkenine \"Pyss\" metnini, yil değişkenine 2026 tam sayısını ata. Ardından ekrana tam olarak \"Pyss 2026\" yazdır.",
+        "baslangic_kodu": "# ad ve yil değişkenlerini düzenle ve ekrana \"Pyss 2026\" yazdır\nad = \"\"\nyil = 0\n",
+        "ornek_cozum": "ad = \"Pyss\"\nyil = 2026\nprint(f\"{ad} {yil}\")",
+        "beklenen_cikti": "Pyss 2026",
+        "gerekli_ifadeler": [
+          "ad",
+          "yil",
+          "print("
+        ],
+        "gerekli_degiskenler": {
+          "ad": "Pyss",
+          "yil": 2026
+        },
+        "ipuclari": [
+          "ad = \"Pyss\" ve yil = 2026 şeklinde değişkenlere doğru değerleri ver.",
+          "yil bir tam sayı (int) olmalı; yani tırnak içine alma (2026 yaz).",
+          "Yazdırmak için print(ad, yil) veya print(f\"{ad} {yil}\") kullanabilirsin."
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d2-q1",
+          "soru": "Hangisi geçerli bir tam sayı (int) değişken tanımlamasıdır?",
+          "secenekler": [
+            "yas = \"25\"",
+            "yas = 25",
+            "25 = yas",
+            "yas = 25.0"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Tırnaksız ve noktasız yazılan 25 bir tam sayıdır (int). \"25\" metin (str), 25.0 ise ondalıklı sayıdır (float)."
+        },
+        {
+          "id": "d2-q2",
+          "soru": "f\"Hoş geldin {ad}\" ifadesindeki f harfi ne işe yarar?",
+          "secenekler": [
+            "Yeni bir fonksiyon tanımlar",
+            "Metni büyük harfe çevirir",
+            "Süslü parantez içindeki değişkeni metne yerleştirir (f-string)",
+            "Hata mesajlarını kapatır"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "f-string, metin içinde {degisken} yazarak değerleri kolayca birleştirmeni sağlar."
+        },
+        {
+          "id": "d2-q3",
+          "soru": "Aşağıdaki değişken adlarından hangisi Python kurallarına göre GEÇERSİZDİR?",
+          "secenekler": [
+            "toplam_puan",
+            "_gecici",
+            "2_seviye",
+            "kullaniciAdi"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Python'da değişken isimleri rakamla başlayamaz; 2_seviye yazım hatası verir."
+        },
+        {
+          "id": "d2-q4",
+          "soru": "type(True) ifadesinin çıktısı hangi veri tipini gösterir?",
+          "secenekler": [
+            "bool",
+            "str",
+            "int",
+            "float"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "True ve False değerleri mantıksal veri tipi olan bool sınıfına aittir."
+        },
+        {
+          "id": "d2-q5",
+          "soru": "int(\"15\") + 5 işleminin sonucu nedir?",
+          "secenekler": [
+            "\"155\"",
+            "20",
+            "15.5",
+            "TypeError verir"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "int(\"15\") metni 15 tam sayısına dönüştürür; 15 + 5 işlemi 20 sonucunu verir."
+        },
+        {
+          "id": "d2-q6",
+          "soru": "x = 10 ardından x = \"on\" yazarsak Python ne yapar?",
+          "secenekler": [
+            "Tip değişemeyeceği için hata verir",
+            "x değişkeni artık str tipinde 'on' değerini tutar",
+            "x değeri 10 olarak kalır",
+            "x otomatik silinir"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Python dinamik tipli bir dildir; bir değişkene sonradan farklı tipte yeni bir değer atanabilir."
+        },
+        {
+          "id": "d2-q7",
+          "soru": "PEP 8 standardına göre çok kelimeli değişken isimleri nasıl yazılmalıdır?",
+          "secenekler": [
+            "HEPSİ_BÜYÜK",
+            "bosluk birakarak",
+            "kucuk_harf_ve_alt_cizgi (snake_case)",
+            "Rakamla baslayarak"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Python'da PEP 8 stili değişkenler için ogrenci_notu gibi snake_case kullanımını önerir."
+        }
+      ]
+    },
+    {
+      "id": "ders-3",
+      "sira": 3,
+      "baslik": "Karakter Dizileri (str)",
+      "alt_baslik": "Metinleri indeksle, dilimle, temizle ve dönüştür",
+      "sure_dk": 10,
+      "zorluk": "Başlangıç",
+      "gorev_xp": 65,
+      "quiz_xp": 35,
+      "anlatim": [
+        {
+          "baslik": "Karakter Dizisi ve İndeksleme",
+          "metin": "Karakter dizisi (string), harf, rakam ve sembollerden oluşan sıralı bir dizidir. İlk karakterin indeksi her zaman 0'dır; sondan geriye doğru ise -1, -2 şeklinde erişebilirsin.",
+          "kod": "kelime = \"Python\"\nprint(kelime[0])   # P\nprint(kelime[-1])  # n"
+        },
+        {
+          "baslik": "Dilimleme (Slicing): [baslangic:bitis:adim]",
+          "metin": "Bir metnin belli bir parçasını almak için dilimleme kullanılır. Başlangıç indeksi dahil edilir, bitiş indeksi ise hariç tutulur. Adım değeri -1 verilirse metin tersine çevrilir.",
+          "kod": "metin = \"Programlama\"\nprint(metin[0:7])   # Program\nprint(metin[::-1])  # amalmargorP"
+        },
+        {
+          "baslik": "Büyük/Küçük Harf ve Temizleme Metotları",
+          "metin": ".upper() tüm harfleri büyütür, .lower() küçültür, .title() her kelimenin baş harfini büyütür. Kullanıcı girdilerindeki baştaki/sondaki boşluklar için .strip() çok kullanışlıdır.",
+          "kod": "girdi = \"  pyss dersleri  \"\nprint(girdi.strip().upper())  # PYSS DERSLERI\nprint(girdi.strip().title())  # Pyss Dersleri"
+        },
+        {
+          "baslik": "Arama, Değiştirme ve Parçalama",
+          "metin": ".replace(eski, yeni) metin içindeki parçaları değiştirir, .split() metni boşluklara veya ayırıcıya göre listeye böler, 'in' operatörü ise bir alt metnin geçip geçmediğini kontrol eder.",
+          "kod": "cumle = \"Python zor değil\"\nprint(cumle.replace(\"zor\", \"keyifli\"))\nprint(\"Python\" in cumle)       # True\nprint(cumle.split(\" \"))        # ['Python', 'zor', 'değil']"
+        },
+        {
+          "baslik": "Metinler Değiştirilemezdir (Immutable)",
+          "metin": "Python'da bir karakter dizisinin tek bir harfini doğrudan metin[0] = 'X' diyerek değiştiremezsin. Metotlar orijinal metni bozmaz; her zaman yeni bir metin döndürür.",
+          "kod": "ad = \"pyss\"\nad = ad.upper()  # Yeni metni tekrar değişkene atamalıyız\nprint(ad)",
+          "ipucu": "Sadece ad.upper() yazıp sonuca atama yapmazsan ad değişkeni eski halinde kalır."
+        }
+      ],
+      "ornek_kod": "kelime = \"  Python Öğren  \"\ntemiz = kelime.strip()\nprint(\"Büyük:\", temiz.upper())\nprint(\"İlk 6 harf:\", temiz[0:6])\nprint(\"Ters:\", temiz[::-1])\nprint(\"Uzunluk:\", len(temiz))",
+      "gorev": {
+        "baslik": "Metni Temizle ve Büyüt",
+        "aciklama": "Verilen metin değişkeninin başındaki/sonundaki boşlukları .strip() ile temizle, .upper() ile tüm harfleri büyük yap ve ekrana \"MERHABA PYSS\" yazdır.",
+        "baslangic_kodu": "metin = \"  merhaba pyss  \"\n\n# Boşlukları temizleyip tüm harfleri büyük harfe çevirerek yazdır\n",
+        "ornek_cozum": "metin = \"  merhaba pyss  \"\nsonuc = metin.strip().upper()\nprint(sonuc)",
+        "beklenen_cikti": "MERHABA PYSS",
+        "gerekli_ifadeler": [
+          "strip",
+          "upper"
+        ],
+        "ipuclari": [
+          "metin.strip() başındaki ve sonundaki boşlukları siler.",
+          "Metotları zincirleyebilirsin: metin.strip().upper()",
+          "Tam çözüm:\nmetin = \"  merhaba pyss  \"\nprint(metin.strip().upper())"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d3s-q1",
+          "soru": "dil = \"Python\" iken dil[0:2] ifadesi hangi sonucu verir?",
+          "secenekler": [
+            "\"Pyt\"",
+            "\"Py\"",
+            "\"yt\"",
+            "\"P\""
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Dilimlemede başlangıç indeksi (0) dahil, bitiş indeksi (2) hariçtir; bu yüzden 0 ve 1. karakterler (\"Py\") döner."
+        },
+        {
+          "id": "d3s-q2",
+          "soru": "Bir metnin başındaki ve sonundaki gereksiz boşlukları temizleyen metot hangisidir?",
+          "secenekler": [
+            ".strip()",
+            ".split()",
+            ".upper()",
+            ".replace()"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": ".strip() metodu metnin başındaki ve sonundaki boşluk ve satır sonu karakterlerini temizler."
+        },
+        {
+          "id": "d3s-q3",
+          "soru": "kelime = \"Kodlama\" iken kelime[-1] hangi karakteri verir?",
+          "secenekler": [
+            "\"K\"",
+            "\"m\"",
+            "\"a\"",
+            "Hata verir"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Negatif indeksleme sondan başlar; -1 her zaman son karakteri verir."
+        },
+        {
+          "id": "d3s-q4",
+          "soru": "len(\"Py ss\") ifadesi hangi sayıyı döndürür?",
+          "secenekler": [
+            "4",
+            "5",
+            "6",
+            "3"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Boşluk da bir karakter sayılır; P, y, boşluk, s, s olmak üzere toplam 5 karakter vardır."
+        },
+        {
+          "id": "d3s-q5",
+          "soru": "\"elma,armut,muz\".split(\",\") ifadesinin sonucu nedir?",
+          "secenekler": [
+            "\"elma armut muz\"",
+            "[\"elma\", \"armut\", \"muz\"]",
+            "3",
+            "(\"elma\", \"armut\")"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": ".split(',') metni her virgülden bölerek bir liste oluşturur."
+        },
+        {
+          "id": "d3s-q6",
+          "soru": "\"merhaba\".replace(\"a\", \"e\") çıktısı nedir?",
+          "secenekler": [
+            "\"merhebe\"",
+            "\"merheba\"",
+            "\"merhaba\"",
+            "\"marhaba\""
+          ],
+          "dogru_indeks": 0,
+          "aciklama": ".replace(\"a\", \"e\") metindeki tüm \"a\" harflerini \"e\" ile değiştirir."
+        },
+        {
+          "id": "d3s-q7",
+          "soru": "ad = \"Pyss\" tanımlıysa ad[0] = \"B\" yazdığımızda ne olur?",
+          "secenekler": [
+            "ad artık \"Byss\" olur",
+            "TypeError verir çünkü karakter dizileri değiştirilemez (immutable)",
+            "ad silinir",
+            "ad \"BPyss\" olur"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "String nesneleri yerinde değiştirilemez; yeni bir metin oluşturup atama yapmalısın."
+        }
+      ]
+    },
+    {
+      "id": "ders-4",
+      "sira": 4,
+      "baslik": "Operatörler",
+      "alt_baslik": "Aritmetik, atama, karşılaştırma ve mantıksal operatörler",
+      "sure_dk": 10,
+      "zorluk": "Başlangıç",
+      "gorev_xp": 65,
+      "quiz_xp": 35,
+      "anlatim": [
+        {
+          "baslik": "Aritmetik Operatörler",
+          "metin": "Dört işlem (+, -, *, /) yanında Python'da tam bölme (//), kalan bulma/mod (%) ve üs alma (**) bulunur. Normal bölme (/) her zaman ondalıklı sayı (float) döndürür.",
+          "kod": "print(10 / 2)   # 5.0 (float)\nprint(10 // 3)  # 3   (tam bölüm)\nprint(10 % 3)   # 1   (kalan)\nprint(2 ** 5)   # 32  (2 üzeri 5)"
+        },
+        {
+          "baslik": "İşlem Önceliği ve Parantezler",
+          "metin": "Python matematikteki işlem önceliğini uygular: önce parantez (), sonra üs (**), sonra çarpma/bölme (*, /, //, %), en son toplama/çıkarma (+, -). Karmaşık ifadelerde parantez kullanmak kodu netleştirir.",
+          "kod": "print(2 + 3 * 4)    # 14\nprint((2 + 3) * 4)  # 20"
+        },
+        {
+          "baslik": "Bileşik Atama Operatörleri",
+          "metin": "Bir değişkenin değerini artırıp azaltırken puan = puan + 10 yazmak yerine kısaca puan += 10 yazabiliriz. Aynı kısalık -=, *= ve /= için de geçerlidir.",
+          "kod": "puan = 50\npuan += 25   # puan = 75\npuan *= 2    # puan = 150\nprint(puan)"
+        },
+        {
+          "baslik": "Karşılaştırma Operatörleri",
+          "metin": "İki değeri kıyaslayıp True veya False üretir: == (eşit mi), != (eşit değil mi), > (büyük), < (küçük), >= (büyük eşit), <= (küçük eşit).",
+          "kod": "print(10 == 10)  # True\nprint(10 != 5)   # True\nprint(7 >= 10)   # False",
+          "ipucu": "Tek eşittir (=) değer atar; eşitlik testi için her zaman çift eşittir (==) kullanılır."
+        },
+        {
+          "baslik": "Mantıksal ve Üyelik Operatörleri",
+          "metin": "and tüm koşullar doğruysa True, or en az biri doğruysa True, not ise sonucu tersine çevirir. Üyelik operatörü in ise bir değerin metin veya listede olup olmadığını kontrol eder.",
+          "kod": "yas = 20\nprint(yas >= 18 and yas < 65)  # True\nprint(not False)               # True\nprint(\"a\" in \"elma\")           # True"
+        }
+      ],
+      "ornek_kod": "print(\"Tam bölme:\", 17 // 5)\nprint(\"Kalan:\", 17 % 5)\nprint(\"Üs alma:\", 3 ** 3)\n\npuan = 80\npuan += 15\nprint(\"Yeni puan:\", puan)\nprint(\"Geçti mi?\", puan >= 50 and puan <= 100)",
+      "gorev": {
+        "baslik": "Tam Bölüm ve Kalan Hesapla",
+        "aciklama": "sayi = 17 verildi. bolum değişkenine 17'nin 5'e tam bölümünü (//), kalan değişkenine ise 5'e bölümünden kalanı (%) ata ve print(bolum, kalan) ile ekrana \"3 2\" yazdır.",
+        "baslangic_kodu": "sayi = 17\n\n# bolum için // ve kalan için % operatörünü kullan\nbolum = 0\nkalan = 0\n",
+        "ornek_cozum": "sayi = 17\nbolum = sayi // 5\nkalan = sayi % 5\nprint(bolum, kalan)",
+        "beklenen_cikti": "3 2",
+        "gerekli_ifadeler": [
+          "//",
+          "%"
+        ],
+        "gerekli_degiskenler": {
+          "bolum": 3,
+          "kalan": 2
+        },
+        "ipuclari": [
+          "17'nin 5'e tam bölümü için bolum = sayi // 5 yaz.",
+          "Kalanı bulmak için kalan = sayi % 5 yaz.",
+          "Tam çözüm:\nsayi = 17\nbolum = sayi // 5\nkalan = sayi % 5\nprint(bolum, kalan)"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d4o-q1",
+          "soru": "15 % 4 işleminin sonucu nedir?",
+          "secenekler": [
+            "3.75",
+            "4",
+            "3",
+            "1"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "% (mod) operatörü bölme işleminden kalanı verir. 15'in 4'e bölümünden kalan 3'tür."
+        },
+        {
+          "id": "d4o-q2",
+          "soru": "True and False ifadesinin sonucu nedir?",
+          "secenekler": [
+            "False",
+            "True",
+            "0",
+            "Hata verir"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "and operatörü yalnızca her iki taraf da True olduğunda True döner."
+        },
+        {
+          "id": "d4o-q3",
+          "soru": "2 ** 3 işleminin sonucu nedir?",
+          "secenekler": [
+            "6",
+            "8",
+            "9",
+            "5"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "** operatörü üs alır; 2 üzeri 3 = 8 sonucunu verir."
+        },
+        {
+          "id": "d4o-q4",
+          "soru": "10 / 2 işleminin sonucu ve veri tipi nedir?",
+          "secenekler": [
+            "5 (int)",
+            "5.0 (float)",
+            "2 (int)",
+            "\"5.0\" (str)"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Python 3'te tek eğik çizgi (/) bölme işlemi tam bölünse bile her zaman float döndürür."
+        },
+        {
+          "id": "d4o-q5",
+          "soru": "x = 12 ardından x += 8 çalıştırılırsa x kaç olur?",
+          "secenekler": [
+            "8",
+            "12",
+            "20",
+            "96"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "x += 8 ifadesi x = x + 8 ile aynıdır; 12 + 8 = 20 olur."
+        },
+        {
+          "id": "d4o-q6",
+          "soru": "2 + 3 * 5 işleminin sonucu kaçtır?",
+          "secenekler": [
+            "25",
+            "17",
+            "10",
+            "30"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Çarpma işlemi toplamadan önce yapılır: 3 * 5 = 15, ardından 2 + 15 = 17."
+        },
+        {
+          "id": "d4o-q7",
+          "soru": "not (5 > 10) ifadesinin sonucu nedir?",
+          "secenekler": [
+            "False",
+            "None",
+            "True",
+            "5"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "5 > 10 ifadesi False'tur; başındaki not bunu tersine çevirip True yapar."
+        }
+      ]
+    },
+    {
+      "id": "ders-5",
+      "sira": 5,
+      "baslik": "Koşullu Durumlar (if / elif / else)",
+      "alt_baslik": "Karar dalları, iç içe koşullar ve çoklu kontroller",
+      "sure_dk": 10,
+      "zorluk": "Başlangıç",
+      "gorev_xp": 70,
+      "quiz_xp": 40,
+      "anlatim": [
+        {
+          "baslik": "if Bloğu ile Karar Vermek",
+          "metin": "Bir kod parçasının yalnızca belirli bir koşul sağlandığında çalışmasını istiyorsak if kullanırız. Koşul True ise girintili blok çalışır, False ise atlanır.",
+          "kod": "yas = 21\nif yas >= 18:\n    print(\"Ehliyet alabilir\")"
+        },
+        {
+          "baslik": "else ve elif Dalları",
+          "metin": "İlk koşul tutmazsa alternatif yolları kontrol etmek için elif (else if), hiçbir koşul tutmadığında çalışacak varsayılan durum için ise else kullanılır.",
+          "kod": "notu = 78\nif notu >= 85:\n    print(\"Pekiyi\")\nelif notu >= 50:\n    print(\"Geçti\")\nelse:\n    print(\"Kaldı\")",
+          "ipucu": "Koşullar yukarıdan aşağıya kontrol edilir; ilk doğru dal çalışır ve diğer dallara bakılmaz."
+        },
+        {
+          "baslik": "İki Nokta (:) ve 4 Boşluk Girinti Kuralı",
+          "metin": "Python'da süslü parantez yoktur; hangi satırların if bloğuna ait olduğunu satır başındaki 4 boşlukluk girinti belirler. Her koşul satırı mutlaka iki nokta (:) ile bitmelidir.",
+          "kod": "if True:\n    print(\"Bloğun içindeyim\")\nprint(\"Bloğun dışındayım, her zaman çalışırım\")"
+        },
+        {
+          "baslik": "Birden Fazla Koşulu Birleştirmek",
+          "metin": "and, or ve in operatörlerini if içinde kullanarak daha gerçekçi kararlar yazabilirsin. Ayrıca Python zincirleme karşılaştırmaları (18 <= yas <= 65) doğrudan destekler.",
+          "kod": "sicaklik = 22\nyagmur_var = False\nif 18 <= sicaklik <= 28 and not yagmur_var:\n    print(\"Yürüyüş için harika hava!\")"
+        },
+        {
+          "baslik": "Tek Satır Koşul İfadesi (Ternary)",
+          "metin": "Basit değer atamalarında if/else tek satırda yazılabilir: sonuc = 'Geçti' if notu >= 50 else 'Kaldı'. Kodu kısa ve okunaklı tutar.",
+          "kod": "puan = 62\ndurum = \"Başarılı\" if puan >= 50 else \"Tekrar dene\"\nprint(durum)"
+        }
+      ],
+      "ornek_kod": "not_degeri = 85\n\nif not_degeri >= 90:\n    print(\"Pekiyi\")\nelif not_degeri >= 50:\n    print(\"Geçti\")\nelse:\n    print(\"Kaldı\")\n\ndurum = \"Yüksek\" if not_degeri >= 80 else \"Normal\"\nprint(\"Seviye:\", durum)",
+      "gorev": {
+        "baslik": "Hava Durumu Kontrolü",
+        "aciklama": "sicaklik = 30 verildi. Eğer sicaklik 25 veya daha büyükse ekrana \"Hava sıcak\", değilse \"Hava serin\" yazdıran if / else bloğunu yaz.",
+        "baslangic_kodu": "sicaklik = 30\n\n# Eğer sicaklik >= 25 ise \"Hava sıcak\", değilse \"Hava serin\" yazdır\n",
+        "ornek_cozum": "sicaklik = 30\n\nif sicaklik >= 25:\n    print(\"Hava sıcak\")\nelse:\n    print(\"Hava serin\")",
+        "beklenen_cikti": "Hava sıcak",
+        "gerekli_ifadeler": [
+          "if",
+          "else",
+          "sicaklik"
+        ],
+        "ipuclari": [
+          "if sicaklik >= 25: yazıp satır sonuna iki nokta (:) koy.",
+          "if ve else altındaki print() satırlarını 4 boşluk (Tab) içeriden başlat.",
+          "Tam çözüm:\nif sicaklik >= 25:\n    print(\"Hava sıcak\")\nelse:\n    print(\"Hava serin\")"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d5c-q1",
+          "soru": "İki değerin birbirine eşit olup olmadığını kontrol eden operatör hangisidir?",
+          "secenekler": [
+            "=",
+            "==",
+            "!=",
+            "=>"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Tek eşittir (=) değer atamak içindir; çift eşittir (==) ise eşitlik karşılaştırması yapar."
+        },
+        {
+          "id": "d5c-q2",
+          "soru": "Python'da if bloğunun içindeki kodlar neden içeriden (girintili) yazılır?",
+          "secenekler": [
+            "Python hangi satırların if bloğuna ait olduğunu girintiden anlar",
+            "Sadece estetik görünmesi için, zorunlu değildir",
+            "Sadece sayıları yazdırırken gerekir",
+            "Kodun daha hızlı çalışması için"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Python kod bloklarını girinti ile tanımlar; girinti hatası IndentationError oluşturur."
+        },
+        {
+          "id": "d5c-q3",
+          "soru": "if / elif / else zincirinde birden fazla koşul doğruysa hangisi çalışır?",
+          "secenekler": [
+            "Hepsi sırayla çalışır",
+            "En sondaki çalışır",
+            "Sadece doğru olan ilk blok çalışır",
+            "Hata verir"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Python yukarıdan aşağıya doğru ilk True olan dalı çalıştırır ve zincirden çıkar."
+        },
+        {
+          "id": "d5c-q4",
+          "soru": "if, elif ve else satırlarının sonunda hangi noktalama işareti zorunludur?",
+          "secenekler": [
+            ";",
+            ".",
+            ":",
+            ","
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Python'da blok başlatan tüm satırların sonuna iki nokta üst üste (:) konur."
+        },
+        {
+          "id": "d5c-q5",
+          "soru": "x = 70 için 'if x >= 50: print(\"A\") elif x >= 60: print(\"B\")' çalışırsa ne yazdırır?",
+          "secenekler": [
+            "B",
+            "A ve B",
+            "A",
+            "Hiçbir şey"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "İlk koşul (70 >= 50) doğru olduğu için A yazdırılır ve elif bloğuna hiç girilmez."
+        },
+        {
+          "id": "d5c-q6",
+          "soru": "mesaj = \"Çift\" if 8 % 2 == 0 else \"Tek\" kodunda mesaj ne olur?",
+          "secenekler": [
+            "\"Tek\"",
+            "\"Çift\"",
+            "0",
+            "True"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "8'in 2'ye bölümünden kalan 0 olduğundan koşul True olur ve 'Çift' atanır."
+        },
+        {
+          "id": "d5c-q7",
+          "soru": "Bir if yapısında else bloğu kullanmak zorunlu mudur?",
+          "secenekler": [
+            "Evet, else olmadan çalışmaz",
+            "Sadece elif varsa zorunludur",
+            "Hayır, isteğe bağlıdır",
+            "Sadece sayılarla zorunludur"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Yalnızca tek bir durumu kontrol etmek istediğinde tek başına if bloğu yeterlidir."
+        }
+      ]
+    },
+    {
+      "id": "ders-6",
+      "sira": 6,
+      "baslik": "Döngüler (for ve while)",
+      "alt_baslik": "Tekrar eden işleri range(), break ve continue ile yönet",
+      "sure_dk": 11,
+      "zorluk": "Temel",
+      "gorev_xp": 80,
+      "quiz_xp": 40,
+      "anlatim": [
+        {
+          "baslik": "for Döngüsü ile Veri Gezmek",
+          "metin": "for döngüsü bir aralık, metin veya liste içindeki her elemanı sırayla ele alır. Aynı işi onlarca kez kopyalamak yerine birkaç satırda otomatikleştirmeni sağlar.",
+          "kod": "for harf in \"Pyss\":\n    print(harf)"
+        },
+        {
+          "baslik": "range() Fonksiyonunun 3 Kullanımı",
+          "metin": "range(5) -> 0'dan 4'e kadar; range(1, 6) -> 1'den 5'e kadar; range(0, 10, 2) -> 0'dan 10'a kadar 2'şer artarak (0, 2, 4, 6, 8) üretir. Bitiş değeri hiçbir zaman dahil edilmez.",
+          "kod": "for s in range(0, 10, 2):\n    print(s)"
+        },
+        {
+          "baslik": "while Döngüsü ve Sonsuz Döngü Riski",
+          "metin": "Tekrar sayısı baştan belli değilse ve bir koşula bağlıysa while kullanılır. Döngü içinde koşulu bir noktada False yapacak güncelleme (ör. sayac -= 1) mutlaka olmalıdır.",
+          "kod": "sayac = 3\nwhile sayac > 0:\n    print(\"Kalan:\", sayac)\n    sayac -= 1",
+          "ipucu": "Koşul hep True kalırsa sonsuz döngü oluşur; Pyss 3 saniye sonunda bunu güvenle durdurur."
+        },
+        {
+          "baslik": "break ve continue Kontrol Komutları",
+          "metin": "break komutu döngüyü o anda tamamen bitirir. continue komutu ise sadece o turun kalan satırlarını atlayıp döngünün bir sonraki turuna geçer.",
+          "kod": "for i in range(1, 6):\n    if i == 3:\n        continue  # 3'ü atla\n    if i == 5:\n        break     # 5'te dur\n    print(i)      # 1, 2, 4"
+        },
+        {
+          "baslik": "Döngü ile Toplam ve Sayaç Hesaplamak",
+          "metin": "Döngüden önce toplam = 0 gibi bir başlangıç değişkeni tanımlayıp her turda üzerine eklemek programlamada en sık kullanılan kalıplardan biridir.",
+          "kod": "toplam = 0\nfor sayi in range(1, 6):\n    toplam += sayi\nprint(\"1-5 toplamı:\", toplam)  # 15"
+        }
+      ],
+      "ornek_kod": "# 1'den 3'e kadar turları yazdır\nfor tur in range(1, 4):\n    print(f\"Tur {tur}\")\n\n# 2'şer artan sayılar\nfor cift in range(2, 9, 2):\n    print(\"Çift:\", cift)\n\n# while ile geri sayım\nsayac = 3\nwhile sayac > 0:\n    print(\"Kalan:\", sayac)\n    sayac -= 1",
+      "gorev": {
+        "baslik": "1'den 5'e Kadar Say",
+        "aciklama": "for döngüsü ve range() kullanarak 1'den 5'e kadar (5 dahil) sayıları alt alta ekrana yazdır.",
+        "baslangic_kodu": "# for döngüsü ve range() ile 1, 2, 3, 4, 5 sayılarını alt alta yazdır\n",
+        "ornek_cozum": "for sayi in range(1, 6):\n    print(sayi)",
+        "beklenen_cikti": "1\n2\n3\n4\n5",
+        "gerekli_ifadeler": [
+          "for",
+          "range"
+        ],
+        "ipuclari": [
+          "range(baslangic, bitis) kullanımında bitiş sayısı dahil edilmez; 5'i görmek için bitiş 6 olmalı.",
+          "for sayi in range(1, 6): yazıp alt satırda girintili olarak print(sayi) kullan.",
+          "Tam çözüm:\nfor sayi in range(1, 6):\n    print(sayi)"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d6l-q1",
+          "soru": "range(1, 4) ifadesi hangi sayıları üretir?",
+          "secenekler": [
+            "1, 2, 3, 4",
+            "0, 1, 2, 3",
+            "1, 2, 3",
+            "1 ve 4"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "range(baslangic, bitis) başlangıç sayısını dahil eder, bitiş sayısını dahil etmez."
+        },
+        {
+          "id": "d6l-q2",
+          "soru": "Bir döngüyü koşulu beklemeden hemen sonlandırmak için hangi komut kullanılır?",
+          "secenekler": [
+            "break",
+            "continue",
+            "pass",
+            "stop"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "break komutu içinde bulunduğu döngüden anında çıkılmasını sağlar."
+        },
+        {
+          "id": "d6l-q3",
+          "soru": "range(0, 10, 3) ifadesi hangi sayıları üretir?",
+          "secenekler": [
+            "0, 3, 6, 9",
+            "0, 3, 6, 9, 10",
+            "3, 6, 9",
+            "0, 1, 2, 3"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "0'dan başlayıp 3'er artarak 10'dan küçük olan 0, 3, 6, 9 sayılarını üretir."
+        },
+        {
+          "id": "d6l-q4",
+          "soru": "Döngü içinde continue komutu çalıştığında ne olur?",
+          "secenekler": [
+            "Program tamamen kapanır",
+            "Döngü tamamen biter",
+            "O turun kalanı atlanır ve bir sonraki tura geçilir",
+            "Döngü baştan başlar"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "continue sadece mevcut adımı atlar, döngüyü sonlandırmaz."
+        },
+        {
+          "id": "d6l-q5",
+          "soru": "while döngüsünde sayaç değişkeni güncellenmezse genellikle ne olur?",
+          "secenekler": [
+            "Döngü 1 kez çalışıp durur",
+            "Sonsuz döngü oluşur",
+            "Python sayacı kendi artırır",
+            "SyntaxError verir"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Koşulu değiştiren bir işlem yoksa koşul hep True kalır ve döngü sonsuza kadar döner."
+        },
+        {
+          "id": "d6l-q6",
+          "soru": "for i in range(4): döngüsü toplam kaç kez çalışır?",
+          "secenekler": [
+            "3",
+            "5",
+            "4",
+            "1"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "range(4) ifadesi 0, 1, 2, 3 olmak üzere toplam 4 kez döner."
+        },
+        {
+          "id": "d6l-q7",
+          "soru": "1'den 4'e kadar sayıların toplamını bulurken başlangıçta toplam değişkenine ne atanmalıdır?",
+          "secenekler": [
+            "1",
+            "0",
+            "\"\"",
+            "10"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Toplama işleminin etkisiz elemanı 0 olduğu için sayaç toplam = 0 olarak başlatılır."
+        }
+      ]
+    },
+    {
+      "id": "ders-7",
+      "sira": 7,
+      "baslik": "Listeler (list)",
+      "alt_baslik": "Sıralı koleksiyonlar, liste metotları ve liste üreteçleri",
+      "sure_dk": 11,
+      "zorluk": "Temel",
+      "gorev_xp": 85,
+      "quiz_xp": 40,
+      "anlatim": [
+        {
+          "baslik": "Liste Oluşturma ve İndeks Erişimi",
+          "metin": "Listeler köşeli parantez [...] içinde birden fazla değeri sıralı tutar ve değiştirilebilir (mutable) yapılardır. İlk eleman [0], son eleman [-1] indeksindedir; metinlerdeki gibi dilimleme [1:3] de yapılabilir.",
+          "kod": "notlar = [75, 88, 92, 100]\nprint(notlar[0])    # 75\nprint(notlar[-1])   # 100\nnotlar[0] = 80      # Eleman güncellenebilir"
+        },
+        {
+          "baslik": "Eleman Ekleme ve Silme Metotları",
+          "metin": ".append(x) sona ekler, .insert(indeks, x) istediğin sıraya ekler. Silmek için .remove(deger) değere göre, .pop() ise son elemanı (veya verilen indeksi) çıkarıp döndürür.",
+          "kod": "sepet = [\"elma\", \"armut\"]\nsepet.append(\"muz\")\nsepet.insert(0, \"çilek\")\nson = sepet.pop()\nprint(sepet, \"| Çıkarılan:\", son)"
+        },
+        {
+          "baslik": "Sıralama, Uzunluk ve Hesaplamalar",
+          "metin": "len(liste) eleman sayısını, sum(liste) sayısal toplamı, min() ve max() en küçük/en büyük değeri verir. .sort() listeyi yerinde sıralar, sorted(liste) ise yeni sıralı liste döndürür.",
+          "kod": "sayilar = [40, 10, 30, 20]\nprint(\"Sıralı:\", sorted(sayilar))\nprint(\"Toplam:\", sum(sayilar), \"En büyük:\", max(sayilar))"
+        },
+        {
+          "baslik": "Listeyi Döngü ve enumerate() ile Gezmek",
+          "metin": "for eleman in liste: ile elemanları gezebilirsin. Hem sıra numarasını hem elemanı aynı anda görmek istersen enumerate(liste, start=1) çok pratiktir.",
+          "kod": "diller = [\"Python\", \"SQL\", \"HTML\"]\nfor sira, dil in enumerate(diller, start=1):\n    print(f\"{sira}. {dil}\")"
+        },
+        {
+          "baslik": "Liste Üreteci (List Comprehension)",
+          "metin": "Tek satırda yeni bir liste üretmek için liste üreteci kullanılır. Örneğin 1'den 5'e kadar sayıların karelerini tek satırda oluşturabilirsin.",
+          "kod": "kareler = [x * x for x in range(1, 6)]\nprint(kareler)  # [1, 4, 9, 16, 25]",
+          "ipucu": "Olmayan bir indekse erişmeye çalışırsan (ör. 3 elemanlı listede liste[5]) IndexError alırsın."
+        }
+      ],
+      "ornek_kod": "diller = [\"Python\", \"SQL\"]\ndiller.append(\"HTML\")\nprint(\"İlk dil:\", diller[0])\nprint(\"Son dil:\", diller[-1])\nprint(\"Toplam:\", len(diller))\n\nfor sira, dil in enumerate(diller, start=1):\n    print(f\"{sira}. {dil}\")",
+      "gorev": {
+        "baslik": "Listeye Eleman Ekle ve İncele",
+        "aciklama": "meyveler = [\"elma\", \"armut\"] listesine .append() ile \"muz\" ekle. Ardından ilk elemanı (meyveler[0]) ve listenin yeni uzunluğunu (len(meyveler)) alt alta ekrana yazdır.",
+        "baslangic_kodu": "meyveler = [\"elma\", \"armut\"]\n\n# \"muz\" ekle, sonra ilk elemanı ve uzunluğu alt alta yazdır\n",
+        "ornek_cozum": "meyveler = [\"elma\", \"armut\"]\nmeyveler.append(\"muz\")\nprint(meyveler[0])\nprint(len(meyveler))",
+        "beklenen_cikti": "elma\n3",
+        "gerekli_ifadeler": [
+          "append",
+          "len("
+        ],
+        "gerekli_degiskenler": {
+          "meyveler": [
+            "elma",
+            "armut",
+            "muz"
+          ]
+        },
+        "ipuclari": [
+          "Listeye yeni eleman eklemek için meyveler.append(\"muz\") yaz.",
+          "İlk eleman için print(meyveler[0]), toplam sayı için print(len(meyveler)) kullan.",
+          "Tam çözüm:\nmeyveler = [\"elma\", \"armut\"]\nmeyveler.append(\"muz\")\nprint(meyveler[0])\nprint(len(meyveler))"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d7li-q1",
+          "soru": "renkler = [\"kırmızı\", \"mavi\", \"yeşil\"] listesinde renkler[0] hangisini verir?",
+          "secenekler": [
+            "\"mavi\"",
+            "\"yeşil\"",
+            "\"kırmızı\"",
+            "Hata verir"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Python'da liste indeksleri 0'dan başlar; ilk eleman her zaman [0] indeksindedir."
+        },
+        {
+          "id": "d7li-q2",
+          "soru": "Bir listenin sonuna yeni bir eleman eklemek için hangi metot kullanılır?",
+          "secenekler": [
+            ".append()",
+            ".add()",
+            ".push()",
+            ".extend_one()"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": ".append() metodu verilen değeri listenin sonuna tek bir eleman olarak ekler."
+        },
+        {
+          "id": "d7li-q3",
+          "soru": "sayilar = [10, 20, 30] listesinde sayilar.pop() çağrılırsa ne olur?",
+          "secenekler": [
+            "10 silinir",
+            "30 listeden çıkarılır ve döndürülür",
+            "Liste tamamen silinir",
+            "30 kopyalanır"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Parametresiz .pop() listenin son elemanını çıkarır ve o değeri geri döndürür."
+        },
+        {
+          "id": "d7li-q4",
+          "soru": "3 elemanlı bir listede liste[3] ifadesine erişmeye çalışırsak hangi hata oluşur?",
+          "secenekler": [
+            "KeyError",
+            "ValueError",
+            "IndexError",
+            "TypeError"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "3 elemanlı listenin geçerli indeksleri 0, 1 ve 2'dir; 3 sınır dışı olduğu için IndexError verir."
+        },
+        {
+          "id": "d7li-q5",
+          "soru": "[x * 2 for x in [1, 2, 3]] ifadesi hangi listeyi üretir?",
+          "secenekler": [
+            "[1, 2, 3, 1, 2, 3]",
+            "[2, 4, 6]",
+            "[1, 4, 9]",
+            "[3, 4, 5]"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Liste üreteci her elemanı 2 ile çarparak [2, 4, 6] listesini oluşturur."
+        },
+        {
+          "id": "d7li-q6",
+          "soru": "Orijinal listeyi değiştirmeden sıralanmış yeni bir liste döndüren fonksiyon hangisidir?",
+          "secenekler": [
+            "list.sort()",
+            "sorted(liste)",
+            "order(liste)",
+            "liste.arrange()"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": ".sort() listeyi yerinde değiştirir; sorted(liste) ise orijinali koruyarak yeni sıralı liste döndürür."
+        },
+        {
+          "id": "d7li-q7",
+          "soru": "sum([5, 10, 15]) ifadesinin sonucu nedir?",
+          "secenekler": [
+            "3",
+            "15",
+            "30",
+            "10"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "sum() sayısal elemanlardan oluşan listenin toplamını hesaplar: 5 + 10 + 15 = 30."
+        }
+      ]
+    },
+    {
+      "id": "ders-8",
+      "sira": 8,
+      "baslik": "Fonksiyonlar (def & return)",
+      "alt_baslik": "Parametreler, dönüş değerleri, kapsam (scope) ve lambda",
+      "sure_dk": 12,
+      "zorluk": "Temel",
+      "gorev_xp": 90,
+      "quiz_xp": 45,
+      "anlatim": [
+        {
+          "baslik": "Fonksiyon Tanımlama ve Çağırma",
+          "metin": "Aynı kodu tekrar tekrar yazmak yerine def anahtar kelimesiyle bir fonksiyon tanımlarız. Fonksiyonu tanımlamak onu hemen çalıştırmaz; adını parantezle çağırdığında çalışır.",
+          "kod": "def selam_ver():\n    print(\"Merhaba Pyss!\")\n\nselam_ver()  # Şimdi çalışır"
+        },
+        {
+          "baslik": "Parametreler ve Varsayılan Değerler",
+          "metin": "Fonksiyonlara dışarıdan veri göndermek için parametre tanımlarız. Bir parametreye varsayılan değer (=) verirsen, çağırırken değer gönderilmediğinde o varsayılan değer kullanılır.",
+          "kod": "def karsila(isim=\"Misafir\"):\n    return f\"Hoş geldin, {isim}!\"\n\nprint(karsila(\"Deniz\"))\nprint(karsila())  # Hoş geldin, Misafir!"
+        },
+        {
+          "baslik": "return ile Sonuç Döndürmek (print Farkı)",
+          "metin": "print() sadece ekrana yazı basar ama sonucu başka hesaplamalarda kullanamazsın. return ise hesaplanan değeri çağıran yere geri gönderir ve fonksiyonun çalışmasını o satırda sonlandırır.",
+          "kod": "def kare(x):\n    return x * x\n\nsonuc = kare(4) + kare(3)  # 16 + 9 = 25\nprint(sonuc)",
+          "ipucu": "return kullanmayan bir fonksiyon çağrıldığında otomatik olarak None döndürür."
+        },
+        {
+          "baslik": "Değişken Kapsamı (Local vs Global)",
+          "metin": "Bir fonksiyonun içinde tanımlanan değişkenler yalnızca o fonksiyonun içinde yaşar (yerel/local). Dışarıda tanımlananlar ise global kapsamdadır. Temiz kod için verilere parametreyle alıp return ile döndürmek en iyisidir.",
+          "kod": "def hesapla(fiyat):\n    kdv = fiyat * 0.20  # Sadece bu fonksiyon içinde geçerli\n    return fiyat + kdv"
+        },
+        {
+          "baslik": "Esnek Parametreler (*args) ve Kısa lambda",
+          "metin": "Kaç tane argüman geleceği belli değilse *args kullanılabilir. Tek satırlık küçük işlemler için ise lambda x: x * 2 gibi isimsiz fonksiyonlar yazılabilir.",
+          "kod": "def hepsini_topla(*sayilar):\n    return sum(sayilar)\n\niki_kati = lambda x: x * 2\nprint(hepsini_topla(2, 4, 6), iki_kati(5))"
+        }
+      ],
+      "ornek_kod": "def selamla(isim=\"Misafir\"):\n    return f\"Hoş geldin, {isim}!\"\n\ndef indirimli_fiyat(fiyat, oran=10):\n    return fiyat - (fiyat * oran / 100)\n\nprint(selamla(\"Pyss\"))\nprint(\"İndirimli:\", indirimli_fiyat(200, 25))",
+      "gorev": {
+        "baslik": "Toplama Fonksiyonu Yaz",
+        "aciklama": "İki sayıyı toplayıp return ile döndüren topla(a, b) fonksiyonunu tamamla. Ardından print(topla(7, 5)) çıktısının 12 olmasını sağla.",
+        "baslangic_kodu": "def topla(a, b):\n    # a ve b toplamını return ile döndür\n    pass\n\nprint(topla(7, 5))\n",
+        "ornek_cozum": "def topla(a, b):\n    return a + b\n\nprint(topla(7, 5))",
+        "beklenen_cikti": "12",
+        "gerekli_ifadeler": [
+          "def topla",
+          "return"
+        ],
+        "fonksiyon_testleri": [
+          {
+            "ad": "topla",
+            "argumanlar": [
+              7,
+              5
+            ],
+            "beklenen": 12
+          },
+          {
+            "ad": "topla",
+            "argumanlar": [
+              10,
+              25
+            ],
+            "beklenen": 35
+          }
+        ],
+        "ipuclari": [
+          "pass satırını silip yerine return a + b yaz.",
+          "Fonksiyon içinde print değil return kullanmalısın ki testler dönen sonucu doğrulayabilsin.",
+          "Tam çözüm:\ndef topla(a, b):\n    return a + b\n\nprint(topla(7, 5))"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d8f-q1",
+          "soru": "Bir fonksiyonun hesapladığı değeri çağıran yere geri döndürmek için hangisi kullanılır?",
+          "secenekler": [
+            "print",
+            "break",
+            "return",
+            "pass"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "return ifadesi fonksiyonu sonlandırır ve ürettiği değeri çağıran yere geri gönderir."
+        },
+        {
+          "id": "d8f-q2",
+          "soru": "Python'da yeni bir fonksiyon tanımlamak hangi anahtar kelime ile başlar?",
+          "secenekler": [
+            "def",
+            "func",
+            "function",
+            "define"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Python'da fonksiyonlar def anahtar kelimesi ile tanımlanır."
+        },
+        {
+          "id": "d8f-q3",
+          "soru": "İçinde hiç return bulunmayan bir fonksiyon çağrıldığında hangi değeri döndürür?",
+          "secenekler": [
+            "0",
+            "\"\"",
+            "False",
+            "None"
+          ],
+          "dogru_indeks": 3,
+          "aciklama": "return ifadesi yoksa Python fonksiyonları otomatik olarak None döndürür."
+        },
+        {
+          "id": "d8f-q4",
+          "soru": "def carp(a, b=2): return a * b tanımlıysa carp(5) ne döndürür?",
+          "secenekler": [
+            "5",
+            "10",
+            "Hata verir",
+            "7"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "b için değer gönderilmediğinden varsayılan değer olan 2 kullanılır: 5 * 2 = 10."
+        },
+        {
+          "id": "d8f-q5",
+          "soru": "Bir fonksiyon içinde tanımlanan yerel (local) değişkene fonksiyon dışından erişilmeye çalışılırsa ne olur?",
+          "secenekler": [
+            "NameError verir",
+            "0 değeri döner",
+            "Otomatik global olur",
+            "None döner"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Yerel değişkenler sadece tanımlandıkları fonksiyon bloğu içinde geçerlidir."
+        },
+        {
+          "id": "d8f-q6",
+          "soru": "Bir fonksiyona değişken sayıda pozisyonel argüman göndermek için hangisi kullanılır?",
+          "secenekler": [
+            "*args",
+            "#args",
+            "$args",
+            "&args"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "*args gönderilen tüm ek argümanları bir demet (tuple) olarak toplar."
+        },
+        {
+          "id": "d8f-q7",
+          "soru": "f = lambda x: x + 3 tanımlıysa f(4) sonucu nedir?",
+          "secenekler": [
+            "12",
+            "4",
+            "7",
+            "Hata verir"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "lambda tek satırlık fonksiyon tanımlar; x=4 için 4 + 3 = 7 döndürür."
+        }
+      ]
+    },
+    {
+      "id": "ders-9",
+      "sira": 9,
+      "baslik": "Hata Yönetimi (try / except)",
+      "alt_baslik": "İstisnaları yakala, özel hata fırlat ve güvenli kod yaz",
+      "sure_dk": 12,
+      "zorluk": "Orta",
+      "gorev_xp": 95,
+      "quiz_xp": 45,
+      "anlatim": [
+        {
+          "baslik": "Yazım Hatası ile Çalışma Zamanı Hatası Farkı",
+          "metin": "Yazım hataları (SyntaxError) kod çalışmadan önce yakalanır. İstisnalar (Exception) ise kod çalışırken ortaya çıkar: sıfıra bölme (ZeroDivisionError), yanlış dönüşüm (ValueError) veya eksik indeks (IndexError) gibi.",
+          "kod": "# Çalışma zamanı hataları örnekleri:\n# 10 / 0          -> ZeroDivisionError\n# int('abc')      -> ValueError\n# [1, 2][5]       -> IndexError"
+        },
+        {
+          "baslik": "try ve except ile Programı Korumak",
+          "metin": "Hata çıkma ihtimali olan satırları try: içine, hata çıktığında yapılacak kurtarma işlemini ise except HataTuru: içine yazarız. Böylece program çökmeden kullanıcıya anlaşılır mesaj verir.",
+          "kod": "try:\n    sayi = int(\"42a\")\nexcept ValueError:\n    print(\"Lütfen sadece rakam gir!\")"
+        },
+        {
+          "baslik": "Birden Fazla Hata Türünü Yakalamak",
+          "metin": "Her hata türü için ayrı except bloğu yazabilir veya except (ValueError, TypeError) as hata: şeklinde birden fazla hatayı gruplayıp hata mesajını okuyabilirsin.",
+          "kod": "try:\n    sonuc = 10 / int(\"0\")\nexcept ValueError:\n    print(\"Sayı biçimi hatalı\")\nexcept ZeroDivisionError as err:\n    print(\"Bölme hatası:\", err)",
+          "ipucu": "Mümkün olduğunca çıplak 'except:' yerine spesifik hata türünü (ör. ZeroDivisionError) yakala."
+        },
+        {
+          "baslik": "else ve finally Bloklarının Rolü",
+          "metin": "try bloğu hiç hata vermeden biterse else çalışır. finally bloğu ise hata çıksa da çıkmasa da her durumda en sonda çalışır; açık dosya veya bağlantıları kapatmak için idealdir.",
+          "kod": "try:\n    sonuc = 20 / 4\nexcept ZeroDivisionError:\n    print(\"Sıfıra bölünemez\")\nelse:\n    print(\"Başarılı sonuç:\", sonuc)\nfinally:\n    print(\"İşlem bitti.\")"
+        },
+        {
+          "baslik": "Kendi Hatanı Fırlatmak: raise",
+          "metin": "Geçersiz bir iş kuralı gördüğünde (örneğin negatif yaş girildiğinde) raise ValueError('Yaş negatif olamaz') diyerek kendi kontrollü hatanı üretebilirsin.",
+          "kod": "def yas_kontrol(yas):\n    if yas < 0:\n        raise ValueError(\"Yaş negatif olamaz!\")\n    return yas"
+        }
+      ],
+      "ornek_kod": "def sayi_bol(metin_a, metin_b):\n    try:\n        return int(metin_a) / int(metin_b)\n    except ValueError:\n        return \"Geçersiz sayı!\"\n    except ZeroDivisionError:\n        return \"Sıfıra bölünemez!\"\n\nprint(sayi_bol(\"20\", \"4\"))\nprint(sayi_bol(\"20\", \"0\"))\nprint(sayi_bol(\"on\", \"2\"))",
+      "gorev": {
+        "baslik": "Güvenli Bölme Fonksiyonu",
+        "aciklama": "guvenli_bol(a, b) fonksiyonunu try / except ZeroDivisionError ile tamamla: normalde a / b döndürsün, sıfıra bölünürse \"Sıfıra bölünemez\" metnini döndürsün.",
+        "baslangic_kodu": "def guvenli_bol(a, b):\n    # try / except ZeroDivisionError kullanarak güvenli bölme yap\n    pass\n\nprint(guvenli_bol(10, 2))\nprint(guvenli_bol(10, 0))\n",
+        "ornek_cozum": "def guvenli_bol(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return \"Sıfıra bölünemez\"\n\nprint(guvenli_bol(10, 2))\nprint(guvenli_bol(10, 0))",
+        "beklenen_cikti": "5.0\nSıfıra bölünemez",
+        "gerekli_ifadeler": [
+          "try:",
+          "except",
+          "ZeroDivisionError"
+        ],
+        "fonksiyon_testleri": [
+          {
+            "ad": "guvenli_bol",
+            "argumanlar": [
+              10,
+              2
+            ],
+            "beklenen": 5.0
+          },
+          {
+            "ad": "guvenli_bol",
+            "argumanlar": [
+              8,
+              0
+            ],
+            "beklenen": "Sıfıra bölünemez"
+          }
+        ],
+        "ipuclari": [
+          "try: bloğunun içine return a / b yaz.",
+          "except ZeroDivisionError: bloğunun içine return \"Sıfıra bölünemez\" yaz.",
+          "Tam çözüm:\ndef guvenli_bol(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return \"Sıfıra bölünemez\""
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d9e-q1",
+          "soru": "Hata oluşsa da oluşmasa da her durumda çalışan blok hangisidir?",
+          "secenekler": [
+            "except",
+            "finally",
+            "else",
+            "try"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "finally bloğu hata durumundan bağımsız olarak her zaman en sonda çalışır."
+        },
+        {
+          "id": "d9e-q2",
+          "soru": "Bir sayıyı 0'a bölmeye çalıştığımızda hangi Python hatası oluşur?",
+          "secenekler": [
+            "ZeroDivisionError",
+            "ValueError",
+            "TypeError",
+            "IndexError"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Sıfıra bölme girişimleri Python'da ZeroDivisionError fırlatır."
+        },
+        {
+          "id": "d9e-q3",
+          "soru": "int(\"merhaba\") kodu çalıştığında hangi hata türü oluşur?",
+          "secenekler": [
+            "NameError",
+            "KeyError",
+            "ValueError",
+            "ZeroDivisionError"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "int() doğru tipte (str) ama sayıya çevrilemeyen geçersiz bir değer aldığında ValueError verir."
+        },
+        {
+          "id": "d9e-q4",
+          "soru": "try / except yapısındaki else bloğu ne zaman çalışır?",
+          "secenekler": [
+            "Her zaman çalışır",
+            "Sadece hata oluştuğunda",
+            "try bloğunda hiç hata oluşmadığında",
+            "finally bloğundan sonra"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "else bloğu yalnızca try içindeki kod hatasız tamamlandığında çalışır."
+        },
+        {
+          "id": "d9e-q5",
+          "soru": "Kendi özel hata durumumuzu bilinçli olarak fırlatmak için hangi anahtar kelime kullanılır?",
+          "secenekler": [
+            "throw",
+            "raise",
+            "error",
+            "catch"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Python'da hata fırlatmak için raise (ör. raise ValueError('...')) kullanılır."
+        },
+        {
+          "id": "d9e-q6",
+          "soru": "Birden fazla hata türünü tek bir except satırında nasıl yakalarız?",
+          "secenekler": [
+            "except ValueError and TypeError:",
+            "except [ValueError, TypeError]:",
+            "except (ValueError, TypeError):",
+            "except ValueError + TypeError:"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Birden fazla istisna türü parantez içinde demet (tuple) olarak yazılır."
+        },
+        {
+          "id": "d9e-q7",
+          "soru": "Hata nesnesinin detay mesajını bir değişkene almak için hangisi doğrudur?",
+          "secenekler": [
+            "except ValueError as hata:",
+            "except ValueError -> hata:",
+            "except ValueError = hata:",
+            "except hata in ValueError:"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "as anahtar kelimesi yakalanan hata nesnesini değişkene bağlar."
+        }
+      ]
+    },
+    {
+      "id": "ders-10",
+      "sira": 10,
+      "baslik": "Python Modülleri (import)",
+      "alt_baslik": "Standart kütüphane, import biçimleri ve takma adlar",
+      "sure_dk": 11,
+      "zorluk": "Orta",
+      "gorev_xp": 95,
+      "quiz_xp": 45,
+      "anlatim": [
+        {
+          "baslik": "Modül ve Standart Kütüphane Nedir?",
+          "metin": "Modüller, başkalarının (veya senin) yazdığı hazır fonksiyonları içeren .py dosyalarıdır. Python 'pilleri dahil' felsefesiyle gelir; kurulumla birlikte matematik, tarih, rastgele sayı ve veri biçimleri için onlarca modül hazırdır.",
+          "kod": "import math\nprint(math.pi)        # 3.141592...\nprint(math.sqrt(25))  # 5.0"
+        },
+        {
+          "baslik": "Farklı import Yöntemleri",
+          "metin": "import math tüm modülü ekler. from math import sqrt, ceil sadece seçtiğin araçları doğrudan adıyla kullanmanı sağlar. import statistics as st ise uzun modül adlarına kısa takma ad (alias) verir.",
+          "kod": "from math import ceil, floor\nimport statistics as st\n\nprint(ceil(3.1), floor(3.9))\nprint(st.mean([10, 20, 30]))",
+          "ipucu": "from modul import * kullanmaktan kaçın; hangi fonksiyonun nereden geldiğini gizler ve isim çakışması yaratabilir."
+        },
+        {
+          "baslik": "math Modülü ile Matematik İşlemleri",
+          "metin": "math.sqrt() karekök, math.ceil() yukarı yuvarlama, math.floor() aşağı yuvarlama, math.factorial() faktöriyel ve math.pi sabitini sağlar.",
+          "kod": "import math\nprint(\"5! =\", math.factorial(5))\nprint(\"Yukarı:\", math.ceil(4.1))"
+        },
+        {
+          "baslik": "random ve datetime Modülleri",
+          "metin": "random modülü oyunlarda zar atmak (randint) veya listeden rastgele seçim yapmak (choice) için harikadır. datetime ise bugünün tarihini, saatini ve tarih farklarını hesaplar.",
+          "kod": "import random\nimport datetime\n\nprint(\"Zar:\", random.randint(1, 6))\nprint(\"Yıl:\", datetime.date.today().year)"
+        },
+        {
+          "baslik": "json Modülü ile Veri Dönüşümü",
+          "metin": "Web API'leri ve ayar dosyaları genellikle JSON formatındadır. Python'ın yerleşik json modülü sözlükleri metne (dumps), JSON metinlerini sözlüğe (loads) çevirir.",
+          "kod": "import json\nveri = {\"uygulama\": \"Pyss\", \"ders\": 13}\nmetin = json.dumps(veri, ensure_ascii=False)\nprint(metin)"
+        }
+      ],
+      "ornek_kod": "import math\nimport datetime\nimport statistics as st\n\nprint(\"Pi sayısı:\", round(math.pi, 2))\nprint(\"16'nın karekökü:\", math.sqrt(16))\nprint(\"Ortalama:\", st.mean([70, 85, 95]))\nprint(\"Bugünün yılı:\", datetime.date.today().year)",
+      "gorev": {
+        "baslik": "math Modülü ile Hesaplama",
+        "aciklama": "math modülünü import et. İlk satıra 81'in karekökünü (math.sqrt(81)), ikinci satıra ise 4.2 sayısının yukarı yuvarlanmış halini (math.ceil(4.2)) yazdır.",
+        "baslangic_kodu": "# math modülünü import edip 81'in karekökünü ve 4.2'nin yukarı yuvarlanmasını yazdır\n",
+        "ornek_cozum": "import math\n\nprint(math.sqrt(81))\nprint(math.ceil(4.2))",
+        "beklenen_cikti": "9.0\n5",
+        "gerekli_ifadeler": [
+          "import",
+          "math",
+          "sqrt",
+          "ceil"
+        ],
+        "ipuclari": [
+          "İlk satıra import math yazarak matematik modülünü içeri aktar.",
+          "Karekök için math.sqrt(81), yukarı yuvarlama için math.ceil(4.2) kullan.",
+          "Tam çözüm:\nimport math\nprint(math.sqrt(81))\nprint(math.ceil(4.2))"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d10m-q1",
+          "soru": "Bir modülden yalnızca sqrt fonksiyonunu içeri aktarmak için hangisi kullanılır?",
+          "secenekler": [
+            "include math.sqrt",
+            "from math import sqrt",
+            "use sqrt from math",
+            "import sqrt(math)"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "from <modül> import <isim> sözdizimiyle sadece belirli bir fonksiyonu içeri aktarabiliriz."
+        },
+        {
+          "id": "d10m-q2",
+          "soru": "Rastgele sayı üretmek için Python standart kütüphanesindeki hangi modül kullanılır?",
+          "secenekler": [
+            "random",
+            "math",
+            "json",
+            "string"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "random modülü rastgele sayı seçmek, liste karıştırmak ve rastgele seçim yapmak için kullanılır."
+        },
+        {
+          "id": "d10m-q3",
+          "soru": "import datetime as dt satırındaki 'as dt' ne işe yarar?",
+          "secenekler": [
+            "Modülü siler",
+            "Modüle kod içinde kullanılacak kısa bir takma ad verir",
+            "Sadece tarihleri siler",
+            "Yeni bir dosya oluşturur"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "as anahtar kelimesi modül veya fonksiyonlara kısa ve pratik bir takma ad (alias) tanımlar."
+        },
+        {
+          "id": "d10m-q4",
+          "soru": "math.ceil(3.1) ifadesi hangi sonucu verir?",
+          "secenekler": [
+            "3",
+            "3.1",
+            "4",
+            "3.0"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "math.ceil() (tavan) sayıyı her zaman kendisinden büyük veya eşit en yakın tam sayıya yukarı yuvarlar."
+        },
+        {
+          "id": "d10m-q5",
+          "soru": "math.floor(4.9) ifadesi hangi sonucu verir?",
+          "secenekler": [
+            "5",
+            "4.9",
+            "4",
+            "4.5"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "math.floor() (taban) sayıyı aşağı doğru en yakın tam sayıya yuvarlar."
+        },
+        {
+          "id": "d10m-q6",
+          "soru": "Var olmayan bir modülü import etmeye çalışırsak hangi hata oluşur?",
+          "secenekler": [
+            "ValueError",
+            "ModuleNotFoundError",
+            "SyntaxError",
+            "IndexError"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Python belirtilen modülü bulamadığında ModuleNotFoundError hatası verir."
+        },
+        {
+          "id": "d10m-q7",
+          "soru": "Python sözlüğünü JSON metnine dönüştürmek için hangi fonksiyon kullanılır?",
+          "secenekler": [
+            "json.dumps()",
+            "json.read()",
+            "json.to_str()",
+            "json.open()"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "json.dumps() Python verisini JSON biçimli metne (string) çevirir."
+        }
+      ]
+    },
+    {
+      "id": "ders-11",
+      "sira": 11,
+      "baslik": "Dosya Yönetimi (open & with)",
+      "alt_baslik": "Dosya açma modları, satır satır okuma ve UTF-8 kodlaması",
+      "sure_dk": 12,
+      "zorluk": "Orta",
+      "gorev_xp": 100,
+      "quiz_xp": 45,
+      "anlatim": [
+        {
+          "baslik": "Verileri Kalıcı Hale Getirmek",
+          "metin": "Değişkenlerdeki veriler program kapanınca bellekten silinir. Notlar, ayarlar veya raporlar gibi bilgileri kalıcı saklamak için dosyalara yazar ve gerektiğinde geri okuruz.",
+          "kod": "with open(\"selam.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Kalıcı veri!\")"
+        },
+        {
+          "baslik": "Temel Dosya Açma Modları: r, w, a",
+          "metin": "'r' sadece okuma yapar (dosya yoksa FileNotFoundError verir). 'w' yeni dosya oluşturur veya mevcut dosyanın içini tamamen silip sıfırdan yazar. 'a' (append) ise eski veriyi koruyarak dosyanın sonuna ekleme yapar.",
+          "kod": "with open(\"kayit.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"Yeni satır eklendi\\n\")",
+          "ipucu": "'w' modu mevcut dosyanın içeriğini sıfırlar; ekleme yapmak istiyorsan mutlaka 'a' modunu kullan!"
+        },
+        {
+          "baslik": "with Bloğu (Context Manager) Neden Önemli?",
+          "metin": "Eski tarz f = open(...) kullanımında f.close() unutulursa dosya kilitli kalabilir veya veri tam yazılmayabilir. with open(...) as f: bloğu ise hata çıksa dahi blok bitiminde dosyayı otomatik kapatır.",
+          "kod": "with open(\"not.txt\", \"w\", encoding=\"utf-8\") as dosya:\n    dosya.write(\"Otomatik kapanır\")\n# Bu satırda dosya artık güvenle kapalıdır"
+        },
+        {
+          "baslik": "Okuma Yöntemleri: read(), readline(), readlines()",
+          "metin": "f.read() tüm dosyayı tek bir metin olarak okur. Büyük dosyalarda belleği yormamak için doğrudan 'for satir in f:' ile satır satır okumak en verimli yoldur.",
+          "kod": "with open(\"liste.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Elma\\nArmut\\nMuz\\n\")\n\nwith open(\"liste.txt\", \"r\", encoding=\"utf-8\") as f:\n    for satir in f:\n        print(\"-\", satir.strip())"
+        },
+        {
+          "baslik": "Türkçe Karakterler ve encoding='utf-8'",
+          "metin": "Windows gibi sistemlerde varsayılan karakter kodlaması farklı olabildiği için ş, ğ, ü, ö, ç, İ harfleri bozulabilir. Her open() çağrısında encoding='utf-8' belirtmek bu sorunu tamamen çözer.",
+          "kod": "with open(\"turkce.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Şeker, ğ, ü, ö, ç, İstanbul\")"
+        }
+      ],
+      "ornek_kod": "# Dosyaya yazma\nwith open(\"gunluk.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"1. Satır: Dosya oluşturuldu\\n\")\n\n# Dosyanın sonuna ekleme\nwith open(\"gunluk.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"2. Satır: Yeni not eklendi\\n\")\n\n# Satır satır okuma\nwith open(\"gunluk.txt\", \"r\", encoding=\"utf-8\") as f:\n    for satir in f:\n        print(satir.strip())",
+      "gorev": {
+        "baslik": "Not Dosyası Oluştur ve Oku",
+        "aciklama": "with open(\"notlar.txt\", \"w\", encoding=\"utf-8\") ile dosyaya \"Pyss ile dosya yazdım\" metnini yaz. Sonra aynı dosyayı \"r\" moduyla okuyup içeriğini ekrana yazdır.",
+        "baslangic_kodu": "# 1. notlar.txt dosyasına \"Pyss ile dosya yazdım\" yaz\n# 2. notlar.txt dosyasını okuyup ekrana yazdır\n",
+        "ornek_cozum": "with open(\"notlar.txt\", \"w\", encoding=\"utf-8\") as dosya:\n    dosya.write(\"Pyss ile dosya yazdım\")\n\nwith open(\"notlar.txt\", \"r\", encoding=\"utf-8\") as dosya:\n    print(dosya.read())",
+        "beklenen_cikti": "Pyss ile dosya yazdım",
+        "gerekli_ifadeler": [
+          "with",
+          "open(",
+          "notlar.txt",
+          "write",
+          "read"
+        ],
+        "ipuclari": [
+          "Yazmak için: with open(\"notlar.txt\", \"w\", encoding=\"utf-8\") as dosya: dosya.write(\"Pyss ile dosya yazdım\")",
+          "Okumak için aynı dosyayı \"r\" moduyla aç ve dosya.read() sonucunu print() ile yazdır.",
+          "Tam çözüm:\nwith open(\"notlar.txt\", \"w\", encoding=\"utf-8\") as dosya:\n    dosya.write(\"Pyss ile dosya yazdım\")\n\nwith open(\"notlar.txt\", \"r\", encoding=\"utf-8\") as dosya:\n    print(dosya.read())"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d11f-q1",
+          "soru": "Var olan bir dosyanın içeriğini silmeden sonuna yeni veri eklemek için hangi mod kullanılır?",
+          "secenekler": [
+            "\"w\"",
+            "\"r\"",
+            "\"a\"",
+            "\"d\""
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "\"a\" (append) modu mevcut içeriği koruyup dosyanın sonuna ekleme yapar."
+        },
+        {
+          "id": "d11f-q2",
+          "soru": "with open(...) as dosya: kullanımının en büyük avantajı nedir?",
+          "secenekler": [
+            "Blok bittiğinde dosyayı otomatik olarak kapatır",
+            "Dosyayı internete yükler",
+            "Dosyayı otomatik şifreler",
+            "Sadece sayıları kaydeder"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "with bloğu, hata oluşsa bile çıkışta dosyayı güvenli şekilde otomatik kapatır."
+        },
+        {
+          "id": "d11f-q3",
+          "soru": "Var olmayan bir dosyayı \"r\" (okuma) moduyla açmaya çalışırsak hangi hata oluşur?",
+          "secenekler": [
+            "TypeError",
+            "FileNotFoundError",
+            "KeyError",
+            "IndexError"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Okuma modu dosyayı oluşturmaz; dosya mevcut değilse FileNotFoundError fırlatır."
+        },
+        {
+          "id": "d11f-q4",
+          "soru": "Dolu bir dosyayı \"w\" moduyla açtığımızda eski içeriğe ne olur?",
+          "secenekler": [
+            "Sona eklenir",
+            "Yedeklenir",
+            "Silinir ve dosya sıfırdan yazılır",
+            "Sadece ilk satır silinir"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "\"w\" modu var olan dosyanın içeriğini tamamen sıfırlar."
+        },
+        {
+          "id": "d11f-q5",
+          "soru": "open() fonksiyonunda encoding=\"utf-8\" parametresi neden önerilir?",
+          "secenekler": [
+            "Dosyayı sıkıştırmak için",
+            "Türkçe ve uluslararası karakterlerin bozulmaması için",
+            "Dosyayı salt okunur yapmak için",
+            "Dosya boyutunu sınırlamak için"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "UTF-8 kodlaması ş, ğ, ü, ö, ç, İ gibi karakterlerin her işletim sisteminde doğru okunmasını sağlar."
+        },
+        {
+          "id": "d11f-q6",
+          "soru": "Çok büyük bir metin dosyasını belleği doldurmadan okumanın en iyi yolu hangisidir?",
+          "secenekler": [
+            "dosya.read() ile tek seferde yüklemek",
+            "for satir in dosya: ile satır satır okumak",
+            "dosya.write() çağırmak",
+            "Dosyayı 10 kez açmak"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "for satir in dosya: dosyayı bir kerede RAM'e yüklemeden satır satır işler."
+        },
+        {
+          "id": "d11f-q7",
+          "soru": "dosya.readlines() metodu ne döndürür?",
+          "secenekler": [
+            "Satır sayısını (int)",
+            "Her satırın bir eleman olduğu liste (list)",
+            "Sadece ilk harfi",
+            "Sözlük (dict)"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": ".readlines() dosyanın tüm satırlarını bir liste halinde döndürür."
+        }
+      ]
+    },
+    {
+      "id": "ders-12",
+      "sira": 12,
+      "baslik": "Python'da OOP (Sınıflar ve Nesneler)",
+      "alt_baslik": "Sınıflar, kurucu metotlar, kapsülleme ve kalıtım",
+      "sure_dk": 14,
+      "zorluk": "Orta",
+      "gorev_xp": 110,
+      "quiz_xp": 50,
+      "anlatim": [
+        {
+          "baslik": "Nesne Yönelimli Programlama (OOP) Nedir?",
+          "metin": "Büyük projelerde verileri (özellikler) ve o verilerle yapılan işlemleri (metotlar) bir arada tutmak için sınıflar (class) kullanırız. Sınıf bir mimari plan, nesne ise o plandan üretilmiş gerçek bir örnektir.",
+          "kod": "class Kitap:\n    pass\n\nk1 = Kitap()  # Kitap sınıfından bir nesne üretildi"
+        },
+        {
+          "baslik": "Kurucu Metot (__init__) ve self Kavramı",
+          "metin": "Sınıftan yeni bir nesne oluşturulduğunda __init__ metodu otomatik çalışır. İlk parametre olan self, o an oluşturulan nesnenin kendisidir ve self.ozellik = deger şeklinde nesneye veri bağlar.",
+          "kod": "class Kullanici:\n    def __init__(self, ad, rol=\"Üye\"):\n        self.ad = ad\n        self.rol = rol\n\nu = Kullanici(\"Ece\", \"Admin\")\nprint(u.ad, u.rol)",
+          "ipucu": "Sınıf isimleri PEP 8'e göre BüyükHarfleBaşlayan (PascalCase) biçimde yazılır: Ogrenci, BankaHesabi."
+        },
+        {
+          "baslik": "Nesne Metotları ve Durum Yönetimi",
+          "metin": "Sınıf içinde tanımlanan fonksiyonlara metot denir. Metotlar self üzerinden nesnenin özelliklerini okuyabilir ve güncelleyebilir.",
+          "kod": "class Kumbara:\n    def __init__(self, bakiye=0):\n        self.bakiye = bakiye\n\n    def ekle(self, tutar):\n        self.bakiye += tutar\n        return self.bakiye"
+        },
+        {
+          "baslik": "Kalıtım (Inheritance) ve super()",
+          "metin": "Ortak özellikleri tekrar yazmamak için bir sınıf başka bir sınıftan miras alabilir: class Kedi(Hayvan):. Alt sınıf üst sınıfın metotlarını devralır, isterse geçersiz kılar (override) ve super() ile üst sınıfa erişebilir.",
+          "kod": "class Hayvan:\n    def __init__(self, ad):\n        self.ad = ad\n\nclass Kedi(Hayvan):\n    def ses(self):\n        return f\"{self.ad}: Miyav!\"\n\nprint(Kedi(\"Pamuk\").ses())"
+        },
+        {
+          "baslik": "Özel Metotlar (__str__) ve Kapsülleme",
+          "metin": "Bir nesneyi print(nesne) ile yazdırdığında okunaklı metin çıkması için __str__ metodu tanımlanır. Ayrıca sınıf dışında doğrudan dokunulmaması gereken özelliklerin başına tek alt çizgi (_bakiye) koymak Python geleneğidir.",
+          "kod": "class Urun:\n    def __init__(self, ad, fiyat):\n        self.ad = ad\n        self._fiyat = fiyat\n    def __str__(self):\n        return f\"{self.ad} ({self._fiyat} TL)\""
+        }
+      ],
+      "ornek_kod": "class Araba:\n    def __init__(self, marka, hiz=0):\n        self.marka = marka\n        self.hiz = hiz\n\n    def hizlan(self, artis):\n        self.hiz += artis\n        return f\"{self.marka} hızı: {self.hiz} km/s\"\n\n    def __str__(self):\n        return f\"Araba({self.marka}, {self.hiz} km/s)\"\n\narac = Araba(\"Togg\", 60)\nprint(arac.hizlan(20))\nprint(arac)",
+      "gorev": {
+        "baslik": "Ogrenci Sınıfını Oluştur",
+        "aciklama": "Ogrenci sınıfını yaz: __init__(self, ad, puan) kurucusu self.ad ve self.puan değerlerini saklasın, bilgi(self) metodu f\"{self.ad}: {self.puan}\" döndürsün. Ardından Ogrenci(\"Zeynep\", 95) nesnesi oluşturup bilgi() sonucunu yazdır.",
+        "baslangic_kodu": "class Ogrenci:\n    # __init__(self, ad, puan) ve bilgi(self) metotlarını yaz\n    pass\n\n# Ogrenci(\"Zeynep\", 95) oluştur ve print(ogr.bilgi()) ile yazdır\n",
+        "ornek_cozum": "class Ogrenci:\n    def __init__(self, ad, puan):\n        self.ad = ad\n        self.puan = puan\n\n    def bilgi(self):\n        return f\"{self.ad}: {self.puan}\"\n\nogr = Ogrenci(\"Zeynep\", 95)\nprint(ogr.bilgi())",
+        "beklenen_cikti": "Zeynep: 95",
+        "gerekli_ifadeler": [
+          "class Ogrenci",
+          "__init__",
+          "self",
+          "def bilgi"
+        ],
+        "ipuclari": [
+          "__init__(self, ad, puan): içinde self.ad = ad ve self.puan = puan atamalarını yap.",
+          "def bilgi(self): metodunda return f\"{self.ad}: {self.puan}\" döndür.",
+          "Tam çözüm:\nclass Ogrenci:\n    def __init__(self, ad, puan):\n        self.ad = ad\n        self.puan = puan\n\n    def bilgi(self):\n        return f\"{self.ad}: {self.puan}\"\n\nogr = Ogrenci(\"Zeynep\", 95)\nprint(ogr.bilgi())"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d12o-q1",
+          "soru": "Bir sınıftan yeni nesne üretildiğinde otomatik olarak çalışan özel metot hangisidir?",
+          "secenekler": [
+            "__start__",
+            "__init__",
+            "__create__",
+            "__build__"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "__init__ (kurucu metot), nesne oluşturulduğunda başlangıç özelliklerini ayarlamak için otomatik çalışır."
+        },
+        {
+          "id": "d12o-q2",
+          "soru": "Sınıf metotlarındaki ilk parametre olan self neyi temsil eder?",
+          "secenekler": [
+            "O an işlem yapılan nesnenin kendisini",
+            "Python yorumlayıcısını",
+            "Sadece sayısal verileri",
+            "Dosya yolunu"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "self, metodu çağıran nesneye erişerek self.ad gibi kendi özelliklerini okumamızı sağlar."
+        },
+        {
+          "id": "d12o-q3",
+          "soru": "Bir sınıfın başka bir sınıftan özellik ve metot devralmasına ne ad verilir?",
+          "secenekler": [
+            "Döngü",
+            "Kalıtım (Inheritance)",
+            "Dilimleme",
+            "Tip dönüşümü"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Kalıtım (class Alt(Ust):) ortak kodların alt sınıflar tarafından yeniden kullanılmasını sağlar."
+        },
+        {
+          "id": "d12o-q4",
+          "soru": "Alt sınıf içinde üst sınıfın kurucusunu veya metodunu çağırmak için hangisi kullanılır?",
+          "secenekler": [
+            "parent()",
+            "super()",
+            "base()",
+            "upper()"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "super() fonksiyonu üst sınıfa güvenli erişim sağlar (ör. super().__init__(ad))."
+        },
+        {
+          "id": "d12o-q5",
+          "soru": "print(nesne) çağrıldığında nesnenin okunaklı metin görünümünü belirleyen özel metot hangisidir?",
+          "secenekler": [
+            "__text__",
+            "__print__",
+            "__str__",
+            "__show__"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "__str__(self) metodu nesne metne çevrildiğinde veya yazdırıldığında dönecek metni belirler."
+        },
+        {
+          "id": "d12o-q6",
+          "soru": "PEP 8'e göre sınıf isimleri nasıl yazılmalıdır?",
+          "secenekler": [
+            "kucuk_harf",
+            "HEPSI_BUYUK",
+            "PascalCase (ör. BankaHesabi)",
+            "rakamla_baslayan"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Python'da sınıf adları her kelimenin ilk harfi büyük olacak şekilde (PascalCase) yazılır."
+        },
+        {
+          "id": "d12o-q7",
+          "soru": "Bir sınıfın kalıbından üretilen somut varlığa ne ad verilir?",
+          "secenekler": [
+            "Modül",
+            "Nesne (Instance)",
+            "Operatör",
+            "Döngü"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Sınıf şablondur; Ogrenci('Ali', 90) şeklinde üretilen her kopya bir nesnedir (instance)."
+        }
+      ]
+    },
+    {
+      "id": "ders-13",
+      "sira": 13,
+      "baslik": "Veri Tabanı (sqlite3)",
+      "alt_baslik": "SQLite ile tablo oluşturma ve CRUD (Ekle, Oku, Güncelle, Sil)",
+      "sure_dk": 14,
+      "zorluk": "İleri Temel",
+      "gorev_xp": 120,
+      "quiz_xp": 50,
+      "anlatim": [
+        {
+          "baslik": "İlişkisel Veri Tabanı ve sqlite3 Nedir?",
+          "metin": "Büyük ve düzenli verileri satır/sütun tablolarında saklamak için veri tabanları kullanılır. Python ile yerleşik gelen sqlite3 modülü, hiçbir ekstra sunucu kurmadan gerçek SQL sorguları çalıştırmanı sağlar.",
+          "kod": "import sqlite3\nbaglanti = sqlite3.connect(\":memory:\")  # Bellekte hızlı geçici DB\nimlec = baglanti.cursor()"
+        },
+        {
+          "baslik": "Tablo Oluşturmak: CREATE TABLE",
+          "metin": "SQL'de verileri koymadan önce sütun adlarını ve tiplerini (INTEGER, TEXT, REAL) belirleriz. PRIMARY KEY her satıra benzersiz bir kimlik (id) verir.",
+          "kod": "imlec.execute(\"\"\"\nCREATE TABLE IF NOT EXISTS urunler (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    ad TEXT NOT NULL,\n    fiyat REAL\n)\n\"\"\")"
+        },
+        {
+          "baslik": "Güvenli Veri Ekleme: INSERT ve (?) Parametresi",
+          "metin": "Yeni kayıt eklemek için INSERT INTO kullanılır. Değerleri asla f-string ile SQL içine yapıştırma; her zaman '?' yer tutucusu ve demet (tuple) kullanarak SQL Injection saldırılarını engelle.",
+          "kod": "imlec.execute(\"INSERT INTO urunler (ad, fiyat) VALUES (?, ?)\", (\"Defter\", 45.0))\nbaglanti.commit()  # Değişiklikleri onayla",
+          "ipucu": "Tek bir değer gönderirken sonuna virgül koymayı unutma: (\"Python\",) bir demettir, (\"Python\") ise sadece metindir!"
+        },
+        {
+          "baslik": "Veri Okuma ve Filtreleme: SELECT, WHERE, ORDER BY",
+          "metin": "SELECT ile sütunları seçer, WHERE ile filtreler, ORDER BY ile sıralarız. Sonuçları imlec.fetchone() ile tek satır, imlec.fetchall() ile tüm satırların listesi olarak alırız.",
+          "kod": "imlec.execute(\"SELECT ad, fiyat FROM urunler WHERE fiyat < ? ORDER BY fiyat ASC\", (100,))\nfor ad, fiyat in imlec.fetchall():\n    print(ad, \"->\", fiyat)"
+        },
+        {
+          "baslik": "Güncelleme (UPDATE), Silme (DELETE) ve Kapatma",
+          "metin": "Mevcut kaydı değiştirmek için UPDATE, silmek için DELETE kullanılır; ikisinde de WHERE yazmayı unutmak tüm tabloyu etkiler! İşin bitince baglanti.close() ile bağlantıyı kapat.",
+          "kod": "imlec.execute(\"UPDATE urunler SET fiyat = ? WHERE ad = ?\", (50.0, \"Defter\"))\nimlec.execute(\"DELETE FROM urunler WHERE id = ?\", (1,))\nbaglanti.commit()\nbaglanti.close()"
+        }
+      ],
+      "ornek_kod": "import sqlite3\n\nbaglanti = sqlite3.connect(\":memory:\")\nimlec = baglanti.cursor()\n\nimlec.execute(\"CREATE TABLE ogrenciler (ad TEXT, puan INTEGER)\")\nimlec.execute(\"INSERT INTO ogrenciler VALUES (?, ?)\", (\"Ali\", 90))\nimlec.execute(\"INSERT INTO ogrenciler VALUES (?, ?)\", (\"Ece\", 98))\nbaglanti.commit()\n\nimlec.execute(\"SELECT ad, puan FROM ogrenciler WHERE puan >= ? ORDER BY puan DESC\", (85,))\nfor ad, puan in imlec.fetchall():\n    print(ad, \"->\", puan)\n\nbaglanti.close()",
+      "gorev": {
+        "baslik": "İlk SQLite Tablonu Sorgula",
+        "aciklama": "sqlite3.connect(\":memory:\") ile bağlan. dersler (ad TEXT) tablosunu oluştur, içine \"Python\" kaydını ekle ve SELECT ad FROM dersler sorgusuyla dönen \"Python\" değerini ekrana yazdır.",
+        "baslangic_kodu": "import sqlite3\n\nbaglanti = sqlite3.connect(\":memory:\")\nimlec = baglanti.cursor()\n\n# 1. CREATE TABLE dersler (ad TEXT) çalıştır\n# 2. INSERT INTO dersler VALUES (?) ile \"Python\" ekle\n# 3. SELECT ad FROM dersler ile çekip ekrana \"Python\" yazdır\n",
+        "ornek_cozum": "import sqlite3\n\nbaglanti = sqlite3.connect(\":memory:\")\nimlec = baglanti.cursor()\n\nimlec.execute(\"CREATE TABLE dersler (ad TEXT)\")\nimlec.execute(\"INSERT INTO dersler VALUES (?)\", (\"Python\",))\nbaglanti.commit()\n\nimlec.execute(\"SELECT ad FROM dersler\")\nsatir = imlec.fetchone()\nprint(satir[0])\nbaglanti.close()",
+        "beklenen_cikti": "Python",
+        "gerekli_ifadeler": [
+          "sqlite3",
+          "CREATE TABLE",
+          "INSERT INTO",
+          "SELECT"
+        ],
+        "ipuclari": [
+          "imlec.execute(\"CREATE TABLE dersler (ad TEXT)\") ile tabloyu oluştur.",
+          "Tek elemanlı demet yazarken virgül koymayı unutma: (\"Python\",)",
+          "Tam çözüm:\nimlec.execute(\"CREATE TABLE dersler (ad TEXT)\")\nimlec.execute(\"INSERT INTO dersler VALUES (?)\", (\"Python\",))\nbaglanti.commit()\nimlec.execute(\"SELECT ad FROM dersler\")\nprint(imlec.fetchone()[0])\nbaglanti.close()"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d13db-q1",
+          "soru": "SQL'de bir tablodan kayıtları okumak için hangi komut kullanılır?",
+          "secenekler": [
+            "INSERT",
+            "SELECT",
+            "CREATE",
+            "DELETE"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "SELECT komutu tablodaki verileri sorgulayıp okumak için kullanılır."
+        },
+        {
+          "id": "d13db-q2",
+          "soru": "SQL sorgularında kullanıcı verisini doğrudan metne eklemek yerine neden '?' yer tutucusu kullanılır?",
+          "secenekler": [
+            "SQL Injection güvenlik açığını önlemek için",
+            "Sorgunun rengini değiştirmek için",
+            "Sadece sayısal alanlarda zorunlu olduğu için",
+            "Tablo silmek için"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Parametreli sorgular (?) veriyi SQL komutundan ayırarak SQL Injection saldırılarına karşı koruma sağlar."
+        },
+        {
+          "id": "d13db-q3",
+          "soru": "INSERT, UPDATE veya DELETE işlemlerinin veri tabanına kalıcı işlenmesi için hangisi çağrılır?",
+          "secenekler": [
+            "baglanti.save()",
+            "baglanti.commit()",
+            "imlec.write()",
+            "sqlite3.push()"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "baglanti.commit() yapılan değişiklikleri veri tabanına kesinleştirip kaydeder."
+        },
+        {
+          "id": "d13db-q4",
+          "soru": "sqlite3.connect(\":memory:\") ne yapar?",
+          "secenekler": [
+            "Diskte dev bir dosya açar",
+            "İnternetteki bir sunucuya bağlanır",
+            "Yalnızca RAM üzerinde çalışan geçici bir veri tabanı açar",
+            "Hata verir"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "\":memory:\" diske dosya yazmadan bellekte çok hızlı geçici bir SQLite veri tabanı oluşturur."
+        },
+        {
+          "id": "d13db-q5",
+          "soru": "SELECT sorgusu sonrası dönen tüm satırları liste olarak almak için hangi metot kullanılır?",
+          "secenekler": [
+            "fetchall()",
+            "getall()",
+            "readall()",
+            "selectall()"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "imlec.fetchall() sorgu sonucundaki tüm kayıtları bir liste olarak döndürür."
+        },
+        {
+          "id": "d13db-q6",
+          "soru": "DELETE FROM ogrenciler sorgusunda WHERE koşulu unutulursa ne olur?",
+          "secenekler": [
+            "Sadece ilk satır silinir",
+            "Tablodaki tüm kayıtlar silinir",
+            "Hiçbir satır silinmez",
+            "Tablo kopyalanır"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "WHERE olmadan çalıştırılan DELETE veya UPDATE tablodaki tüm satırları etkiler."
+        },
+        {
+          "id": "d13db-q7",
+          "soru": "Tek parametreli SQLite sorgusunda ('Python',) şeklinde sonda neden virgül bulunur?",
+          "secenekler": [
+            "Sadece süs içindir",
+            "Python'ın bunu tek elemanlı demet (tuple) olarak tanıması için",
+            "Metni ikiye bölmek için",
+            "SQL zorunlu kıldığı için"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "Virgül olmazsa ('Python') sadece parantez içinde bir string olur; virgül onu 1 elemanlı tuple yapar."
+        }
+      ]
+    },
+    {
+      "id": "ders-14",
+      "sira": 14,
+      "baslik": "Sözlükler, Demetler ve Kümeler",
+      "alt_baslik": "dict, tuple ve set ile hızlı ve düzenli veri yapıları kur",
+      "sure_dk": 13,
+      "zorluk": "Orta",
+      "gorev_xp": 115,
+      "quiz_xp": 50,
+      "anlatim": [
+        {
+          "baslik": "Sözlükler (dict): Anahtar → Değer Eşleşmesi",
+          "metin": "Sözlükler verileri sıra numarasıyla değil, anlamlı anahtarlarla (key: value) saklar. Bir oyuncunun adı, canı ve puanı gibi ilişkili bilgileri süslü parantez { } içinde tutmak için en ideal yapıdır.",
+          "kod": "oyuncu = {\"ad\": \"Ada\", \"can\": 100, \"seviye\": 3}\nprint(oyuncu[\"ad\"])          # Ada\noyuncu[\"seviye\"] = 4         # Güncelleme\noyuncu[\"altin\"] = 250        # Yeni anahtar ekleme"
+        },
+        {
+          "baslik": "Güvenli Erişim: .get() ve .items()",
+          "metin": "Sözlükte olmayan bir anahtara sozluk['yok'] şeklinde erişirsen KeyError alırsın. Bunun yerine sozluk.get('yok', 0) kullanarak güvenli bir varsayılan değer döndürebilirsin. Tüm çiftleri gezmek için .items() kullanılır.",
+          "kod": "envanter = {\"iksir\": 2, \"anahtar\": 1}\nprint(envanter.get(\"kalkan\", 0))  # 0 (hata vermez)\nfor esya, adet in envanter.items():\n    print(esya, \"->\", adet)",
+          "ipucu": "KeyError almamak için kullanıcı veya oyun verilerinde .get() metodunu alışkanlık haline getir."
+        },
+        {
+          "baslik": "Demetler (tuple): Değiştirilemez Paketler",
+          "metin": "Demetler normal parantez (...) ile tanımlanır ve oluşturulduktan sonra elemanları değiştirilemez (immutable). Koordinat (x, y) veya RGB renk (255, 0, 128) gibi sabit veriler için listelerden daha hızlı ve güvenlidir.",
+          "kod": "konum = (10, 25)\nx, y = konum  # Paketten açma (unpacking)\nprint(f\"X: {x}, Y: {y}\")"
+        },
+        {
+          "baslik": "Kümeler (set): Benzersiz Elemanlar",
+          "metin": "Kümeler tekrar eden elemanları otomatik olarak eler ve matematiksel küme işlemlerini (birleşim |, kesişim &, fark -) destekler. Bir listedeki kopyaları tek satırda temizlemek için set(liste) kullanılır.",
+          "kod": "rozetler = [\"hiz\", \"mantik\", \"hiz\", \"oop\"]\nbenzersiz = set(rozetler)\nprint(len(benzersiz))  # 3"
+        },
+        {
+          "baslik": "Hangi Veri Yapısını Ne Zaman Seçmelisin?",
+          "metin": "Sıralı ve değişecek veriler için list, anahtar-değer etiketleri için dict, değişmemesi gereken sabit paketler için tuple, benzersizlik ve hızlı üyelik kontrolü için set seç.",
+          "kod": "liste = [1, 2, 2]           # Sıralı, tekrarlı olabilir\nsozluk = {\"puan\": 90}       # Anahtar -> Değer\ndemet = (1920, 1080)        # Sabit / değişmez\nkume = {1, 2, 3}            # Benzersiz elemanlar"
+        }
+      ],
+      "ornek_kod": "kahraman = {\"ad\": \"Kaan\", \"can\": 100, \"puan\": 250}\nkahraman[\"puan\"] += 50\nprint(\"Kahraman:\", kahraman[\"ad\"], \"| Puan:\", kahraman[\"puan\"])\nprint(\"Kalkan:\", kahraman.get(\"kalkan\", 0))\n\nkonum = (4, 9)\nx, y = konum\nprint(\"Konum:\", x, y)\n\netiketler = set([\"python\", \"oyun\", \"python\"])\nprint(\"Benzersiz etiket sayısı:\", len(etiketler))",
+      "gorev": {
+        "baslik": "Oyuncu Envanteri Sözlüğü",
+        "aciklama": "envanter = {\"iksir\": 2, \"altin\": 50} sözlüğünde \"iksir\" sayısını 1 artır (3 olsun), yeni anahtar olarak \"kilic\": 1 ekle ve print(envanter[\"iksir\"], envanter[\"kilic\"]) ile ekrana \"3 1\" yazdır.",
+        "baslangic_kodu": "envanter = {\"iksir\": 2, \"altin\": 50}\n\n# iksir sayısını 1 artır, \"kilic\": 1 ekle ve \"3 1\" yazdır\n",
+        "ornek_cozum": "envanter = {\"iksir\": 2, \"altin\": 50}\nenvanter[\"iksir\"] += 1\nenvanter[\"kilic\"] = 1\nprint(envanter[\"iksir\"], envanter[\"kilic\"])",
+        "beklenen_cikti": "3 1",
+        "gerekli_ifadeler": [
+          "envanter",
+          "iksir",
+          "kilic"
+        ],
+        "gerekli_degiskenler": {
+          "envanter": {
+            "iksir": 3,
+            "altin": 50,
+            "kilic": 1
+          }
+        },
+        "ipuclari": [
+          "Mevcut değeri artırmak için envanter[\"iksir\"] += 1 yazabilirsin.",
+          "Yeni anahtar eklemek için envanter[\"kilic\"] = 1 kullan.",
+          "Tam çözüm:\nenvanter = {\"iksir\": 2, \"altin\": 50}\nenvanter[\"iksir\"] += 1\nenvanter[\"kilic\"] = 1\nprint(envanter[\"iksir\"], envanter[\"kilic\"])"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "d14d-q1",
+          "soru": "Sözlükte (dict) olmayan bir anahtara hata almadan erişmek için hangi metot kullanılır?",
+          "secenekler": [
+            ".find()",
+            ".get()",
+            ".pop()",
+            ".keys()"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": ".get(anahtar, varsayilan) anahtar yoksa KeyError vermek yerine varsayılan değeri döndürür."
+        },
+        {
+          "id": "d14d-q2",
+          "soru": "Aşağıdaki veri yapılarından hangisi oluşturulduktan sonra DEĞİŞTİRİLEMEZ (immutable)?",
+          "secenekler": [
+            "list",
+            "dict",
+            "tuple",
+            "set"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Demetler (tuple) değiştirilemezdir; sabit verileri güvenle korumak için kullanılır."
+        },
+        {
+          "id": "d14d-q3",
+          "soru": "len(set([1, 2, 2, 3, 3, 3])) ifadesinin sonucu kaçtır?",
+          "secenekler": [
+            "6",
+            "3",
+            "2",
+            "1"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "set() tekrar eden değerleri siler ve yalnızca benzersiz {1, 2, 3} elemanlarını tutar."
+        },
+        {
+          "id": "d14d-q4",
+          "soru": "Bir sözlüğün hem anahtarlarını hem değerlerini aynı döngüde gezmek için hangi metot kullanılır?",
+          "secenekler": [
+            ".items()",
+            ".all()",
+            ".pairs()",
+            ".both()"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "for k, v in sozluk.items(): her turda (anahtar, değer) çiftini verir."
+        },
+        {
+          "id": "d14d-q5",
+          "soru": "Olmayan bir anahtara sozluk['olmayan'] şeklinde doğrudan erişilirse hangi hata oluşur?",
+          "secenekler": [
+            "IndexError",
+            "ValueError",
+            "KeyError",
+            "NameError"
+          ],
+          "dogru_indeks": 2,
+          "aciklama": "Sözlükte bulunmayan anahtara doğrudan köşeli parantezle erişmek KeyError oluşturur."
+        },
+        {
+          "id": "d14d-q6",
+          "soru": "a = {1, 2, 3} ve b = {2, 3, 4} kümeleri için a & b (kesişim) sonucu nedir?",
+          "secenekler": [
+            "{1, 2, 3, 4}",
+            "{2, 3}",
+            "{1, 4}",
+            "{1}"
+          ],
+          "dogru_indeks": 1,
+          "aciklama": "& operatörü iki kümede ortak olan elemanları ({2, 3}) döndürür."
+        },
+        {
+          "id": "d14d-q7",
+          "soru": "x, y = (15, 30) işlemine Python'da ne ad verilir?",
+          "secenekler": [
+            "Paketten açma (Tuple Unpacking)",
+            "Kalıtım",
+            "Dilimleme",
+            "Sıralama"
+          ],
+          "dogru_indeks": 0,
+          "aciklama": "Demetteki değerleri tek satırda ayrı değişkenlere dağıtma işlemine tuple unpacking denir."
+        }
+      ]
+    }
+  ]
+}

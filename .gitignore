@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.agent/
+android-app/
+pyss-yayin/
+Pyss-Android.apk
+data/ilerleme.json
+data/profiles/
+data/.gitkeep
+src/baslangic.py
+KULLANIM_REHBERI.md
+.DS_Store
+Thumbs.db

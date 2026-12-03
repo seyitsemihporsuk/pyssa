@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pyss-python-ogren
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python src/app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1

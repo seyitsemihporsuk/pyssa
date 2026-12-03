@@ -1,0 +1,19 @@
+{
+  "uygulama": "Pyss",
+  "surum": "1.5.0",
+  "notlar": "14 detaylı ders, 5 Boss arenası, 10 Bug Avı, Hız Yarışı, Renkli Editör, input() ve uygulama içi güncelleme!",
+  "kaynak_url": "https://raw.githubusercontent.com/seyitsemihporsuk/pyssa/main",
+  "dosyalar": [
+    "data/dersler.json",
+    "data/oyunlar.json",
+    "data/bug_avi.json",
+    "data/hizli_basvuru.json",
+    "src/web/index.html",
+    "src/web/styles.css",
+    "src/web/app.js",
+    "src/web/syntax.js",
+    "src/web/manifest.json",
+    "src/web/icon.svg",
+    "src/web/sw.js"
+  ]
+}
