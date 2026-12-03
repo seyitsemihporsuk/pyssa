@@ -4,11 +4,17 @@ from __future__ import annotations
 
 import json
 import shutil
+import ssl
 import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
+
+try:
+    import certifi
+except ImportError:
+    certifi = None  # type: ignore[assignment]
 
 VARSAYILAN_KAYNAK_URL = "https://raw.githubusercontent.com/seyitsemihporsuk/pyssa/main"
 VARSAYILAN_SURUM = "1.5.0"
@@ -47,6 +53,12 @@ def yerel_surum_oku(data_dizini: Path) -> dict[str, Any]:
     }
 
 
+def _ssl_baglami_al() -> ssl.SSLContext | None:
+    if certifi is not None:
+        return ssl.create_default_context(cafile=certifi.where())
+    return None
+
+
 def _url_oku(url: str, zaman_asimi: float = ISTEK_ZAMAN_ASIMI_SN) -> bytes:
     """Verilen URL'den bayt icerigi indirir."""
     istek = urllib.request.Request(
@@ -57,7 +69,8 @@ def _url_oku(url: str, zaman_asimi: float = ISTEK_ZAMAN_ASIMI_SN) -> bytes:
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         with opener.open(istek, timeout=zaman_asimi) as yanit:
             return yanit.read()
-    with urllib.request.urlopen(istek, timeout=zaman_asimi) as yanit:
+    baglam = _ssl_baglami_al()
+    with urllib.request.urlopen(istek, timeout=zaman_asimi, context=baglam) as yanit:
         return yanit.read()
 
 
@@ -85,14 +98,28 @@ def guncelleme_kontrol_et(
         uzak = json.loads(ham.decode("utf-8"))
         if not isinstance(uzak, dict) or "surum" not in uzak:
             raise ValueError("Geçersiz sürüm dosyası biçimi.")
-    except (urllib.error.URLError, TimeoutError, OSError):
+    except urllib.error.HTTPError as exc:
+        mesaj = (
+            "GitHub deposunda data/surum.json henüz bulunamadı (HTTP 404). Önce dosyaları GitHub'a göndermelisin."
+            if exc.code == 404
+            else f"GitHub sunucusu HTTP {exc.code} hatası döndürdü."
+        )
         return {
             "basarili": False,
             "guncelleme_var": False,
             "mevcut_surum": mevcut_surum,
             "yeni_surum": mevcut_surum,
             "notlar": "",
-            "mesaj": "İnternet bağlantısı yok veya GitHub sunucusuna ulaşılamadı. Çevrimdışı devam edebilirsin.",
+            "mesaj": mesaj,
+        }
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return {
+            "basarili": False,
+            "guncelleme_var": False,
+            "mevcut_surum": mevcut_surum,
+            "yeni_surum": mevcut_surum,
+            "notlar": "",
+            "mesaj": f"İnternet bağlantısı yok veya GitHub'a ulaşılamadı ({exc}). Çevrimdışı devam edebilirsin.",
         }
     except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
         return {

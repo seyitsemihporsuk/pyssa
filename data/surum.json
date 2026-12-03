@@ -1,7 +1,7 @@
 {
   "uygulama": "Pyss",
-  "surum": "1.5.2",
-  "notlar": "Android mobil menü tam ekran yüksekliği ve üst bar sığdırma düzeltmesi!",
+  "surum": "1.5.3",
+  "notlar": "Android HTTPS (certifi) desteği eklendi — uygulama içi güncelleme artık Android'de tam çalışıyor!",
   "kaynak_url": "https://raw.githubusercontent.com/seyitsemihporsuk/pyssa/main",
   "dosyalar": [
     "data/dersler.json",
