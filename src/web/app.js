@@ -1981,7 +1981,18 @@ async function baslat() {
   olaylariBagla();
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    const yerelMi = ["127.0.0.1", "localhost"].includes(window.location.hostname);
+    if (yerelMi) {
+      // Yerel sunucu ve Android gomulu WebView'de eski onbellek kalmamasi icin SW temizle
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.unregister());
+      }).catch(() => {});
+      if ("caches" in window) {
+        caches.keys().then((ks) => ks.forEach((k) => caches.delete(k))).catch(() => {});
+      }
+    } else {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
   }
 
   try {
