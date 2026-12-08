@@ -286,6 +286,31 @@ function escapeHtml(metin) {
     .replaceAll("'", "&#39;");
 }
 
+function metniBicimlendir(metin) {
+  return escapeHtml(metin).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+}
+
+function paragraflariBicimlendir(metin) {
+  return String(metin || "")
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${metniBicimlendir(p)}</p>`)
+    .join("");
+}
+
+function ornegiEditordeDene(kod) {
+  if (!kod) return;
+  state.ornekDenendi = true;
+  el.restoreTaskBtn.classList.remove("hidden");
+  el.codeEditor.value = kod;
+  satirNumaralariniGuncelle();
+  koduCalistirIslemi();
+  if (window.innerWidth <= 1120) {
+    document.querySelector(".editor-pane")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 function istemciKimligiAl() {
   let kimlik = localStorage.getItem("pyss-client-id");
   if (!kimlik || !/^[A-Za-z0-9_-]{6,48}$/.test(kimlik)) {
@@ -1063,24 +1088,123 @@ function dersIceriginiCiz() {
   el.taskTabStatus.textContent = gorevBitti ? "✓" : "";
   el.quizTabStatus.textContent = quizBitti ? "✓" : "";
 
-  el.conceptsContainer.innerHTML = ders.anlatim
-    .map((bolum) => {
+  const ilkBolum = ders.anlatim?.[0] || {};
+  const sonBolum = ders.anlatim?.[ders.anlatim.length - 1] || {};
+  const kazanimlar =
+    Array.isArray(ders.kazanimlar) && ders.kazanimlar.length
+      ? ders.kazanimlar
+      : ilkBolum._kazanimlar || [];
+  const sikHatalar =
+    Array.isArray(ders.sik_hatalar) && ders.sik_hatalar.length
+      ? ders.sik_hatalar
+      : sonBolum._sik_hatalar || [];
+  const gercekHayat = ders.gercek_hayat || sonBolum._gercek_hayat || "";
+
+  const kazanimlarHtml =
+    Array.isArray(kazanimlar) && kazanimlar.length
+      ? `
+      <article class="concept-card goals-card">
+        <h3>🎯 Bu Derste Neler Öğreneceksin?</h3>
+        <ul class="goals-list">
+          ${kazanimlar.map((k) => `<li>${metniBicimlendir(k)}</li>`).join("")}
+        </ul>
+      </article>
+    `
+      : "";
+
+  const anlatimHtml = ders.anlatim
+    .map((bolum, idx) => {
+      const maddelerHtml =
+        Array.isArray(bolum.maddeler) && bolum.maddeler.length
+          ? `<ul class="concept-bullets">${bolum.maddeler
+              .map((m) => `<li>${metniBicimlendir(m)}</li>`)
+              .join("")}</ul>`
+          : "";
       const kodHtml = bolum.kod
-        ? `<pre class="concept-code"><code>${koduRenklendirHtml(bolum.kod)}</code></pre>`
+        ? `
+        <div class="concept-code-wrap">
+          <div class="concept-code-bar">
+            <span>Python Örneği</span>
+            <button class="btn btn-xs btn-ghost try-concept-btn" data-concept-idx="${idx}" type="button">▶ Dene</button>
+          </div>
+          <pre class="concept-code"><code>${koduRenklendirHtml(bolum.kod)}</code></pre>
+          ${
+            bolum.cikti
+              ? `<div class="concept-output"><span class="concept-output-label">Çıktı</span><pre>${escapeHtml(bolum.cikti)}</pre></div>`
+              : ""
+          }
+        </div>
+      `
         : "";
       const ipucuHtml = bolum.ipucu
-        ? `<div class="concept-tip"><strong>📌 Dikkat:</strong> ${escapeHtml(bolum.ipucu)}</div>`
+        ? `<div class="concept-tip"><strong>📌 Dikkat:</strong> ${metniBicimlendir(bolum.ipucu)}</div>`
         : "";
       return `
       <article class="concept-card">
-        <h3>${escapeHtml(bolum.baslik)}</h3>
-        <p>${escapeHtml(bolum.metin)}</p>
+        <div class="concept-head">
+          <span class="concept-step">${idx + 1}</span>
+          <h3>${escapeHtml(bolum.baslik)}</h3>
+        </div>
+        <div class="concept-prose">${paragraflariBicimlendir(bolum.metin)}</div>
+        ${maddelerHtml}
         ${kodHtml}
         ${ipucuHtml}
       </article>
     `;
     })
     .join("");
+
+  const sikHatalarHtml =
+    Array.isArray(sikHatalar) && sikHatalar.length
+      ? `
+      <article class="concept-card pitfalls-card">
+        <h3>⚠️ Sık Yapılan Hatalar ve Doğru Kullanım</h3>
+        <div class="pitfalls-list">
+          ${sikHatalar
+            .map(
+              (h) => `
+            <div class="pitfall-item">
+              <div class="pitfall-title">${escapeHtml(h.baslik)}</div>
+              <div class="pitfall-compare">
+                <div class="pitfall-box wrong">
+                  <span class="pitfall-tag">❌ Yanlış</span>
+                  <pre><code>${koduRenklendirHtml(h.yanlis)}</code></pre>
+                </div>
+                <div class="pitfall-box right">
+                  <span class="pitfall-tag">✅ Doğru</span>
+                  <pre><code>${koduRenklendirHtml(h.dogru)}</code></pre>
+                </div>
+              </div>
+              <p class="pitfall-desc">${metniBicimlendir(h.aciklama)}</p>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </article>
+    `
+      : "";
+
+  const gercekHayatHtml = gercekHayat
+    ? `
+      <article class="concept-card realworld-card">
+        <h3>🌍 Gerçek Hayatta Nerede Kullanılır?</h3>
+        <div class="concept-prose">${paragraflariBicimlendir(gercekHayat)}</div>
+      </article>
+    `
+    : "";
+
+  el.conceptsContainer.innerHTML = `${kazanimlarHtml}${anlatimHtml}${sikHatalarHtml}${gercekHayatHtml}`;
+
+  el.conceptsContainer.querySelectorAll(".try-concept-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-concept-idx"));
+      const bolum = ders.anlatim[idx];
+      if (bolum?.kod) {
+        ornegiEditordeDene(bolum.kod);
+      }
+    });
+  });
 
   el.exampleCode.innerHTML = koduRenklendirHtml(ders.ornek_kod);
   el.missionTitle.textContent = ders.gorev.baslik;
@@ -1882,11 +2006,7 @@ function olaylariBagla() {
   el.tryExampleBtn.addEventListener("click", () => {
     const ders = aktifDersiGetir();
     if (!ders) return;
-    state.ornekDenendi = true;
-    el.restoreTaskBtn.classList.remove("hidden");
-    el.codeEditor.value = ders.ornek_kod;
-    satirNumaralariniGuncelle();
-    koduCalistirIslemi();
+    ornegiEditordeDene(ders.ornek_kod);
   });
 
   el.restoreTaskBtn.addEventListener("click", () => {

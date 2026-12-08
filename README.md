@@ -3,7 +3,7 @@
 **Pyss**, sıfırdan Python öğrenmek isteyenler için geliştirilmiş, kurulum gerektirmeyen etkileşimli bir Türkçe web uygulamasıdır.
 
 ## Özellikler
-- **20 Kapsamlı Türkçe Ders (Başlangıçtan Orta-İleri Seviyeye):** `print()`, Değişkenler & Veri Tipleri, Karakter Dizileri (`str`), Operatörler, Koşullu Durumlar (`if/elif/else`), Döngüler (`for`/`while`), Listeler (`list`), Fonksiyonlar (`def`), Hata Yönetimi (`try/except`), Python Modülleri (`import`), Dosya Yönetimi (`open`/`with`), Python'da OOP (`class`), Veri Tabanı (`sqlite3`), Sözlükler/Demetler/Kümeler (`dict`/`tuple`/`set`), **Liste & Sözlük Üreteçleri (Comprehensions)**, **İleri Fonksiyonlar (`*args`/`**kwargs`/`lambda`)**, **Decorator'lar & Generator'lar (`@` & `yield`)**, **İleri OOP (`@property`/`@dataclass`/Magic Methods)**, **JSON, CSV & Regular Expressions (`re`)** ve **Algoritmalar, `collections` & Birim Test**
+- **20 Kapsamlı & Derin Türkçe Ders (Başlangıçtan Orta-İleri Seviyeye):** Her derste *"Neler Öğreneceksin?"* özeti, 6 maddeli derin konu anlatımı, **120 tek tıkla denenebilir kod örneği + beklenen çıktı**, **60 Yanlış/Doğru sık yapılan hata karşılaştırması** ve gerçek hayat kullanım alanları (`print()`'ten OOP, SQLite, Comprehensions, Decorator/Generator, Regex ve Algoritmalara kadar)
 - **🐛 Bug Avı (10 Görev) & 📖 Hızlı Başvuru (18 Kart):** Gerçek hatalı Python kodlarını ayıkla, tüm konular için aranabilir kopya kağıdına tek tıkla ulaş
 - **🎮 Oyun & Boss Arenası (5 Mini Proje):** Canlı Boss HP (Can) barı ile *Sayı Büyücüsü*, *Zindan Muhafızı*, *Veri Ejderhası*, *Şifre Kırıcı Golem* ve Final Boss *Kaos Lordu*
 - **⚡ Hız Yarışı Modu:** 4 şıklı süreli Python testi; yanlış cevapta canın (`100 HP`) hasar yer, doğruda ekstra süre ve seri puanı kazanırsın

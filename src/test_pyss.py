@@ -46,9 +46,12 @@ class TestPyss(unittest.TestCase):
         for ders in self.dersler:
             self.assertGreaterEqual(
                 len(ders["anlatim"]),
-                5,
-                msg=f"{ders['id']} en az 5 detaylı anlatım bölümü içermeli.",
+                6,
+                msg=f"{ders['id']} en az 6 detaylı anlatım bölümü içermeli.",
             )
+            self.assertGreaterEqual(len(ders.get("kazanimlar", [])), 4)
+            self.assertGreaterEqual(len(ders.get("sik_hatalar", [])), 3)
+            self.assertTrue(ders.get("gercek_hayat", "").strip())
             self.assertEqual(
                 len(ders["quiz"]),
                 7,

@@ -1,7 +1,7 @@
 {
   "uygulama": "Pyss",
-  "surum": "1.6.0",
-  "notlar": "6 yeni Orta / Orta-İleri seviye ders eklendi (Ders 15-20: Comprehensions, İleri Fonksiyonlar, Decorator & Generator, İleri OOP, JSON/CSV/Regex, Algoritmalar & Counter) — Toplam 20 ders, 140 soru!",
+  "surum": "1.7.0",
+  "notlar": "Tüm 20 ders çok daha detaylı anlatımlarla yenilendi: her derste 'Neler Öğreneceksin?', 6 derin maddeli bölüm, 120 örnekte '▶ Dene' + beklenen çıktı, 'Yanlış/Doğru' sık yapılan hatalar ve gerçek hayat örnekleri!",
   "kaynak_url": "https://raw.githubusercontent.com/seyitsemihporsuk/pyssa/main",
   "dosyalar": [
     "data/dersler.json",
