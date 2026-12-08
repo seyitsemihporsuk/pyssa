@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icon.svg" />
   <title>Pyss — Sıfırdan Python Öğren &amp; Oyun Arenası</title>
-  <link rel="stylesheet" href="/styles.css?v=170" />
+  <link rel="stylesheet" href="/styles.css?v=171" />
 </head>
 <body>
   <div class="app-shell">
@@ -20,6 +20,7 @@
       <div class="brand-group">
         <button class="btn btn-icon mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Ders menüsünü aç" title="Dersler ve Bosslar">
           ☰
+          <span class="update-dot hidden" id="menuUpdateDot" aria-hidden="true"></span>
         </button>
         <div class="brand" id="brandHome" title="Derslere dön">
         <div class="brand-logo" aria-hidden="true">
@@ -92,6 +93,25 @@
       </div>
     </header>
 
+    <!-- Otomatik Güncelleme Bildirim Bandı -->
+    <div class="update-banner hidden" id="updateBanner" role="status" aria-live="polite">
+      <div class="update-banner-text">
+        <span class="update-banner-badge">🔔 Yeni Güncelleme</span>
+        <div class="update-banner-copy">
+          <strong id="updateBannerTitle">Yeni sürüm hazır!</strong>
+          <span id="updateBannerNotes"></span>
+        </div>
+      </div>
+      <div class="update-banner-actions">
+        <button class="btn btn-sm btn-primary" id="updateBannerApplyBtn" type="button">
+          🔄 Şimdi Güncelle
+        </button>
+        <button class="btn btn-xs btn-ghost" id="updateBannerCloseBtn" type="button" aria-label="Bildirimi kapat" title="Sonra hatırlat">
+          ✕
+        </button>
+      </div>
+    </div>
+
     <!-- Mobil Menü Arka Planı -->
     <div class="mobile-backdrop hidden" id="mobileBackdrop"></div>
 
@@ -151,7 +171,7 @@
 
         <div class="sidebar-footer">
           <div class="ota-footer-row">
-            <span class="version-pill" id="appVersionPill">v1.7.0</span>
+            <span class="version-pill" id="appVersionPill">v1.7.1</span>
             <button class="btn btn-xs btn-secondary" id="checkUpdateBtn" type="button" title="GitHub üzerinden yeni ders ve güncellemeleri kontrol et">
               🔄 Güncelle
             </button>
@@ -626,7 +646,7 @@
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/syntax.js?v=170"></script>
-  <script src="/app.js?v=170"></script>
+  <script src="/syntax.js?v=171"></script>
+  <script src="/app.js?v=171"></script>
 </body>
 </html>

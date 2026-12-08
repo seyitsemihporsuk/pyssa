@@ -22,6 +22,7 @@ const state = {
   sesAcik: true,
   serbestKod: '# Pyss Serbest Kod Alanı\nprint("Merhaba, burada özgürce Python deneyebilirsin!")\n',
   calisiyor: false,
+  bekleyenGuncelleme: null,
   hiz: {
     zorluk: "classic",
     aktif: false,
@@ -208,6 +209,12 @@ const el = {
   themeToggleBtn: document.getElementById("themeToggleBtn"),
   appVersionPill: document.getElementById("appVersionPill"),
   checkUpdateBtn: document.getElementById("checkUpdateBtn"),
+  menuUpdateDot: document.getElementById("menuUpdateDot"),
+  updateBanner: document.getElementById("updateBanner"),
+  updateBannerTitle: document.getElementById("updateBannerTitle"),
+  updateBannerNotes: document.getElementById("updateBannerNotes"),
+  updateBannerApplyBtn: document.getElementById("updateBannerApplyBtn"),
+  updateBannerCloseBtn: document.getElementById("updateBannerCloseBtn"),
   resetProgressBtn: document.getElementById("resetProgressBtn"),
   confettiLayer: document.getElementById("confettiLayer"),
   toastContainer: document.getElementById("toastContainer"),
@@ -1840,6 +1847,81 @@ function editorKlavyeYonetimi(ev) {
   }
 }
 
+function guncellemeBildiriminiGoster(sonuc, sessizMi = false) {
+  state.bekleyenGuncelleme = sonuc;
+  el.menuUpdateDot?.classList.remove("hidden");
+  if (el.checkUpdateBtn) {
+    el.checkUpdateBtn.classList.add("has-update");
+    el.checkUpdateBtn.textContent = `🔔 v${sonuc.yeni_surum}`;
+  }
+
+  const kapatilan = sessionStorage.getItem("pyss-update-dismissed");
+  if (sessizMi && kapatilan === sonuc.yeni_surum) {
+    return;
+  }
+
+  if (el.updateBannerTitle) {
+    el.updateBannerTitle.textContent = `Pyss v${sonuc.yeni_surum} hazır! (Mevcut: v${sonuc.mevcut_surum})`;
+  }
+  if (el.updateBannerNotes) {
+    el.updateBannerNotes.textContent = sonuc.notlar || `${sonuc.dosya_sayisi} dosya güncellenecek.`;
+  }
+  el.updateBanner?.classList.remove("hidden");
+
+  if (sessizMi) {
+    sesCal("success");
+    bildirimGoster(`🔔 Yeni güncelleme geldi: v${sonuc.yeni_surum}!`);
+  }
+}
+
+async function guncellemeyiUygula(tetikleyenButon = null) {
+  const butonlar = [el.updateBannerApplyBtn, el.checkUpdateBtn].filter(Boolean);
+  const eskiMetinler = butonlar.map((b) => b.textContent);
+  butonlar.forEach((b) => {
+    b.disabled = true;
+  });
+  if (tetikleyenButon) {
+    tetikleyenButon.textContent = "⬇️ İndiriliyor...";
+  } else if (el.updateBannerApplyBtn) {
+    el.updateBannerApplyBtn.textContent = "⬇️ İndiriliyor...";
+  }
+
+  try {
+    const uygulama = await apiIstegi("/api/apply-update", {
+      method: "POST",
+      body: "{}",
+    });
+    if (!uygulama.basarili) {
+      bildirimGoster(`⚠️ ${uygulama.mesaj}`);
+      return;
+    }
+
+    el.updateBanner?.classList.add("hidden");
+    el.menuUpdateDot?.classList.add("hidden");
+    sessionStorage.removeItem("pyss-update-dismissed");
+    bildirimGoster(`🎉 ${uygulama.mesaj} Yenileniyor...`);
+    setTimeout(() => window.location.reload(), 900);
+  } catch (err) {
+    bildirimGoster(`Güncelleme hatası: ${err.message}`);
+  } finally {
+    butonlar.forEach((b, idx) => {
+      b.disabled = false;
+      b.textContent = eskiMetinler[idx];
+    });
+  }
+}
+
+async function otomatikGuncellemeKontrolEt() {
+  try {
+    const sonuc = await apiIstegi("/api/check-update");
+    if (sonuc.basarili && sonuc.guncelleme_var) {
+      guncellemeBildiriminiGoster(sonuc, true);
+    }
+  } catch {
+    // Cevrimdisi veya sunucu erisilemezse sessizce gec
+  }
+}
+
 async function guncellemeKontrolIslemi() {
   if (!el.checkUpdateBtn) return;
   const eskiMetin = el.checkUpdateBtn.textContent;
@@ -1853,10 +1935,14 @@ async function guncellemeKontrolIslemi() {
       return;
     }
     if (!sonuc.guncelleme_var) {
+      el.updateBanner?.classList.add("hidden");
+      el.menuUpdateDot?.classList.add("hidden");
+      el.checkUpdateBtn.classList.remove("has-update");
       bildirimGoster(`✅ ${sonuc.mesaj}`);
       return;
     }
 
+    guncellemeBildiriminiGoster(sonuc, false);
     const onay = window.confirm(
       `🎉 Yeni Pyss sürümü hazır: v${sonuc.yeni_surum} (mevcut: v${sonuc.mevcut_surum})\n\n` +
         `${sonuc.notlar ? sonuc.notlar + "\n\n" : ""}` +
@@ -1864,23 +1950,14 @@ async function guncellemeKontrolIslemi() {
     );
     if (!onay) return;
 
-    el.checkUpdateBtn.textContent = "⬇️ İndiriliyor...";
-    const uygulama = await apiIstegi("/api/apply-update", {
-      method: "POST",
-      body: "{}",
-    });
-    if (!uygulama.basarili) {
-      bildirimGoster(`⚠️ ${uygulama.mesaj}`);
-      return;
-    }
-
-    bildirimGoster(`🎉 ${uygulama.mesaj} Yenileniyor...`);
-    setTimeout(() => window.location.reload(), 900);
+    await guncellemeyiUygula(el.checkUpdateBtn);
   } catch (err) {
     bildirimGoster(`Güncelleme hatası: ${err.message}`);
   } finally {
     el.checkUpdateBtn.disabled = false;
-    el.checkUpdateBtn.textContent = eskiMetin;
+    if (!el.checkUpdateBtn.classList.contains("has-update")) {
+      el.checkUpdateBtn.textContent = eskiMetin;
+    }
   }
 }
 
@@ -2080,6 +2157,15 @@ function olaylariBagla() {
   });
 
   el.checkUpdateBtn?.addEventListener("click", guncellemeKontrolIslemi);
+  el.updateBannerApplyBtn?.addEventListener("click", () => {
+    guncellemeyiUygula(el.updateBannerApplyBtn);
+  });
+  el.updateBannerCloseBtn?.addEventListener("click", () => {
+    el.updateBanner?.classList.add("hidden");
+    if (state.bekleyenGuncelleme?.yeni_surum) {
+      sessionStorage.setItem("pyss-update-dismissed", state.bekleyenGuncelleme.yeni_surum);
+    }
+  });
 
   el.resetProgressBtn.addEventListener("click", async () => {
     const onay = window.confirm("Tüm XP, kombo, rozet, ders ve Boss kayıtlarını sıfırlamak istiyor musun?");
@@ -2151,6 +2237,9 @@ async function baslat() {
       state.dersler.find((d) => !state.ilerleme.tamamlanan_dersler.includes(d.id)) ||
       state.dersler[0];
     if (siradaki) dersSec(siradaki.id);
+
+    // Uygulama acildiginda internet varsa sessizce yeni surumu kontrol et
+    setTimeout(otomatikGuncellemeKontrolEt, 1100);
   } catch (err) {
     el.consoleBody.innerHTML = `<div class="error-guide">Pyss sunucusuna bağlanılamadı: ${escapeHtml(err.message)}</div>`;
   }

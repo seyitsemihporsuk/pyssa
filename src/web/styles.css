@@ -2484,3 +2484,129 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Otomatik Guncelleme Bildirimi ===== */
+.mobile-menu-btn {
+  position: relative;
+}
+
+.update-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #34d399;
+  border: 2px solid var(--bg-panel);
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  animation: pyssPulseDot 1.6s infinite;
+}
+
+@keyframes pyssPulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+.update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.18));
+  border-bottom: 1px solid rgba(52, 211, 153, 0.45);
+  color: var(--text);
+  animation: slideDownFade 0.28s ease-out;
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.update-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.update-banner-badge {
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.22);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+}
+
+[data-theme="light"] .update-banner-badge {
+  color: #047857;
+}
+
+.update-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.update-banner-copy strong {
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.update-banner-copy span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.update-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+#checkUpdateBtn.has-update {
+  background: rgba(52, 211, 153, 0.2);
+  border-color: rgba(52, 211, 153, 0.6);
+  color: #34d399;
+  font-weight: 800;
+}
+
+[data-theme="light"] #checkUpdateBtn.has-update {
+  color: #047857;
+}
+
+@media (max-width: 820px) {
+  .update-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .update-banner-text {
+    align-items: flex-start;
+  }
+  .update-banner-actions {
+    justify-content: flex-end;
+  }
+}

@@ -1,7 +1,7 @@
 {
   "uygulama": "Pyss",
-  "surum": "1.7.0",
-  "notlar": "Tüm 20 ders çok daha detaylı anlatımlarla yenilendi: her derste 'Neler Öğreneceksin?', 6 derin maddeli bölüm, 120 örnekte '▶ Dene' + beklenen çıktı, 'Yanlış/Doğru' sık yapılan hatalar ve gerçek hayat örnekleri!",
+  "surum": "1.7.1",
+  "notlar": "Uygulama açılışında otomatik güncelleme bildirimi eklendi: yeni sürüm geldiğinde üstte tek tıkla güncellenebilen bildirim bandı ve menü rozeti görünür (+ v1.7.0 derinleştirilmiş 20 ders)!",
   "kaynak_url": "https://raw.githubusercontent.com/seyitsemihporsuk/pyssa/main",
   "dosyalar": [
     "data/dersler.json",
