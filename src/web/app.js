@@ -27,6 +27,7 @@ const state = {
     zorluk: "classic",
     aktif: false,
     kilitli: false,
+    oturumId: null,
     sorular: [],
     indeks: 0,
     hp: 100,
@@ -354,12 +355,21 @@ function mobilMenuyuKapat() {
   document.body.style.overflow = "";
 }
 
+function yerelTarihAl() {
+  const simdi = new Date();
+  const yil = simdi.getFullYear();
+  const ay = String(simdi.getMonth() + 1).padStart(2, "0");
+  const gun = String(simdi.getDate()).padStart(2, "0");
+  return `${yil}-${ay}-${gun}`;
+}
+
 async function apiIstegi(yol, secenekler = {}) {
   const yanit = await fetch(yol, {
     ...secenekler,
     headers: {
       "Content-Type": "application/json",
       "X-Pyss-Client": istemciKimligiAl(),
+      "X-Pyss-Date": yerelTarihAl(),
       ...(secenekler.headers || {}),
     },
   });
@@ -858,6 +868,7 @@ async function hizYarisiniBaslat() {
 
   try {
     const veri = await apiIstegi("/api/speed-questions");
+    state.hiz.oturumId = veri.oturum_id || null;
     state.hiz.sorular = veri.sorular || [];
   } catch (err) {
     bildirimGoster(`Sorular yüklenemedi: ${err.message}`);
@@ -955,27 +966,52 @@ function hizSorusunuCiz() {
   });
 }
 
-function hizCevapla(secilenIndeks) {
+async function hizCevapla(secilenIndeks) {
   const h = state.hiz;
-  if (!h.aktif || h.kilitli) return;
+  if (!h.aktif || h.kilitli || !h.oturumId) return;
   h.kilitli = true;
 
   const soru = h.sorular[h.indeks];
-  const dogruMu = secilenIndeks === soru.dogru_indeks;
   const butonlar = el.speedOptionsGrid.querySelectorAll("button");
-
-  butonlar.forEach((btn, idx) => {
+  butonlar.forEach((btn) => {
     btn.disabled = true;
-    if (idx === soru.dogru_indeks) btn.classList.add("correct");
+  });
+
+  let sonuc;
+  try {
+    sonuc = await apiIstegi("/api/speed-answer", {
+      method: "POST",
+      body: JSON.stringify({
+        oturum_id: h.oturumId,
+        soru_id: soru.id,
+        secilen_indeks: secilenIndeks,
+      }),
+    });
+  } catch (err) {
+    h.kilitli = false;
+    butonlar.forEach((btn) => {
+      btn.disabled = false;
+    });
+    bildirimGoster(`Cevap kontrol edilemedi: ${err.message}`);
+    return;
+  }
+
+  if (!h.aktif) return;
+
+  const dogruMu = Boolean(sonuc.dogru_mu);
+  butonlar.forEach((btn, idx) => {
+    if (idx === sonuc.dogru_indeks) btn.classList.add("correct");
     else if (idx === secilenIndeks && !dogruMu) btn.classList.add("wrong");
   });
 
+  h.dogru = sonuc.dogru;
+  h.yanlis = sonuc.yanlis;
+  h.seri = sonuc.seri;
+  h.enIyiSeri = sonuc.en_iyi_seri;
+  h.skor = sonuc.skor;
+
   if (dogruMu) {
-    h.dogru += 1;
-    h.seri += 1;
-    h.enIyiSeri = Math.max(h.enIyiSeri, h.seri);
-    const puan = 100 + (h.seri - 1) * 20;
-    h.skor += puan;
+    const puan = sonuc.kazanilan_puan || 100;
     h.sure = Math.min(h.maxSure, +(h.sure + h.bonusSn).toFixed(1));
 
     el.speedQuestionCard.classList.add("correct-flash");
@@ -989,8 +1025,6 @@ function hizCevapla(secilenIndeks) {
       hizSorusunuCiz();
     }, 550);
   } else {
-    h.yanlis += 1;
-    h.seri = 0;
     h.hp = Math.max(0, h.hp - h.hasar);
 
     el.speedQuestionCard.classList.add("damage-flash");
@@ -1003,7 +1037,7 @@ function hizCevapla(secilenIndeks) {
     }, 700);
 
     el.speedFeedback.className = "speed-feedback bad";
-    el.speedFeedback.textContent = `💥 Yanlış! -${h.hasar} HP hasar yedin. ${soru.aciklama}`;
+    el.speedFeedback.textContent = `💥 Yanlış! -${h.hasar} HP hasar yedin. ${sonuc.aciklama || ""}`;
     oyunSesiCal("hasar");
     hizHudGuncelle();
 
@@ -1054,10 +1088,7 @@ async function hizYarisiniBitir(sebep) {
     const sonuc = await apiIstegi("/api/speed-finish", {
       method: "POST",
       body: JSON.stringify({
-        dogru: h.dogru,
-        yanlis: h.yanlis,
-        skor: h.skor,
-        en_iyi_seri: h.enIyiSeri,
+        oturum_id: h.oturumId,
       }),
     });
 

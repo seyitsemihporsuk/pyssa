@@ -8,7 +8,9 @@ import mimetypes
 import os
 import random
 import re
+import secrets
 import sys
+import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -212,6 +214,9 @@ def sunucu_olustur(
     ders_haritasi: dict[str, dict[str, Any]] = {}
     oyun_haritasi: dict[str, dict[str, Any]] = {}
     bug_haritasi: dict[str, dict[str, Any]] = {}
+    soru_haritasi: dict[str, dict[str, Any]] = {}
+    hiz_oturumlari: dict[str, dict[str, Any]] = {}
+    hiz_kilidi = threading.Lock()
 
     varsayilan_yonetici = IlerlemeYoneticisi(
         aktif_data / "ilerleme.json",
@@ -240,6 +245,10 @@ def sunucu_olustur(
         oyun_haritasi.update({o["id"]: o for o in oyunlar})
         bug_haritasi.clear()
         bug_haritasi.update({b["id"]: b for b in buglar})
+        soru_haritasi.clear()
+        for ders in dersler:
+            for soru in ders.get("quiz", []):
+                soru_haritasi[soru["id"]] = soru
 
         varsayilan_yonetici.toplam_ders_sayisi = len(dersler)
         varsayilan_yonetici.toplam_oyun_sayisi = len(oyunlar)
@@ -247,7 +256,10 @@ def sunucu_olustur(
 
     icerikleri_yenile()
 
-    def yonetici_al(client_id: str | None) -> IlerlemeYoneticisi:
+    def yonetici_al(
+        client_id: str | None,
+        yerel_tarih: str | None = None,
+    ) -> IlerlemeYoneticisi:
         """Istekte X-Pyss-Client basligi varsa o cihaza ozel profil yoneticisi dondurur."""
         if client_id and CLIENT_ID_DESENI.match(client_id):
             hedef = profiller_dizini / f"{client_id}.json"
@@ -256,8 +268,15 @@ def sunucu_olustur(
                 toplam_ders_sayisi=len(dersler),
                 toplam_oyun_sayisi=len(oyunlar),
                 toplam_bug_sayisi=len(buglar),
+                yerel_tarih=yerel_tarih,
             )
-        return varsayilan_yonetici
+        return IlerlemeYoneticisi(
+            aktif_data / "ilerleme.json",
+            toplam_ders_sayisi=len(dersler),
+            toplam_oyun_sayisi=len(oyunlar),
+            toplam_bug_sayisi=len(buglar),
+            yerel_tarih=yerel_tarih,
+        )
 
     class PyssHandler(BaseHTTPRequestHandler):
         """Statik web dosyalarini ve Pyss JSON API isteklerini karsilar."""
@@ -267,7 +286,8 @@ def sunucu_olustur(
 
         def _aktif_yonetici(self) -> IlerlemeYoneticisi:
             client_id = (self.headers.get("X-Pyss-Client") or "").strip()
-            return yonetici_al(client_id)
+            yerel_tarih = (self.headers.get("X-Pyss-Date") or "").strip() or None
+            return yonetici_al(client_id, yerel_tarih=yerel_tarih)
 
         def do_GET(self) -> None:
             yol = urlparse(self.path).path
@@ -307,12 +327,31 @@ def sunucu_olustur(
                                 "ders_baslik": ders["baslik"],
                                 "soru": soru["soru"],
                                 "secenekler": soru["secenekler"],
-                                "dogru_indeks": soru["dogru_indeks"],
-                                "aciklama": soru["aciklama"],
                             }
                         )
                 random.shuffle(havuz)
-                self._json_gonder({"sorular": havuz[:30], "toplam_havuz": len(havuz)})
+                secilenler = havuz[:30]
+                oturum_id = secrets.token_hex(16)
+                with hiz_kilidi:
+                    if len(hiz_oturumlari) > 200:
+                        hiz_oturumlari.clear()
+                    hiz_oturumlari[oturum_id] = {
+                        "soru_idleri": {s["id"] for s in secilenler},
+                        "cevaplanan": set(),
+                        "dogru": 0,
+                        "yanlis": 0,
+                        "seri": 0,
+                        "en_iyi_seri": 0,
+                        "skor": 0,
+                        "bitti": False,
+                    }
+                self._json_gonder(
+                    {
+                        "oturum_id": oturum_id,
+                        "sorular": secilenler,
+                        "toplam_havuz": len(havuz),
+                    }
+                )
                 return
 
             self._statik_dosya_gonder(yol)
@@ -326,7 +365,7 @@ def sunucu_olustur(
             yonetici = self._aktif_yonetici()
 
             if yol == "/api/sync":
-                # Ucretsiz bulut sunucusu uyuduktan sonra telefondaki yedekten ilerlemeyi geri yukler
+                # Ucretsiz bulut sunucusu uyuduktan sonra telefondaki yedekten ilerlemeyi dogrulayip geri yukler
                 yedek = govde.get("ilerleme")
                 if not isinstance(yedek, dict):
                     self._json_gonder(
@@ -335,15 +374,56 @@ def sunucu_olustur(
                     )
                     return
                 mevcut = yonetici.yukle()
-                yedek_xp, xp_hata = _int_dogrula(yedek, "xp", varsayilan=0, min_deger=0, max_deger=100_000)
+                yedek_xp, xp_hata = _int_dogrula(yedek, "xp", varsayilan=0, min_deger=0, max_deger=50_000)
                 if xp_hata or yedek_xp is None:
                     self._json_gonder({"hata": xp_hata or "Geçersiz XP değeri."}, HTTPStatus.BAD_REQUEST)
                     return
                 if yedek_xp > int(mevcut.get("xp", 0)):
                     temiz = varsayilan_ilerleme()
-                    for anahtar in temiz:
-                        if anahtar in yedek and type(yedek[anahtar]) is type(temiz[anahtar]):
-                            temiz[anahtar] = yedek[anahtar]
+                    gecerli_dersler = set(ders_haritasi.keys())
+                    gecerli_oyunlar = set(oyun_haritasi.keys())
+                    gecerli_buglar = set(bug_haritasi.keys())
+                    gecerli_hedefler = gecerli_dersler | gecerli_oyunlar | gecerli_buglar
+
+                    def _filtreli_liste(anahtar: str, izinli: set[str]) -> list[str]:
+                        ham = yedek.get(anahtar, [])
+                        if not isinstance(ham, list):
+                            return []
+                        return list(dict.fromkeys(x for x in ham if isinstance(x, str) and x in izinli))
+
+                    temiz["tamamlanan_gorevler"] = _filtreli_liste("tamamlanan_gorevler", gecerli_dersler)
+                    temiz["tamamlanan_quizler"] = _filtreli_liste("tamamlanan_quizler", gecerli_dersler)
+                    temiz["tamamlanan_dersler"] = [
+                        d for d in temiz["tamamlanan_gorevler"] if d in set(temiz["tamamlanan_quizler"])
+                    ]
+                    temiz["tamamlanan_oyunlar"] = _filtreli_liste("tamamlanan_oyunlar", gecerli_oyunlar)
+                    temiz["tamamlanan_buglar"] = _filtreli_liste("tamamlanan_buglar", gecerli_buglar)
+
+                    hiz_oyun = min(50, max(0, int(yedek.get("hiz_oyun_sayisi", 0)))) if isinstance(yedek.get("hiz_oyun_sayisi", 0), int) and not isinstance(yedek.get("hiz_oyun_sayisi", 0), bool) else 0
+                    hiz_rekor = min(15_000, max(0, int(yedek.get("hiz_rekor_skor", 0)))) if isinstance(yedek.get("hiz_rekor_skor", 0), int) and not isinstance(yedek.get("hiz_rekor_skor", 0), bool) else 0
+                    hiz_seri = min(30, max(0, int(yedek.get("hiz_en_iyi_seri", 0)))) if isinstance(yedek.get("hiz_en_iyi_seri", 0), int) and not isinstance(yedek.get("hiz_en_iyi_seri", 0), bool) else 0
+                    temiz["hiz_oyun_sayisi"] = hiz_oyun
+                    temiz["hiz_rekor_skor"] = hiz_rekor
+                    temiz["hiz_en_iyi_seri"] = hiz_seri
+
+                    max_makul_xp = (
+                        len(temiz["tamamlanan_gorevler"]) * 80
+                        + len(temiz["tamamlanan_quizler"]) * 50
+                        + len(temiz["tamamlanan_oyunlar"]) * 200
+                        + len(temiz["tamamlanan_buglar"]) * 70
+                        + hiz_oyun * 150
+                        + 300
+                    )
+                    temiz["xp"] = min(yedek_xp, max_makul_xp)
+
+                    ham_kodlar = yedek.get("kayitli_kodlar", {})
+                    if isinstance(ham_kodlar, dict):
+                        temiz["kayitli_kodlar"] = {
+                            k: v[:8192]
+                            for k, v in ham_kodlar.items()
+                            if isinstance(k, str) and k in gecerli_hedefler and isinstance(v, str)
+                        }
+
                     yonetici.geri_yukle(temiz)
                 self._json_gonder({"ilerleme": yonetici.ozet_olustur()})
                 return
@@ -597,15 +677,79 @@ def sunucu_olustur(
                 self._json_gonder(yanit)
                 return
 
-            if yol == "/api/speed-finish":
-                dogru, h1 = _int_dogrula(govde, "dogru", 0, 0, 500)
-                yanlis, h2 = _int_dogrula(govde, "yanlis", 0, 0, 500)
-                skor, h3 = _int_dogrula(govde, "skor", 0, 0, 100_000)
-                en_iyi_seri, h4 = _int_dogrula(govde, "en_iyi_seri", 0, 0, 500)
-                ilk_hata = h1 or h2 or h3 or h4
-                if ilk_hata or dogru is None or yanlis is None or skor is None or en_iyi_seri is None:
-                    self._json_gonder({"hata": ilk_hata or "Geçersiz hız yarışı verisi."}, HTTPStatus.BAD_REQUEST)
+            if yol == "/api/speed-answer":
+                oturum_id, h1 = _str_dogrula(govde, "oturum_id", "", max_uzunluk=64)
+                soru_id, h2 = _str_dogrula(govde, "soru_id", "", max_uzunluk=64)
+                secilen, h3 = _int_dogrula(govde, "secilen_indeks", -1, 0, 3)
+                ilk_hata = h1 or h2 or h3
+                if ilk_hata or not oturum_id or not soru_id or secilen is None:
+                    self._json_gonder({"hata": ilk_hata or "Geçersiz hız yarışı cevabı."}, HTTPStatus.BAD_REQUEST)
                     return
+
+                with hiz_kilidi:
+                    oturum = hiz_oturumlari.get(oturum_id)
+                    if not oturum or oturum["bitti"] or soru_id not in oturum["soru_idleri"]:
+                        self._json_gonder({"hata": "Geçersiz veya sona ermiş hız yarışı oturumu."}, HTTPStatus.BAD_REQUEST)
+                        return
+                    if soru_id in oturum["cevaplanan"]:
+                        self._json_gonder({"hata": "Bu soru zaten cevaplandı."}, HTTPStatus.BAD_REQUEST)
+                        return
+                    soru = soru_haritasi.get(soru_id)
+                    if not soru:
+                        self._json_gonder({"hata": "Soru bulunamadı."}, HTTPStatus.NOT_FOUND)
+                        return
+
+                    oturum["cevaplanan"].add(soru_id)
+                    dogru_mu = secilen == soru["dogru_indeks"]
+                    kazanilan_puan = 0
+                    if dogru_mu:
+                        oturum["dogru"] += 1
+                        oturum["seri"] += 1
+                        oturum["en_iyi_seri"] = max(oturum["en_iyi_seri"], oturum["seri"])
+                        kazanilan_puan = 100 + (oturum["seri"] - 1) * 20
+                        oturum["skor"] += kazanilan_puan
+                    else:
+                        oturum["yanlis"] += 1
+                        oturum["seri"] = 0
+
+                    yanit_hiz = {
+                        "dogru_mu": dogru_mu,
+                        "dogru_indeks": soru["dogru_indeks"],
+                        "aciklama": soru["aciklama"],
+                        "kazanilan_puan": kazanilan_puan,
+                        "skor": oturum["skor"],
+                        "dogru": oturum["dogru"],
+                        "yanlis": oturum["yanlis"],
+                        "seri": oturum["seri"],
+                        "en_iyi_seri": oturum["en_iyi_seri"],
+                    }
+
+                self._json_gonder(yanit_hiz)
+                return
+
+            if yol == "/api/speed-finish":
+                oturum_id, id_hata = _str_dogrula(govde, "oturum_id", "", max_uzunluk=64)
+                if id_hata or not oturum_id:
+                    self._json_gonder(
+                        {"hata": id_hata or "Geçerli bir hız yarışı oturumu (oturum_id) gereklidir."},
+                        HTTPStatus.BAD_REQUEST,
+                    )
+                    return
+
+                with hiz_kilidi:
+                    oturum = hiz_oturumlari.get(oturum_id)
+                    if not oturum or oturum["bitti"]:
+                        self._json_gonder(
+                            {"hata": "Hız yarışı oturumu bulunamadı veya zaten tamamlandı."},
+                            HTTPStatus.BAD_REQUEST,
+                        )
+                        return
+                    oturum["bitti"] = True
+                    dogru = oturum["dogru"]
+                    yanlis = oturum["yanlis"]
+                    skor = oturum["skor"]
+                    en_iyi_seri = oturum["en_iyi_seri"]
+
                 sonuc = yonetici.hiz_yarisi_kaydet(
                     dogru=dogru,
                     yanlis=yanlis,

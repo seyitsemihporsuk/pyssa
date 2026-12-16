@@ -4,8 +4,39 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
+import tempfile
+import threading
 from pathlib import Path
 from typing import Any
+
+_KILIT_YARATMA_KILIDI = threading.Lock()
+_DOSYA_KILITLERI: dict[Path, threading.RLock] = {}
+
+
+def _dosya_kilidi_al(dosya_yolu: Path) -> threading.RLock:
+    """Her ilerleme dosyasi icin tekil yeniden girilebilir kilit dondurur."""
+    anahtar = dosya_yolu.resolve()
+    with _KILIT_YARATMA_KILIDI:
+        kilit = _DOSYA_KILITLERI.get(anahtar)
+        if kilit is None:
+            kilit = threading.RLock()
+            _DOSYA_KILITLERI[anahtar] = kilit
+        return kilit
+
+
+def yerel_tarihi_dogrula(tarih_metni: str | None) -> str | None:
+    """Istemciden gelen YYYY-MM-DD tarihini (+-1 gun saat dilimi toleransiyla) dogrular."""
+    if not tarih_metni or not isinstance(tarih_metni, str):
+        return None
+    try:
+        hedef = datetime.date.fromisoformat(tarih_metni.strip())
+    except ValueError:
+        return None
+    sunucu_bugun = datetime.date.today()
+    if abs((hedef - sunucu_bugun).days) > 1:
+        return None
+    return hedef.isoformat()
 
 SEVIYE_ADIMI_XP = 100
 KOMBO_BONUS_XP = 10
@@ -231,31 +262,38 @@ class IlerlemeYoneticisi:
         toplam_ders_sayisi: int,
         toplam_oyun_sayisi: int = 0,
         toplam_bug_sayisi: int = 0,
+        yerel_tarih: str | None = None,
     ) -> None:
         self.dosya_yolu = dosya_yolu
         self.toplam_ders_sayisi = toplam_ders_sayisi
         self.toplam_oyun_sayisi = toplam_oyun_sayisi
         self.toplam_bug_sayisi = toplam_bug_sayisi
+        self.yerel_tarih = yerel_tarihi_dogrula(yerel_tarih)
+        self._kilit = _dosya_kilidi_al(dosya_yolu)
         self.dosya_yolu.parent.mkdir(parents=True, exist_ok=True)
-        if not self.dosya_yolu.exists():
-            self._kaydet(varsayilan_ilerleme())
+        with self._kilit:
+            if not self.dosya_yolu.exists():
+                self._kaydet(varsayilan_ilerleme())
 
     def yukle(self) -> dict[str, Any]:
         """Kayitli ilerleme verisini okur; bozuksa varsayilana doner."""
-        if not self.dosya_yolu.exists():
+        with self._kilit:
+            if not self.dosya_yolu.exists():
+                veri = varsayilan_ilerleme()
+                self._kaydet(veri)
+                return veri
+
+            try:
+                with open(self.dosya_yolu, "r", encoding="utf-8") as dosya:
+                    ham = json.load(dosya)
+                if not isinstance(ham, dict):
+                    ham = varsayilan_ilerleme()
+            except (OSError, json.JSONDecodeError):
+                ham = varsayilan_ilerleme()
+
             veri = varsayilan_ilerleme()
-            self._kaydet(veri)
+            veri.update(ham)
             return veri
-
-        try:
-            with open(self.dosya_yolu, "r", encoding="utf-8") as dosya:
-                ham = json.load(dosya)
-        except (OSError, json.JSONDecodeError):
-            ham = varsayilan_ilerleme()
-
-        veri = varsayilan_ilerleme()
-        veri.update(ham)
-        return veri
 
     _gunluk_durumu_guncelle = staticmethod(_gunluk_durumu_guncelle)
     _seri_guncelle = staticmethod(_seri_guncelle)
@@ -271,7 +309,7 @@ class IlerlemeYoneticisi:
         gorunum["tamamlanan_gunluk_gorevler"] = list(
             gorunum.get("tamamlanan_gunluk_gorevler", [])
         )
-        _gunluk_durumu_guncelle(gorunum)
+        _gunluk_durumu_guncelle(gorunum, self.yerel_tarih)
 
         xp = int(gorunum.get("xp", 0))
         seviye = (xp // SEVIYE_ADIMI_XP) + 1
@@ -298,170 +336,177 @@ class IlerlemeYoneticisi:
 
     def hatali_deneme_kaydet(self, hedef_id: str) -> None:
         """Kullanicinin hata ile karsilastigini isaretler ve komboyu sifirlar."""
-        veri = self.yukle()
-        if hedef_id not in veri["hatali_deneme_dersleri"]:
-            veri["hatali_deneme_dersleri"].append(hedef_id)
-        veri["kombo"] = 0
-        self._kaydet(veri)
-
-    def kombo_sifirla(self) -> None:
-        """Basarisiz denemede kombo serisini sifirlar."""
-        veri = self.yukle()
-        if veri["kombo"] != 0:
+        with self._kilit:
+            veri = self.yukle()
+            if hedef_id not in veri["hatali_deneme_dersleri"]:
+                veri["hatali_deneme_dersleri"].append(hedef_id)
             veri["kombo"] = 0
             self._kaydet(veri)
 
+    def kombo_sifirla(self) -> None:
+        """Basarisiz denemede kombo serisini sifirlar."""
+        with self._kilit:
+            veri = self.yukle()
+            if veri["kombo"] != 0:
+                veri["kombo"] = 0
+                self._kaydet(veri)
+
     def kod_taslagi_kaydet(self, hedef_id: str, kod: str) -> None:
         """Kullanicinin ilgili ders, oyun veya bug gorevinde yazdigi son kodu saklar."""
-        veri = self.yukle()
-        veri["kayitli_kodlar"][hedef_id] = kod
-        self._kaydet(veri)
+        with self._kilit:
+            veri = self.yukle()
+            veri["kayitli_kodlar"][hedef_id] = kod
+            self._kaydet(veri)
 
     def gorev_tamamla(self, ders_id: str, xp_odulu: int, kod: str) -> dict[str, Any]:
         """Kod gorevi gecildiginde XP, kombo, gunluk gorev ve rozetleri gunceller."""
-        veri = self.yukle()
-        _gunluk_durumu_guncelle(veri)
-        veri["kayitli_kodlar"][ders_id] = kod
+        with self._kilit:
+            veri = self.yukle()
+            _gunluk_durumu_guncelle(veri, self.yerel_tarih)
+            veri["kayitli_kodlar"][ders_id] = kod
 
-        kazanilan_xp = 0
-        kombo_bonusu = 0
-        if ders_id not in veri["tamamlanan_gorevler"]:
-            veri["tamamlanan_gorevler"].append(ders_id)
-            veri["kombo"] += 1
-            veri["en_yuksek_kombo"] = max(veri["en_yuksek_kombo"], veri["kombo"])
-            if veri["kombo"] >= 2:
-                kombo_bonusu = KOMBO_BONUS_XP
-            kazanilan_xp = xp_odulu + kombo_bonusu
-            veri["xp"] += kazanilan_xp
+            kazanilan_xp = 0
+            kombo_bonusu = 0
+            if ders_id not in veri["tamamlanan_gorevler"]:
+                veri["tamamlanan_gorevler"].append(ders_id)
+                veri["kombo"] += 1
+                veri["en_yuksek_kombo"] = max(veri["en_yuksek_kombo"], veri["kombo"])
+                if veri["kombo"] >= 2:
+                    kombo_bonusu = KOMBO_BONUS_XP
+                kazanilan_xp = xp_odulu + kombo_bonusu
+                veri["xp"] += kazanilan_xp
 
-        if ders_id in veri["hatali_deneme_dersleri"]:
-            veri["cozulen_hata_sayisi"] += 1
-            veri["hatali_deneme_dersleri"].remove(ders_id)
+            if ders_id in veri["hatali_deneme_dersleri"]:
+                veri["cozulen_hata_sayisi"] += 1
+                veri["hatali_deneme_dersleri"].remove(ders_id)
 
-        if (
-            ders_id in veri["tamamlanan_quizler"]
-            and ders_id not in veri["tamamlanan_dersler"]
-        ):
-            veri["tamamlanan_dersler"].append(ders_id)
+            if (
+                ders_id in veri["tamamlanan_quizler"]
+                and ders_id not in veri["tamamlanan_dersler"]
+            ):
+                veri["tamamlanan_dersler"].append(ders_id)
 
-        veri["gunluk_kod_sayisi"] += 1
-        _seri_guncelle(veri)
-        yeni_gunluk_oduller = _gunluk_odulleri_kontrol_et(veri)
-        yeni_rozetler = self._rozetleri_guncelle(veri)
-        self._kaydet(veri)
+            veri["gunluk_kod_sayisi"] += 1
+            _seri_guncelle(veri, self.yerel_tarih)
+            yeni_gunluk_oduller = _gunluk_odulleri_kontrol_et(veri)
+            yeni_rozetler = self._rozetleri_guncelle(veri)
+            self._kaydet(veri)
 
-        return {
-            "kazanilan_xp": kazanilan_xp,
-            "kombo_bonusu": kombo_bonusu,
-            "yeni_rozetler": yeni_rozetler,
-            "yeni_gunluk_oduller": yeni_gunluk_oduller,
-            "ilerleme": self.ozet_olustur(veri),
-        }
+            return {
+                "kazanilan_xp": kazanilan_xp,
+                "kombo_bonusu": kombo_bonusu,
+                "yeni_rozetler": yeni_rozetler,
+                "yeni_gunluk_oduller": yeni_gunluk_oduller,
+                "ilerleme": self.ozet_olustur(veri),
+            }
 
     def quiz_tamamla(self, ders_id: str, xp_odulu: int) -> dict[str, Any]:
         """Ders quizi gecildiginde XP, kombo, gunluk seri ve rozetleri gunceller."""
-        veri = self.yukle()
-        _gunluk_durumu_guncelle(veri)
+        with self._kilit:
+            veri = self.yukle()
+            _gunluk_durumu_guncelle(veri, self.yerel_tarih)
 
-        kazanilan_xp = 0
-        kombo_bonusu = 0
-        if ders_id not in veri["tamamlanan_quizler"]:
-            veri["tamamlanan_quizler"].append(ders_id)
-            veri["kombo"] += 1
-            veri["en_yuksek_kombo"] = max(veri["en_yuksek_kombo"], veri["kombo"])
-            if veri["kombo"] >= 2:
-                kombo_bonusu = KOMBO_BONUS_XP
-            kazanilan_xp = xp_odulu + kombo_bonusu
-            veri["xp"] += kazanilan_xp
+            kazanilan_xp = 0
+            kombo_bonusu = 0
+            if ders_id not in veri["tamamlanan_quizler"]:
+                veri["tamamlanan_quizler"].append(ders_id)
+                veri["kombo"] += 1
+                veri["en_yuksek_kombo"] = max(veri["en_yuksek_kombo"], veri["kombo"])
+                if veri["kombo"] >= 2:
+                    kombo_bonusu = KOMBO_BONUS_XP
+                kazanilan_xp = xp_odulu + kombo_bonusu
+                veri["xp"] += kazanilan_xp
 
-        if (
-            ders_id in veri["tamamlanan_gorevler"]
-            and ders_id not in veri["tamamlanan_dersler"]
-        ):
-            veri["tamamlanan_dersler"].append(ders_id)
+            if (
+                ders_id in veri["tamamlanan_gorevler"]
+                and ders_id not in veri["tamamlanan_dersler"]
+            ):
+                veri["tamamlanan_dersler"].append(ders_id)
 
-        _seri_guncelle(veri)
-        yeni_gunluk_oduller = _gunluk_odulleri_kontrol_et(veri)
-        yeni_rozetler = self._rozetleri_guncelle(veri)
-        self._kaydet(veri)
+            _seri_guncelle(veri, self.yerel_tarih)
+            yeni_gunluk_oduller = _gunluk_odulleri_kontrol_et(veri)
+            yeni_rozetler = self._rozetleri_guncelle(veri)
+            self._kaydet(veri)
 
-        return {
-            "kazanilan_xp": kazanilan_xp,
-            "kombo_bonusu": kombo_bonusu,
-            "yeni_rozetler": yeni_rozetler,
-            "yeni_gunluk_oduller": yeni_gunluk_oduller,
-            "ilerleme": self.ozet_olustur(veri),
-        }
+            return {
+                "kazanilan_xp": kazanilan_xp,
+                "kombo_bonusu": kombo_bonusu,
+                "yeni_rozetler": yeni_rozetler,
+                "yeni_gunluk_oduller": yeni_gunluk_oduller,
+                "ilerleme": self.ozet_olustur(veri),
+            }
 
     def oyun_tamamla(self, oyun_id: str, xp_odulu: int, kod: str) -> dict[str, Any]:
         """Boss oyun projesi gecildiginde XP, kombo, gunluk gorev ve Boss rozetlerini gunceller."""
-        veri = self.yukle()
-        _gunluk_durumu_guncelle(veri)
-        veri["kayitli_kodlar"][oyun_id] = kod
+        with self._kilit:
+            veri = self.yukle()
+            _gunluk_durumu_guncelle(veri, self.yerel_tarih)
+            veri["kayitli_kodlar"][oyun_id] = kod
 
-        kazanilan_xp = 0
-        kombo_bonusu = 0
-        if oyun_id not in veri["tamamlanan_oyunlar"]:
-            veri["tamamlanan_oyunlar"].append(oyun_id)
-            veri["kombo"] += 1
-            veri["en_yuksek_kombo"] = max(veri["en_yuksek_kombo"], veri["kombo"])
-            if veri["kombo"] >= 2:
-                kombo_bonusu = KOMBO_BONUS_XP
-            kazanilan_xp = xp_odulu + kombo_bonusu
-            veri["xp"] += kazanilan_xp
+            kazanilan_xp = 0
+            kombo_bonusu = 0
+            if oyun_id not in veri["tamamlanan_oyunlar"]:
+                veri["tamamlanan_oyunlar"].append(oyun_id)
+                veri["kombo"] += 1
+                veri["en_yuksek_kombo"] = max(veri["en_yuksek_kombo"], veri["kombo"])
+                if veri["kombo"] >= 2:
+                    kombo_bonusu = KOMBO_BONUS_XP
+                kazanilan_xp = xp_odulu + kombo_bonusu
+                veri["xp"] += kazanilan_xp
 
-        if oyun_id in veri["hatali_deneme_dersleri"]:
-            veri["cozulen_hata_sayisi"] += 1
-            veri["hatali_deneme_dersleri"].remove(oyun_id)
+            if oyun_id in veri["hatali_deneme_dersleri"]:
+                veri["cozulen_hata_sayisi"] += 1
+                veri["hatali_deneme_dersleri"].remove(oyun_id)
 
-        veri["gunluk_kod_sayisi"] += 1
-        _seri_guncelle(veri)
-        yeni_gunluk_oduller = _gunluk_odulleri_kontrol_et(veri)
-        yeni_rozetler = self._rozetleri_guncelle(veri)
-        self._kaydet(veri)
+            veri["gunluk_kod_sayisi"] += 1
+            _seri_guncelle(veri, self.yerel_tarih)
+            yeni_gunluk_oduller = _gunluk_odulleri_kontrol_et(veri)
+            yeni_rozetler = self._rozetleri_guncelle(veri)
+            self._kaydet(veri)
 
-        return {
-            "kazanilan_xp": kazanilan_xp,
-            "kombo_bonusu": kombo_bonusu,
-            "yeni_rozetler": yeni_rozetler,
-            "yeni_gunluk_oduller": yeni_gunluk_oduller,
-            "ilerleme": self.ozet_olustur(veri),
-        }
+            return {
+                "kazanilan_xp": kazanilan_xp,
+                "kombo_bonusu": kombo_bonusu,
+                "yeni_rozetler": yeni_rozetler,
+                "yeni_gunluk_oduller": yeni_gunluk_oduller,
+                "ilerleme": self.ozet_olustur(veri),
+            }
 
     def bug_tamamla(self, bug_id: str, xp_odulu: int, kod: str) -> dict[str, Any]:
         """Bug Avi gorevi gecildiginde XP, kombo, gunluk gorev ve rozetleri gunceller."""
-        veri = self.yukle()
-        _gunluk_durumu_guncelle(veri)
-        veri["kayitli_kodlar"][bug_id] = kod
+        with self._kilit:
+            veri = self.yukle()
+            _gunluk_durumu_guncelle(veri, self.yerel_tarih)
+            veri["kayitli_kodlar"][bug_id] = kod
 
-        kazanilan_xp = 0
-        kombo_bonusu = 0
-        if bug_id not in veri["tamamlanan_buglar"]:
-            veri["tamamlanan_buglar"].append(bug_id)
-            veri["kombo"] += 1
-            veri["en_yuksek_kombo"] = max(veri["en_yuksek_kombo"], veri["kombo"])
-            if veri["kombo"] >= 2:
-                kombo_bonusu = KOMBO_BONUS_XP
-            kazanilan_xp = xp_odulu + kombo_bonusu
-            veri["xp"] += kazanilan_xp
+            kazanilan_xp = 0
+            kombo_bonusu = 0
+            if bug_id not in veri["tamamlanan_buglar"]:
+                veri["tamamlanan_buglar"].append(bug_id)
+                veri["kombo"] += 1
+                veri["en_yuksek_kombo"] = max(veri["en_yuksek_kombo"], veri["kombo"])
+                if veri["kombo"] >= 2:
+                    kombo_bonusu = KOMBO_BONUS_XP
+                kazanilan_xp = xp_odulu + kombo_bonusu
+                veri["xp"] += kazanilan_xp
 
-        if bug_id in veri["hatali_deneme_dersleri"]:
-            veri["cozulen_hata_sayisi"] += 1
-            veri["hatali_deneme_dersleri"].remove(bug_id)
+            if bug_id in veri["hatali_deneme_dersleri"]:
+                veri["cozulen_hata_sayisi"] += 1
+                veri["hatali_deneme_dersleri"].remove(bug_id)
 
-        veri["gunluk_bug_sayisi"] += 1
-        _seri_guncelle(veri)
-        yeni_gunluk_oduller = _gunluk_odulleri_kontrol_et(veri)
-        yeni_rozetler = self._rozetleri_guncelle(veri)
-        self._kaydet(veri)
+            veri["gunluk_bug_sayisi"] += 1
+            _seri_guncelle(veri, self.yerel_tarih)
+            yeni_gunluk_oduller = _gunluk_odulleri_kontrol_et(veri)
+            yeni_rozetler = self._rozetleri_guncelle(veri)
+            self._kaydet(veri)
 
-        return {
-            "kazanilan_xp": kazanilan_xp,
-            "kombo_bonusu": kombo_bonusu,
-            "yeni_rozetler": yeni_rozetler,
-            "yeni_gunluk_oduller": yeni_gunluk_oduller,
-            "ilerleme": self.ozet_olustur(veri),
-        }
+            return {
+                "kazanilan_xp": kazanilan_xp,
+                "kombo_bonusu": kombo_bonusu,
+                "yeni_rozetler": yeni_rozetler,
+                "yeni_gunluk_oduller": yeni_gunluk_oduller,
+                "ilerleme": self.ozet_olustur(veri),
+            }
 
     def hiz_yarisi_kaydet(
         self,
@@ -471,51 +516,54 @@ class IlerlemeYoneticisi:
         en_iyi_seri: int,
     ) -> dict[str, Any]:
         """Hiz Yarisi sonucunu, rekoru, XP'yi, gunluk gorevleri ve rozetleri gunceller."""
-        veri = self.yukle()
-        _gunluk_durumu_guncelle(veri)
-        dogru = max(0, int(dogru))
-        skor = max(0, int(skor))
-        en_iyi_seri = max(0, int(en_iyi_seri))
+        with self._kilit:
+            veri = self.yukle()
+            _gunluk_durumu_guncelle(veri, self.yerel_tarih)
+            dogru = max(0, int(dogru))
+            skor = max(0, int(skor))
+            en_iyi_seri = max(0, int(en_iyi_seri))
 
-        veri["hiz_oyun_sayisi"] += 1
-        yeni_rekor = skor > veri["hiz_rekor_skor"] and skor > 0
-        if yeni_rekor:
-            veri["hiz_rekor_skor"] = skor
-        if en_iyi_seri > veri["hiz_en_iyi_seri"]:
-            veri["hiz_en_iyi_seri"] = en_iyi_seri
+            veri["hiz_oyun_sayisi"] += 1
+            yeni_rekor = skor > veri["hiz_rekor_skor"] and skor > 0
+            if yeni_rekor:
+                veri["hiz_rekor_skor"] = skor
+            if en_iyi_seri > veri["hiz_en_iyi_seri"]:
+                veri["hiz_en_iyi_seri"] = en_iyi_seri
 
-        kazanilan_xp = min(120, dogru * 10)
-        if yeni_rekor:
-            kazanilan_xp += 25
-        veri["xp"] += kazanilan_xp
+            kazanilan_xp = min(120, dogru * 10)
+            if yeni_rekor:
+                kazanilan_xp += 25
+            veri["xp"] += kazanilan_xp
 
-        veri["gunluk_hiz_en_iyi"] = max(int(veri.get("gunluk_hiz_en_iyi", 0)), skor)
-        _seri_guncelle(veri)
-        yeni_gunluk_oduller = _gunluk_odulleri_kontrol_et(veri)
-        yeni_rozetler = self._rozetleri_guncelle(veri)
-        self._kaydet(veri)
+            veri["gunluk_hiz_en_iyi"] = max(int(veri.get("gunluk_hiz_en_iyi", 0)), skor)
+            _seri_guncelle(veri, self.yerel_tarih)
+            yeni_gunluk_oduller = _gunluk_odulleri_kontrol_et(veri)
+            yeni_rozetler = self._rozetleri_guncelle(veri)
+            self._kaydet(veri)
 
-        return {
-            "yeni_rekor": yeni_rekor,
-            "kazanilan_xp": kazanilan_xp,
-            "yeni_rozetler": yeni_rozetler,
-            "yeni_gunluk_oduller": yeni_gunluk_oduller,
-            "ilerleme": self.ozet_olustur(veri),
-        }
+            return {
+                "yeni_rekor": yeni_rekor,
+                "kazanilan_xp": kazanilan_xp,
+                "yeni_rozetler": yeni_rozetler,
+                "yeni_gunluk_oduller": yeni_gunluk_oduller,
+                "ilerleme": self.ozet_olustur(veri),
+            }
 
     def geri_yukle(self, veri: dict[str, Any]) -> dict[str, Any]:
         """Tarayici yedeginden gelen ilerlemeyi dogrulayip kaydeder."""
-        temiz = varsayilan_ilerleme()
-        temiz.update(veri)
-        self._rozetleri_guncelle(temiz)
-        self._kaydet(temiz)
-        return self.ozet_olustur(temiz)
+        with self._kilit:
+            temiz = varsayilan_ilerleme()
+            temiz.update(veri)
+            self._rozetleri_guncelle(temiz)
+            self._kaydet(temiz)
+            return self.ozet_olustur(temiz)
 
     def sifirla(self) -> dict[str, Any]:
         """Tum ilerlemeyi sifirlar."""
-        veri = varsayilan_ilerleme()
-        self._kaydet(veri)
-        return self.ozet_olustur(veri)
+        with self._kilit:
+            veri = varsayilan_ilerleme()
+            self._kaydet(veri)
+            return self.ozet_olustur(veri)
 
     def _rozetleri_guncelle(self, veri: dict[str, Any]) -> list[dict[str, str]]:
         mevcut = set(veri["rozetler"])
@@ -552,5 +600,26 @@ class IlerlemeYoneticisi:
         return [r for r in ROZET_KATALOGU if r["id"] in yeni_idler]
 
     def _kaydet(self, veri: dict[str, Any]) -> None:
-        with open(self.dosya_yolu, "w", encoding="utf-8") as dosya:
-            json.dump(veri, dosya, ensure_ascii=False, indent=2)
+        self.dosya_yolu.parent.mkdir(parents=True, exist_ok=True)
+        gecici_yol: Path | None = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                dir=str(self.dosya_yolu.parent),
+                prefix=f".{self.dosya_yolu.name}.",
+                suffix=".tmp",
+                delete=False,
+            ) as gecici:
+                gecici_yol = Path(gecici.name)
+                json.dump(veri, gecici, ensure_ascii=False, indent=2)
+                gecici.flush()
+                os.fsync(gecici.fileno())
+            os.replace(gecici_yol, self.dosya_yolu)
+        except Exception:
+            if gecici_yol and gecici_yol.exists():
+                try:
+                    gecici_yol.unlink()
+                except OSError:
+                    pass
+            raise

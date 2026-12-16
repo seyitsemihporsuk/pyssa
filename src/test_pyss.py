@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime
 import json
 import shutil
 import sys
@@ -30,7 +31,7 @@ from app import (  # noqa: E402
 import guncelleyici  # noqa: E402
 from guncelleyici import guncelleme_kontrol_et, guncelleme_uygula  # noqa: E402
 from hata_rehberi import hatayi_yorumla  # noqa: E402
-from ilerleme import IlerlemeYoneticisi  # noqa: E402
+from ilerleme import IlerlemeYoneticisi, yerel_tarihi_dogrula  # noqa: E402
 from kod_calistirici import gorevi_kontrol_et, kodu_calistir  # noqa: E402
 
 
@@ -333,24 +334,46 @@ class TestPyss(unittest.TestCase):
                     self.assertNotIn("dogru_indeks", durum["dersler"][0]["quiz"][0])
                     self.assertNotIn("ornek_cozum", durum["oyunlar"][0]["gorev"])
 
-                # 2b. /api/speed-questions & /api/speed-finish kontrolu
+                # 2b. /api/speed-questions, /api/speed-answer & /api/speed-finish kontrolu
                 with opener.open(f"{base}/api/speed-questions") as resp:
                     hiz_veri = json.loads(resp.read().decode("utf-8"))
+                    self.assertIn("oturum_id", hiz_veri)
                     self.assertGreaterEqual(len(hiz_veri["sorular"]), 20)
                     self.assertEqual(len(hiz_veri["sorular"][0]["secenekler"]), 4)
+                    self.assertNotIn("dogru_indeks", hiz_veri["sorular"][0])
+
+                soru_cevap_haritasi = {
+                    s["id"]: s["dogru_indeks"]
+                    for ders in self.dersler
+                    for s in ders["quiz"]
+                }
+                for soru in hiz_veri["sorular"][:5]:
+                    cevap_istek = urllib.request.Request(
+                        f"{base}/api/speed-answer",
+                        data=json.dumps(
+                            {
+                                "oturum_id": hiz_veri["oturum_id"],
+                                "soru_id": soru["id"],
+                                "secilen_indeks": soru_cevap_haritasi[soru["id"]],
+                            }
+                        ).encode("utf-8"),
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    with opener.open(cevap_istek) as resp:
+                        cevap_yanit = json.loads(resp.read().decode("utf-8"))
+                        self.assertTrue(cevap_yanit["dogru_mu"])
 
                 hiz_bitis = urllib.request.Request(
                     f"{base}/api/speed-finish",
-                    data=json.dumps(
-                        {"dogru": 5, "yanlis": 2, "skor": 540, "en_iyi_seri": 3}
-                    ).encode("utf-8"),
+                    data=json.dumps({"oturum_id": hiz_veri["oturum_id"]}).encode("utf-8"),
                     headers={"Content-Type": "application/json"},
                     method="POST",
                 )
                 with opener.open(hiz_bitis) as resp:
                     hiz_yanit = json.loads(resp.read().decode("utf-8"))
                     self.assertTrue(hiz_yanit["yeni_rekor"])
-                    self.assertEqual(hiz_yanit["ilerleme"]["hiz_rekor_skor"], 540)
+                    self.assertEqual(hiz_yanit["ilerleme"]["hiz_rekor_skor"], 700)
                     self.assertIn("hiz_sampiyonu", hiz_yanit["ilerleme"]["rozetler"])
 
                 # 3. /api/check kontrolu
@@ -544,6 +567,41 @@ class TestPyss(unittest.TestCase):
                 sunucu.shutdown()
                 sunucu.server_close()
                 thread.join(timeout=2)
+
+
+    def test_p1_atomik_kayit_ve_yerel_tarih(self) -> None:
+        # 1. Yerel tarih dogrulamasi: +-1 gun kabul, uzak tarih red
+        bugun = datetime.date.today()
+        dun = (bugun - datetime.timedelta(days=1)).isoformat()
+        self.assertEqual(yerel_tarihi_dogrula(dun), dun)
+        self.assertIsNone(yerel_tarihi_dogrula("2099-01-01"))
+
+        # 2. Eszamanli yazimlarda JSON bozulmamali ve yerel seri artmali
+        with tempfile.TemporaryDirectory() as gecici:
+            yol = Path(gecici) / "ilerleme.json"
+            yonetici_dun = IlerlemeYoneticisi(yol, toplam_ders_sayisi=20, yerel_tarih=dun)
+            yonetici_dun.gorev_tamamla("ders-1", 50, 'print("Merhaba Pyss")')
+
+            yonetici_bugun = IlerlemeYoneticisi(yol, toplam_ders_sayisi=20, yerel_tarih=bugun.isoformat())
+            sonuc = yonetici_bugun.gorev_tamamla("ders-2", 50, 'print(2)')
+            self.assertEqual(sonuc["ilerleme"]["gunluk_seri"], 2)
+
+            hatalar: list[Exception] = []
+
+            def yaz(indeks: int) -> None:
+                try:
+                    y = IlerlemeYoneticisi(yol, toplam_ders_sayisi=20)
+                    y.kod_taslagi_kaydet(f"ders-{(indeks % 5) + 1}", f"print({indeks})")
+                except Exception as exc:
+                    hatalar.append(exc)
+
+            is_parcaciklari = [threading.Thread(target=yaz, args=(i,)) for i in range(12)]
+            for t in is_parcaciklari:
+                t.start()
+            for t in is_parcaciklari:
+                t.join(timeout=5)
+            self.assertEqual(hatalar, [])
+            self.assertIsInstance(json.loads(yol.read_text(encoding="utf-8")), dict)
 
 
 if __name__ == "__main__":
