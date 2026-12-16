@@ -32,6 +32,41 @@ from ilerleme import IlerlemeYoneticisi, varsayilan_ilerleme  # noqa: E402
 from kod_calistirici import gorevi_kontrol_et, kodu_calistir  # noqa: E402
 
 CLIENT_ID_DESENI = re.compile(r"^[A-Za-z0-9_-]{6,48}$")
+MAX_ISTEK_BOYUTU = 64 * 1024  # 64 KB
+MAX_KOD_UZUNLUGU = 32 * 1024  # 32 KB
+
+
+def _str_dogrula(
+    govde: dict[str, Any],
+    anahtar: str,
+    varsayilan: str = "",
+    max_uzunluk: int = MAX_KOD_UZUNLUGU,
+) -> tuple[str | None, str | None]:
+    """Alani metin (str) ve uzunluk olarak dogrular."""
+    deger = govde.get(anahtar, varsayilan)
+    if deger is None:
+        return varsayilan, None
+    if not isinstance(deger, str):
+        return None, f"'{anahtar}' alanı metin (str) olmalıdır."
+    if len(deger) > max_uzunluk:
+        return None, f"'{anahtar}' alanı en fazla {max_uzunluk} karakter olabilir."
+    return deger, None
+
+
+def _int_dogrula(
+    govde: dict[str, Any],
+    anahtar: str,
+    varsayilan: int = 0,
+    min_deger: int = 0,
+    max_deger: int = 1_000_000,
+) -> tuple[int | None, str | None]:
+    """Alani tam sayi (int, bool haric) ve aralik olarak dogrular."""
+    deger = govde.get(anahtar, varsayilan)
+    if isinstance(deger, bool) or not isinstance(deger, int):
+        return None, f"'{anahtar}' alanı geçerli bir tam sayı olmalıdır."
+    if deger < min_deger or deger > max_deger:
+        return None, f"'{anahtar}' alanı {min_deger} ile {max_deger} arasında olmalıdır."
+    return deger, None
 
 
 def dersleri_yukle(dersler_yolu: Path) -> list[dict[str, Any]]:
@@ -154,11 +189,21 @@ def sunucu_olustur(
     port: int = 8000,
     data_dizini: Path | None = None,
     web_dizini: Path | None = None,
+    sunucu_modu: bool | None = None,
 ) -> ThreadingHTTPServer:
     """Pyss HTTP sunucusunu hazirlar ve dondurur."""
     aktif_data = data_dizini or DATA_DIZINI
     aktif_web = web_dizini or WEB_DIZINI
     profiller_dizini = aktif_data / "profiles"
+    if sunucu_modu is None:
+        aktif_sunucu_modu = os.environ.get("PYSS_EMBEDDED") != "1" and (
+            bool(os.environ.get("PORT")) or host not in {"127.0.0.1", "localhost"}
+        )
+    else:
+        aktif_sunucu_modu = bool(sunucu_modu)
+    kod_calistirma_engelli = (
+        aktif_sunucu_modu and os.environ.get("PYSS_ISOLATED_SANDBOX") != "1"
+    )
 
     dersler: list[dict[str, Any]] = []
     oyunlar: list[dict[str, Any]] = []
@@ -234,6 +279,7 @@ def sunucu_olustur(
                     {
                         "uygulama": "Pyss",
                         "surum": surum_bilgi.get("surum", "1.5.0"),
+                        "sunucu_modu": aktif_sunucu_modu,
                         "dersler": [ders_ozeti_hazirla(d) for d in dersler],
                         "oyunlar": [oyun_ozeti_hazirla(o) for o in oyunlar],
                         "buglar": [bug_ozeti_hazirla(b) for b in buglar],
@@ -282,24 +328,48 @@ def sunucu_olustur(
             if yol == "/api/sync":
                 # Ucretsiz bulut sunucusu uyuduktan sonra telefondaki yedekten ilerlemeyi geri yukler
                 yedek = govde.get("ilerleme")
-                if isinstance(yedek, dict):
-                    mevcut = yonetici.yukle()
-                    yedek_xp = int(yedek.get("xp", 0) or 0)
-                    if yedek_xp > int(mevcut.get("xp", 0)):
-                        temiz = varsayilan_ilerleme()
-                        for anahtar in temiz:
-                            if anahtar in yedek and type(yedek[anahtar]) is type(temiz[anahtar]):
-                                temiz[anahtar] = yedek[anahtar]
-                        yonetici.geri_yukle(temiz)
+                if not isinstance(yedek, dict):
+                    self._json_gonder(
+                        {"hata": "'ilerleme' alanı sözlük (dict) olmalıdır."},
+                        HTTPStatus.BAD_REQUEST,
+                    )
+                    return
+                mevcut = yonetici.yukle()
+                yedek_xp, xp_hata = _int_dogrula(yedek, "xp", varsayilan=0, min_deger=0, max_deger=100_000)
+                if xp_hata or yedek_xp is None:
+                    self._json_gonder({"hata": xp_hata or "Geçersiz XP değeri."}, HTTPStatus.BAD_REQUEST)
+                    return
+                if yedek_xp > int(mevcut.get("xp", 0)):
+                    temiz = varsayilan_ilerleme()
+                    for anahtar in temiz:
+                        if anahtar in yedek and type(yedek[anahtar]) is type(temiz[anahtar]):
+                            temiz[anahtar] = yedek[anahtar]
+                    yonetici.geri_yukle(temiz)
                 self._json_gonder({"ilerleme": yonetici.ozet_olustur()})
                 return
 
+            if yol in {"/api/run", "/api/check", "/api/boss-check", "/api/bug-check"} and kod_calistirma_engelli:
+                self._json_gonder(
+                    {
+                        "basarili": False,
+                        "hata": "Sunucu tarafında kod çalıştırma güvenlik nedeniyle devre dışıdır. İzole konteyner (PYSS_ISOLATED_SANDBOX=1) veya yerel modda çalıştırın.",
+                    },
+                    HTTPStatus.FORBIDDEN,
+                )
+                return
+
             if yol == "/api/run":
-                kod = str(govde.get("kod", ""))
-                girdiler = str(govde.get("girdiler", ""))
+                kod, kod_hata = _str_dogrula(govde, "kod", "")
+                girdiler, girdi_hata = _str_dogrula(govde, "girdiler", "", max_uzunluk=4096)
+                if kod_hata or girdi_hata or kod is None or girdiler is None:
+                    self._json_gonder({"hata": kod_hata or girdi_hata}, HTTPStatus.BAD_REQUEST)
+                    return
                 hedef_id = (
                     govde.get("ders_id") or govde.get("oyun_id") or govde.get("bug_id")
                 )
+                if hedef_id is not None and not isinstance(hedef_id, str):
+                    self._json_gonder({"hata": "Hedef kimliği metin olmalıdır."}, HTTPStatus.BAD_REQUEST)
+                    return
                 sonuc = kodu_calistir(kod, girdiler=girdiler)
                 if hedef_id and (
                     hedef_id in ders_haritasi
@@ -313,8 +383,11 @@ def sunucu_olustur(
                 return
 
             if yol == "/api/check":
-                ders_id = str(govde.get("ders_id", ""))
-                kod = str(govde.get("kod", ""))
+                ders_id, id_hata = _str_dogrula(govde, "ders_id", "", max_uzunluk=64)
+                kod, kod_hata = _str_dogrula(govde, "kod", "")
+                if id_hata or kod_hata or ders_id is None or kod is None:
+                    self._json_gonder({"hata": id_hata or kod_hata}, HTTPStatus.BAD_REQUEST)
+                    return
                 ders = ders_haritasi.get(ders_id)
                 if not ders:
                     self._json_gonder(
@@ -347,8 +420,11 @@ def sunucu_olustur(
                 return
 
             if yol == "/api/boss-check":
-                oyun_id = str(govde.get("oyun_id", ""))
-                kod = str(govde.get("kod", ""))
+                oyun_id, id_hata = _str_dogrula(govde, "oyun_id", "", max_uzunluk=64)
+                kod, kod_hata = _str_dogrula(govde, "kod", "")
+                if id_hata or kod_hata or oyun_id is None or kod is None:
+                    self._json_gonder({"hata": id_hata or kod_hata}, HTTPStatus.BAD_REQUEST)
+                    return
                 oyun = oyun_haritasi.get(oyun_id)
                 if not oyun:
                     self._json_gonder(
@@ -402,8 +478,11 @@ def sunucu_olustur(
                 return
 
             if yol == "/api/bug-check":
-                bug_id = str(govde.get("bug_id", ""))
-                kod = str(govde.get("kod", ""))
+                bug_id, id_hata = _str_dogrula(govde, "bug_id", "", max_uzunluk=64)
+                kod, kod_hata = _str_dogrula(govde, "kod", "")
+                if id_hata or kod_hata or bug_id is None or kod is None:
+                    self._json_gonder({"hata": id_hata or kod_hata}, HTTPStatus.BAD_REQUEST)
+                    return
                 bug = bug_haritasi.get(bug_id)
                 if not bug:
                     self._json_gonder(
@@ -437,8 +516,17 @@ def sunucu_olustur(
                 return
 
             if yol == "/api/quiz":
-                ders_id = str(govde.get("ders_id", ""))
+                ders_id, id_hata = _str_dogrula(govde, "ders_id", "", max_uzunluk=64)
+                if id_hata or ders_id is None:
+                    self._json_gonder({"hata": id_hata}, HTTPStatus.BAD_REQUEST)
+                    return
                 cevaplar = govde.get("cevaplar", {})
+                if not isinstance(cevaplar, dict):
+                    self._json_gonder(
+                        {"hata": "'cevaplar' alanı sözlük (dict) olmalıdır."},
+                        HTTPStatus.BAD_REQUEST,
+                    )
+                    return
                 ders = ders_haritasi.get(ders_id)
                 if not ders:
                     self._json_gonder(
@@ -510,23 +598,37 @@ def sunucu_olustur(
                 return
 
             if yol == "/api/speed-finish":
+                dogru, h1 = _int_dogrula(govde, "dogru", 0, 0, 500)
+                yanlis, h2 = _int_dogrula(govde, "yanlis", 0, 0, 500)
+                skor, h3 = _int_dogrula(govde, "skor", 0, 0, 100_000)
+                en_iyi_seri, h4 = _int_dogrula(govde, "en_iyi_seri", 0, 0, 500)
+                ilk_hata = h1 or h2 or h3 or h4
+                if ilk_hata or dogru is None or yanlis is None or skor is None or en_iyi_seri is None:
+                    self._json_gonder({"hata": ilk_hata or "Geçersiz hız yarışı verisi."}, HTTPStatus.BAD_REQUEST)
+                    return
                 sonuc = yonetici.hiz_yarisi_kaydet(
-                    dogru=int(govde.get("dogru", 0)),
-                    yanlis=int(govde.get("yanlis", 0)),
-                    skor=int(govde.get("skor", 0)),
-                    en_iyi_seri=int(govde.get("en_iyi_seri", 0)),
+                    dogru=dogru,
+                    yanlis=yanlis,
+                    skor=skor,
+                    en_iyi_seri=en_iyi_seri,
                 )
                 self._json_gonder(sonuc)
                 return
 
             if yol == "/api/save-code":
-                hedef_id = str(
+                hedef_id = (
                     govde.get("ders_id")
                     or govde.get("oyun_id")
                     or govde.get("bug_id")
                     or ""
                 )
-                kod = str(govde.get("kod", ""))
+                if not isinstance(hedef_id, str):
+                    self._json_gonder({"hata": "Hedef kimliği metin olmalıdır."}, HTTPStatus.BAD_REQUEST)
+                    return
+                kod, kod_hata = _str_dogrula(govde, "kod", "")
+                if kod_hata or kod is None:
+                    self._json_gonder({"hata": kod_hata}, HTTPStatus.BAD_REQUEST)
+                    return
                 if (
                     hedef_id in ders_haritasi
                     or hedef_id in oyun_haritasi
@@ -537,12 +639,16 @@ def sunucu_olustur(
                 return
 
             if yol == "/api/apply-update":
-                kaynak_url = govde.get("kaynak_url")
-                sonuc = guncelleme_uygula(
-                    aktif_data,
-                    aktif_web,
-                    kaynak_url=str(kaynak_url) if kaynak_url else None,
-                )
+                if aktif_sunucu_modu:
+                    self._json_gonder(
+                        {
+                            "basarili": False,
+                            "hata": "Uygulama içi güncelleme sunucu modunda devre dışıdır.",
+                        },
+                        HTTPStatus.FORBIDDEN,
+                    )
+                    return
+                sonuc = guncelleme_uygula(aktif_data, aktif_web)
                 if sonuc.get("basarili"):
                     icerikleri_yenile()
                 self._json_gonder(sonuc)
@@ -560,6 +666,16 @@ def sunucu_olustur(
                 uzunluk = int(self.headers.get("Content-Length", "0"))
             except ValueError:
                 self._json_gonder({"hata": "Geçersiz içerik uzunluğu."}, HTTPStatus.BAD_REQUEST)
+                return None
+
+            if uzunluk < 0:
+                self._json_gonder({"hata": "Geçersiz içerik uzunluğu."}, HTTPStatus.BAD_REQUEST)
+                return None
+            if uzunluk > MAX_ISTEK_BOYUTU:
+                self._json_gonder(
+                    {"hata": f"İstek boyutu en fazla {MAX_ISTEK_BOYUTU // 1024} KB olabilir."},
+                    HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+                )
                 return None
 
             ham = self.rfile.read(uzunluk)

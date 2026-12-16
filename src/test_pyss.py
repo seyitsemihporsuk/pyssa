@@ -8,8 +8,10 @@ import sys
 import tempfile
 import threading
 import unittest
+import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 SRC_DIZINI = Path(__file__).resolve().parent
 PROJE_KOKU = SRC_DIZINI.parent
@@ -25,6 +27,7 @@ from app import (  # noqa: E402
     oyunlari_yukle,
     sunucu_olustur,
 )
+import guncelleyici  # noqa: E402
 from guncelleyici import guncelleme_kontrol_et, guncelleme_uygula  # noqa: E402
 from hata_rehberi import hatayi_yorumla  # noqa: E402
 from ilerleme import IlerlemeYoneticisi  # noqa: E402
@@ -151,20 +154,21 @@ class TestPyss(unittest.TestCase):
 
             try:
                 taban = f"http://127.0.0.1:{port}"
-                kontrol = guncelleme_kontrol_et(yerel_data, kaynak_url=taban)
-                self.assertTrue(kontrol["basarili"])
-                self.assertTrue(kontrol["guncelleme_var"])
-                self.assertEqual(kontrol["yeni_surum"], "9.9.9")
+                with mock.patch.object(guncelleyici, "VARSAYILAN_KAYNAK_URL", taban):
+                    kontrol = guncelleme_kontrol_et(yerel_data)
+                    self.assertTrue(kontrol["basarili"])
+                    self.assertTrue(kontrol["guncelleme_var"])
+                    self.assertEqual(kontrol["yeni_surum"], "9.9.9")
 
-                uygulama = guncelleme_uygula(yerel_data, yerel_web, kaynak_url=taban)
-                self.assertTrue(uygulama["basarili"])
-                self.assertEqual(uygulama["yeni_surum"], "9.9.9")
-                self.assertIn("Pyss v9.9.9 OTA", (yerel_web / "index.html").read_text(encoding="utf-8"))
-                # Kullanicinin ilerleme.json dosyasi kesinlikle korunmali
-                self.assertEqual(
-                    json.loads((yerel_data / "ilerleme.json").read_text(encoding="utf-8"))["xp"],
-                    999,
-                )
+                    uygulama = guncelleme_uygula(yerel_data, yerel_web)
+                    self.assertTrue(uygulama["basarili"])
+                    self.assertEqual(uygulama["yeni_surum"], "9.9.9")
+                    self.assertIn("Pyss v9.9.9 OTA", (yerel_web / "index.html").read_text(encoding="utf-8"))
+                    # Kullanicinin ilerleme.json dosyasi kesinlikle korunmali
+                    self.assertEqual(
+                        json.loads((yerel_data / "ilerleme.json").read_text(encoding="utf-8"))["xp"],
+                        999,
+                    )
             finally:
                 uzak_sunucu.shutdown()
                 uzak_sunucu.server_close()
@@ -464,6 +468,78 @@ class TestPyss(unittest.TestCase):
                     run_yanit = json.loads(resp.read().decode("utf-8"))
                     self.assertTrue(run_yanit["basarili"])
                     self.assertIn("Merhaba Pyss", run_yanit["cikti"])
+            finally:
+                sunucu.shutdown()
+                sunucu.server_close()
+                thread.join(timeout=2)
+
+
+    def test_p0_guvenlik_sertlestirme(self) -> None:
+        # 1. kaynak_url parametresi kaldirilmis olmali
+        with self.assertRaises(TypeError):
+            guncelleme_uygula(DATA_DIZINI, DATA_DIZINI, kaynak_url="https://kotu.example")  # type: ignore[call-arg]
+
+        with tempfile.TemporaryDirectory() as gecici:
+            gecici_data = Path(gecici)
+            for dosya in ("dersler.json", "oyunlar.json", "bug_avi.json", "hizli_basvuru.json", "surum.json"):
+                shutil.copy(DATA_DIZINI / dosya, gecici_data / dosya)
+
+            sunucu = sunucu_olustur(
+                host="127.0.0.1",
+                port=0,
+                data_dizini=gecici_data,
+                sunucu_modu=True,
+            )
+            port = sunucu.server_address[1]
+            thread = threading.Thread(target=sunucu.serve_forever, daemon=True)
+            thread.start()
+
+            try:
+                base = f"http://127.0.0.1:{port}"
+                opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+                def post_durum(yol: str, govde: bytes) -> int:
+                    req = urllib.request.Request(
+                        f"{base}{yol}",
+                        data=govde,
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    try:
+                        with opener.open(req) as resp:
+                            return resp.status
+                    except urllib.error.HTTPError as exc:
+                        return exc.code
+
+                # 2. Sunucu modunda /api/apply-update ve /api/run 403 donmeli
+                self.assertEqual(post_durum("/api/apply-update", b"{}"), 403)
+                self.assertEqual(post_durum("/api/run", json.dumps({"kod": "print(1)"}).encode()), 403)
+                self.assertEqual(
+                    post_durum("/api/check", json.dumps({"ders_id": "ders-1", "kod": "print(1)"}).encode()),
+                    403,
+                )
+
+                # 3. 64 KB uzeri istek 413 donmeli
+                dev_govde = json.dumps({"kod": "a" * 70000}).encode("utf-8")
+                self.assertEqual(post_durum("/api/save-code", dev_govde), 413)
+
+                # 4. Tip dogrulama: bool/str/list hatalari 400 donmeli
+                self.assertEqual(
+                    post_durum("/api/speed-finish", json.dumps({"dogru": True, "skor": 100}).encode()),
+                    400,
+                )
+                self.assertEqual(
+                    post_durum("/api/speed-finish", json.dumps({"skor": "9999"}).encode()),
+                    400,
+                )
+                self.assertEqual(
+                    post_durum("/api/quiz", json.dumps({"ders_id": "ders-1", "cevaplar": [1, 2]}).encode()),
+                    400,
+                )
+                self.assertEqual(
+                    post_durum("/api/sync", json.dumps({"ilerleme": "gecersiz"}).encode()),
+                    400,
+                )
             finally:
                 sunucu.shutdown()
                 sunucu.server_close()

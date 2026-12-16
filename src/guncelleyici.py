@@ -85,12 +85,11 @@ def _guvenli_goreli_yol_mu(goreli_yol: str) -> bool:
 
 def guncelleme_kontrol_et(
     data_dizini: Path,
-    kaynak_url: str | None = None,
 ) -> dict[str, Any]:
-    """GitHub (veya ozel kaynak) uzerindeki surum.json ile yerel surumu karsilastirir."""
+    """GitHub uzerindeki sabit guvenli surum.json ile yerel surumu karsilastirir."""
     yerel = yerel_surum_oku(data_dizini)
     mevcut_surum = str(yerel.get("surum", VARSAYILAN_SURUM))
-    taban = (kaynak_url or yerel.get("kaynak_url") or VARSAYILAN_KAYNAK_URL).rstrip("/")
+    taban = VARSAYILAN_KAYNAK_URL.rstrip("/")
     hedef_url = f"{taban}/data/surum.json"
 
     try:
@@ -153,12 +152,11 @@ def guncelleme_kontrol_et(
 def guncelleme_uygula(
     data_dizini: Path,
     web_dizini: Path,
-    kaynak_url: str | None = None,
 ) -> dict[str, Any]:
-    """Tum guncel dosyalari gecici klasore indirip dogruladiktan sonra atomik olarak uygular."""
+    """Tum guncel dosyalari sabit guvenli kaynaktan indirip dogruladiktan sonra atomik olarak uygular."""
     yerel = yerel_surum_oku(data_dizini)
     mevcut_surum = str(yerel.get("surum", VARSAYILAN_SURUM))
-    taban = (kaynak_url or yerel.get("kaynak_url") or VARSAYILAN_KAYNAK_URL).rstrip("/")
+    taban = VARSAYILAN_KAYNAK_URL.rstrip("/")
 
     try:
         uzak_ham = _url_oku(f"{taban}/data/surum.json")
@@ -230,9 +228,8 @@ def guncelleme_uygula(
             shutil.copy2(gecici_yol, hedef)
             guncellenenler.append(goreli)
 
-        # Yeni surum.json dosyasini kaydet
-        if kaynak_url:
-            uzak["kaynak_url"] = kaynak_url
+        # Yeni surum.json dosyasini sabit guvenli kaynak adresiyle kaydet
+        uzak["kaynak_url"] = VARSAYILAN_KAYNAK_URL
         with open(data_dizini / "surum.json", "w", encoding="utf-8") as f:
             json.dump(uzak, f, ensure_ascii=False, indent=2)
 
