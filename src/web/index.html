@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icon.svg" />
   <title>Pyss — Sıfırdan Python Öğren &amp; Oyun Arenası</title>
-  <link rel="stylesheet" href="/styles.css?v=181" />
+  <link rel="stylesheet" href="/styles.css?v=182" />
 </head>
 <body>
   <div class="app-shell">
@@ -179,7 +179,7 @@
 
         <div class="sidebar-footer">
           <div class="ota-footer-row">
-            <span class="version-pill" id="appVersionPill">v1.8.1</span>
+            <span class="version-pill" id="appVersionPill">v1.8.2</span>
             <button class="btn btn-xs btn-secondary" id="checkUpdateBtn" type="button" title="GitHub üzerinden yeni ders ve güncellemeleri kontrol et">
               🔄 Güncelle
             </button>
@@ -618,14 +618,14 @@
         </div>
 
         <div class="editor-actions">
-          <button class="btn btn-secondary" id="runCodeBtn" type="button">
-            ▶ Çalıştır
+          <button class="btn btn-primary" id="runCodeBtn" type="button">
+            ⚡ Çalıştır
+          </button>
+          <button class="btn btn-secondary" id="checkTaskBtn" type="button">
+            ✓ Görevi Kontrol Et
           </button>
           <button class="btn btn-ghost" id="traceCodeBtn" type="button" title="Kodu satır satır çalıştır ve değişken değerlerini izle">
-            👣 Adım Adım İzle
-          </button>
-          <button class="btn btn-primary" id="checkTaskBtn" type="button">
-            ✓ Görevi Kontrol Et
+            👣 İzle
           </button>
         </div>
 
@@ -641,22 +641,35 @@
             </div>
           </div>
         </div>
+
+        <!-- Mobil Günün Görevleri Kartı (Açılır/Kapanır) -->
+        <details class="card mobile-dq-card" id="mobileDailyQuestsCard" open>
+          <summary class="mobile-dq-summary">
+            <span>🔥 Günün Görevleri <small id="mobileStreakLabel">(0 Gün Seri)</small></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="mobile-dq-list" id="mobileDailyQuestsList"></div>
+        </details>
       </section>
     </div>
 
-    <!-- Mobil Alt Gezinme Çubuğu -->
+    <!-- Mobil Alt Gezinme Çubuğu (5 Sekme) -->
     <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobil alt menü">
       <button class="bottom-nav-btn active" data-mobile-tab="learn" type="button">
         <span class="bottom-nav-icon">🐍</span>
         <span class="bottom-nav-label">Dersler</span>
       </button>
-      <button class="bottom-nav-btn" data-mobile-tab="code" type="button">
-        <span class="bottom-nav-icon">💻</span>
-        <span class="bottom-nav-label">Kodla</span>
-      </button>
       <button class="bottom-nav-btn" data-mobile-tab="games" type="button">
         <span class="bottom-nav-icon">⚔️</span>
-        <span class="bottom-nav-label">Oyunlar</span>
+        <span class="bottom-nav-label">Bosslar</span>
+      </button>
+      <button class="bottom-nav-btn" data-mobile-tab="code" type="button">
+        <span class="bottom-nav-icon">💻</span>
+        <span class="bottom-nav-label">Kod Sınıfı</span>
+      </button>
+      <button class="bottom-nav-btn" data-mobile-tab="quests" type="button">
+        <span class="bottom-nav-icon">🏆</span>
+        <span class="bottom-nav-label">Görevler</span>
       </button>
       <button class="bottom-nav-btn" data-mobile-tab="profile" type="button">
         <span class="bottom-nav-icon">👤</span>
@@ -700,7 +713,7 @@
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/syntax.js?v=181"></script>
-  <script src="/app.js?v=181"></script>
+  <script src="/syntax.js?v=182"></script>
+  <script src="/app.js?v=182"></script>
 </body>
 </html>

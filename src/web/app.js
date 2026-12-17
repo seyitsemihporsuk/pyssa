@@ -226,6 +226,9 @@ const el = {
   importProgressFile: document.getElementById("importProgressFile"),
   quickTokensBar: document.getElementById("quickTokensBar"),
   mobileBottomNav: document.getElementById("mobileBottomNav"),
+  mobileDailyQuestsCard: document.getElementById("mobileDailyQuestsCard"),
+  mobileDailyQuestsList: document.getElementById("mobileDailyQuestsList"),
+  mobileStreakLabel: document.getElementById("mobileStreakLabel"),
   resetProgressBtn: document.getElementById("resetProgressBtn"),
   confettiLayer: document.getElementById("confettiLayer"),
   toastContainer: document.getElementById("toastContainer"),
@@ -565,6 +568,23 @@ function gunlukGorevleriCiz() {
       `;
     })
     .join("");
+
+  if (el.mobileStreakLabel) {
+    el.mobileStreakLabel.textContent = `(${il.gunluk_seri || 0} Gün Seri)`;
+  }
+  if (el.mobileDailyQuestsList) {
+    el.mobileDailyQuestsList.innerHTML = gorevler
+      .map(
+        (g) => `
+        <div class="mobile-dq-row ${g.tamamlandi ? "done" : ""}">
+          <span class="mobile-dq-check">${g.tamamlandi ? "☑" : "☐"}</span>
+          <span class="mobile-dq-title">${escapeHtml(g.baslik)}</span>
+          <span class="mobile-dq-xp">+${g.xp} XP</span>
+        </div>
+      `
+      )
+      .join("");
+  }
 }
 
 function yanMenuyuCiz() {
@@ -1176,12 +1196,15 @@ function dersIceriginiCiz() {
   const kazanimlarHtml =
     Array.isArray(kazanimlar) && kazanimlar.length
       ? `
-      <article class="concept-card goals-card">
-        <h3>🎯 Bu Derste Neler Öğreneceksin?</h3>
+      <details class="concept-card goals-card" open>
+        <summary class="goals-summary">
+          <h3>💡 Bu Derste Neler Öğreneceksin?</h3>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </summary>
         <ul class="goals-list">
           ${kazanimlar.map((k) => `<li>${metniBicimlendir(k)}</li>`).join("")}
         </ul>
-      </article>
+      </details>
     `
       : "";
 
@@ -2369,6 +2392,11 @@ function altSekmeAktifYap(sekme) {
       } else if (sekme === "games") {
         oyunSec(state.aktifOyunId || state.oyunlar[0]?.id);
         window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (sekme === "quests") {
+        if (el.mobileDailyQuestsCard) {
+          el.mobileDailyQuestsCard.open = true;
+          el.mobileDailyQuestsCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
       } else if (sekme === "profile") {
         rozetModaliniAc();
       }

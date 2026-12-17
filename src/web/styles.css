@@ -2750,9 +2750,49 @@ body {
   color: var(--text-muted);
 }
 
-/* ===== Modern Mobil Arayuz (Hizli Tuslar & Alt Gezinme Cubugu) ===== */
+/* ===== Modern Mobil Arayuz (Koyu RPG Paleti, Hizli Tuslar & 5 Sekmeli Alt Menu) ===== */
+:root {
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --primary: #10b981;
+  --amber: #f59e0b;
+}
+
+.goals-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.goals-summary::-webkit-details-marker {
+  display: none;
+}
+
+.goals-summary h3 {
+  margin: 0;
+}
+
+.chevron {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+details[open] > summary .chevron {
+  transform: rotate(180deg);
+}
+
+.tab-btn.active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 0 14px rgba(16, 185, 129, 0.16);
+}
+
 .quick-tokens-bar,
-.mobile-bottom-nav {
+.mobile-bottom-nav,
+.mobile-dq-card {
   display: none;
 }
 
@@ -2851,18 +2891,75 @@ body {
     border-color: var(--accent);
     color: var(--accent);
   }
+  .mobile-dq-card {
+    display: block;
+    margin: 12px 12px 4px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .mobile-dq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .mobile-dq-summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-dq-summary small {
+    color: #f59e0b;
+    font-weight: 700;
+  }
+  .mobile-dq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .mobile-dq-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text);
+  }
+  .mobile-dq-row.done .mobile-dq-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+  .mobile-dq-check {
+    color: #10b981;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  .mobile-dq-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .mobile-dq-xp {
+    color: #10b981;
+    font-family: var(--font-code);
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
   .mobile-bottom-nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 8000;
-    background: rgba(11, 16, 32, 0.96);
+    background: rgba(15, 23, 42, 0.97);
     backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border);
-    padding: 4px 4px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 4px 2px calc(6px + env(safe-area-inset-bottom));
   }
   [data-theme="light"] .mobile-bottom-nav {
     background: rgba(255, 255, 255, 0.96);

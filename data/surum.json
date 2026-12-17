@@ -1,7 +1,7 @@
 {
   "uygulama": "Pyss",
-  "surum": "1.8.1",
-  "notlar": "Modern mobil arayüz (2 satırlı kompakt üst bar, yatay kaydırılabilir oyun hapları, editör altı hızlı Python tuş çubuğu ve 4 sekmeli alt gezinme menüsü) + P0-P3 güvenlik ve yeni özellikler!",
+  "surum": "1.8.2",
+  "notlar": "Koyu RPG mobil arayüz (#0F172A/#1E293B, #10B981/#F59E0B/#8B5CF6), katlanabilir Ders Özeti ve Günün Görevleri kartları, hızlı tuş şeridi ve 5 sekmeli alt navigasyon çubuğu!",
   "kaynak_url": "https://raw.githubusercontent.com/seyitsemihporsuk/pyssa/main",
   "dosyalar": [
     "data/dersler.json",
