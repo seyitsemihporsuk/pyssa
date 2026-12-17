@@ -339,6 +339,179 @@ def kodu_calistir(kod: str, girdiler: str = "") -> dict[str, Any]:
     }
 
 
+def _ast_ifade_var_mi(agac: ast.AST, ifade: str) -> bool:
+    """Gerekli yapiyi ham metin yerine AST dugumleri uzerinden dogrular (yorum/metin hilesini engeller)."""
+    hedef = ifade.strip()
+    dugumler = list(ast.walk(agac))
+
+    if hedef == "for":
+        return any(isinstance(n, (ast.For, ast.AsyncFor, ast.comprehension)) for n in dugumler)
+    if hedef == "while":
+        return any(isinstance(n, ast.While) for n in dugumler)
+    if hedef == "if":
+        return any(
+            isinstance(n, (ast.If, ast.IfExp))
+            or (isinstance(n, ast.comprehension) and bool(n.ifs))
+            for n in dugumler
+        )
+    if hedef in {"else", "else:"}:
+        return any(
+            (isinstance(n, ast.If) and bool(n.orelse)) or isinstance(n, ast.IfExp)
+            for n in dugumler
+        )
+    if hedef == "elif":
+        return any(
+            isinstance(n, ast.If)
+            and len(n.orelse) == 1
+            and isinstance(n.orelse[0], ast.If)
+            for n in dugumler
+        )
+    if hedef == "return":
+        return any(isinstance(n, ast.Return) for n in dugumler)
+    if hedef == "yield":
+        return any(isinstance(n, (ast.Yield, ast.YieldFrom)) for n in dugumler)
+    if hedef in {"try", "try:"}:
+        return any(isinstance(n, ast.Try) for n in dugumler)
+    if hedef == "except":
+        return any(isinstance(n, ast.ExceptHandler) for n in dugumler)
+    if hedef.startswith("except "):
+        hata_turu = hedef[len("except ") :].strip().rstrip(":")
+        return any(
+            isinstance(n, ast.ExceptHandler)
+            and n.type is not None
+            and _ast_ifade_var_mi(n.type, hata_turu)
+            for n in dugumler
+        )
+    if hedef == "with":
+        return any(isinstance(n, (ast.With, ast.AsyncWith)) for n in dugumler)
+    if hedef.startswith("with "):
+        ic_hedef = hedef[len("with ") :].strip()
+        return any(
+            isinstance(n, (ast.With, ast.AsyncWith))
+            and any(_ast_ifade_var_mi(item.context_expr, ic_hedef) for item in n.items)
+            for n in dugumler
+        )
+    if hedef == "import":
+        return any(isinstance(n, (ast.Import, ast.ImportFrom)) for n in dugumler)
+    if hedef.startswith("import "):
+        modul = hedef[len("import ") :].strip()
+        for n in dugumler:
+            if isinstance(n, ast.Import) and any(a.name == modul for a in n.names):
+                return True
+            if isinstance(n, ast.ImportFrom) and n.module == modul:
+                return True
+        return False
+    if hedef == "lambda":
+        return any(isinstance(n, ast.Lambda) for n in dugumler)
+    if hedef == "assert":
+        return any(isinstance(n, ast.Assert) for n in dugumler)
+    if hedef.startswith("def "):
+        ad = hedef[4:].split("(", 1)[0].strip().rstrip(":")
+        return any(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == ad for n in dugumler)
+    if hedef.startswith("class "):
+        ad = hedef[6:].strip().rstrip("():")
+        return any(isinstance(n, ast.ClassDef) and n.name == ad for n in dugumler)
+    if hedef.startswith("@"):
+        dec_ad = hedef[1:].strip()
+        for n in dugumler:
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                for dec in n.decorator_list:
+                    if isinstance(dec, ast.Name) and dec.id == dec_ad:
+                        return True
+                    if isinstance(dec, ast.Attribute) and dec.attr == dec_ad:
+                        return True
+                    if isinstance(dec, ast.Call):
+                        fn = dec.func
+                        if isinstance(fn, ast.Name) and fn.id == dec_ad:
+                            return True
+                        if isinstance(fn, ast.Attribute) and fn.attr == dec_ad:
+                            return True
+        return False
+    if hedef == "//":
+        return any(isinstance(n, ast.FloorDiv) for n in dugumler)
+    if hedef == "%":
+        return any(isinstance(n, ast.Mod) for n in dugumler)
+    if hedef == "**":
+        return any(isinstance(n, ast.Pow) for n in dugumler)
+    karsilastirma_op = {
+        "==": ast.Eq,
+        "!=": ast.NotEq,
+        ">=": ast.GtE,
+        "<=": ast.LtE,
+        ">": ast.Gt,
+        "<": ast.Lt,
+    }
+    if hedef in karsilastirma_op:
+        op_turu = karsilastirma_op[hedef]
+        return any(
+            isinstance(n, ast.Compare) and any(isinstance(op, op_turu) for op in n.ops)
+            for n in dugumler
+        )
+    if "." in hedef and not hedef.endswith(".txt") and not hedef.endswith(".json") and not hedef.endswith(".csv"):
+        parcalar = hedef.rstrip("(").split(".", 1)
+        if len(parcalar) == 2 and all(p.isidentifier() for p in parcalar):
+            nesne_ad, ozellik_ad = parcalar
+            for n in dugumler:
+                if (
+                    isinstance(n, ast.Attribute)
+                    and n.attr == ozellik_ad
+                    and isinstance(n.value, ast.Name)
+                    and n.value.id == nesne_ad
+                ):
+                    return True
+            return False
+    if hedef in {"[", "]"}:
+        return any(isinstance(n, (ast.List, ast.ListComp, ast.Subscript)) for n in dugumler)
+    if hedef.endswith("["):
+        hedef_ad = hedef[:-1].strip()
+        return any(
+            isinstance(n, ast.Subscript)
+            and isinstance(n.value, ast.Name)
+            and n.value.id == hedef_ad
+            for n in dugumler
+        )
+    if hedef.endswith("("):
+        cagri_ad = hedef[:-1].strip().lstrip(".")
+        for n in dugumler:
+            if isinstance(n, ast.Call):
+                if isinstance(n.func, ast.Name) and n.func.id == cagri_ad:
+                    return True
+                if isinstance(n.func, ast.Attribute) and n.func.attr == cagri_ad:
+                    return True
+        return False
+    if "=" in hedef and not any(op in hedef for op in ("==", "!=", "<=", ">=")):
+        anahtar, deger_str = [p.strip() for p in hedef.split("=", 1)]
+        for n in dugumler:
+            if isinstance(n, ast.Call):
+                for kw in n.keywords:
+                    if kw.arg == anahtar:
+                        if deger_str == "True" and isinstance(kw.value, ast.Constant) and kw.value.value is True:
+                            return True
+                        if deger_str == "False" and isinstance(kw.value, ast.Constant) and kw.value.value is False:
+                            return True
+                        if isinstance(kw.value, ast.Constant) and str(kw.value.value) == deger_str.strip("\"'"):
+                            return True
+        return False
+
+    # Tanimlayici, nitelik, modul veya gercek metin sabiti (yorumlar haric)
+    for n in dugumler:
+        if isinstance(n, ast.Name) and n.id == hedef:
+            return True
+        if isinstance(n, ast.Attribute) and n.attr == hedef:
+            return True
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.name == hedef:
+            return True
+        if isinstance(n, ast.arg) and n.arg == hedef:
+            return True
+        if isinstance(n, ast.alias) and (n.name == hedef or n.asname == hedef):
+            return True
+        if isinstance(n, ast.ImportFrom) and n.module == hedef:
+            return True
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and hedef in n.value:
+            return True
+    return False
+
+
 def gorevi_kontrol_et(kod: str, ders: dict[str, Any]) -> dict[str, Any]:
     """Kullanicinin kodunu calistirir ve ders gorevinin kurallarina gore dogrular."""
     calistirma = kodu_calistir(kod)
@@ -354,13 +527,19 @@ def gorevi_kontrol_et(kod: str, ders: dict[str, Any]) -> dict[str, Any]:
     detaylar: list[dict[str, Any]] = []
     tum_basarili = True
 
+    agac: ast.AST | None = None
+    try:
+        agac = ast.parse(kod)
+    except SyntaxError:
+        agac = None
+
     for ifade in gorev.get("gerekli_ifadeler", []):
-        var_mi = ifade in kod
+        var_mi = _ast_ifade_var_mi(agac, ifade) if agac is not None else False
         detaylar.append(
             {
                 "kural": f"Kod içinde '{ifade}' kullanımı",
                 "gecti": var_mi,
-                "aciklama": "Tamam" if var_mi else f"Çözümünde '{ifade}' yapısını kullanmalısın.",
+                "aciklama": "Tamam" if var_mi else f"Çözümünde '{ifade}' yapısını gerçek kod olarak kullanmalısın.",
             }
         )
         if not var_mi:

@@ -140,23 +140,23 @@
           "soru": "Python'da ekrana yazı yazdırmak için hangi fonksiyon kullanılır?",
           "secenekler": [
             "echo()",
-            "print()",
+            "show()",
             "write()",
-            "show()"
+            "print()"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "print() Python'ın yerleşik ekrana yazdırma fonksiyonudur."
         },
         {
           "id": "d1-q2",
           "soru": "Python kodunda # işareti ne işe yarar?",
           "secenekler": [
-            "Yorum satırı ekler, Python bu satırı çalıştırmaz",
-            "Kodu kalıcı olarak siler",
             "İki sayıyı çarpar",
+            "Kodu kalıcı olarak siler",
+            "Yorum satırı ekler, Python bu satırı çalıştırmaz",
             "Programı durdurur"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "# işareti ile başlayan kısımlar kodun içine açıklama notu yazmak için kullanılır."
         },
         {
@@ -164,11 +164,11 @@
           "soru": "print(\"A\", \"B\", \"C\", sep=\"-\") komutunun çıktısı nedir?",
           "secenekler": [
             "A B C",
-            "ABC",
             "A-B-C",
+            "ABC",
             "A,B,C"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "sep parametresi, print() içine verilen değerlerin arasına hangi ayırıcının konacağını belirler."
         },
         {
@@ -188,11 +188,11 @@
           "soru": "print(\"İlk\", end=\" \") ve hemen ardından print(\"İkinci\") çalışırsa çıktı nasıl görünür?",
           "secenekler": [
             "İki ayrı satırda yazılır",
-            "İlk İkinci (aynı satırda)",
             "Hata verir",
+            "İlk İkinci (aynı satırda)",
             "Sadece İlk yazılır"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "end=\" \" satır sonunda alt satıra geçmek yerine tek boşluk bırakır."
         },
         {
@@ -200,23 +200,23 @@
           "soru": "İçinde kesme işareti bulunan Ali'nin kitabı metnini en temiz nasıl yazdırırız?",
           "secenekler": [
             "print('Ali'nin kitabı')",
-            "print(\"Ali'nin kitabı\")",
             "print(\"Ali'nin kitabı\"\")",
+            "print(\"Ali'nin kitabı\")",
             "print(Ali'nin kitabı)"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "Dışarıda çift tırnak (\"Ali'nin kitabı\") kullanıldığında içerideki tek kesme işareti sorun çıkarmaz."
         },
         {
           "id": "d1-q7",
           "soru": "Python yazdığın bir dosyadaki satırları hangi sırayla çalıştırır?",
           "secenekler": [
-            "Aşağıdan yukarıya",
-            "Rastgele sırayla",
             "Yukarıdan aşağıya sırayla",
+            "Rastgele sırayla",
+            "Aşağıdan yukarıya",
             "Önce yorum satırlarını"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 0,
           "aciklama": "Python betikleri aksi belirtilmedikçe (döngü/fonksiyon çağrısı gibi) yukarıdan aşağıya doğru sırayla çalışır."
         }
       ],
@@ -391,12 +391,12 @@
           "id": "d2-q1",
           "soru": "Hangisi geçerli bir tam sayı (int) değişken tanımlamasıdır?",
           "secenekler": [
-            "yas = \"25\"",
             "yas = 25",
+            "yas = \"25\"",
             "25 = yas",
             "yas = 25.0"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "Tırnaksız ve noktasız yazılan 25 bir tam sayıdır (int). \"25\" metin (str), 25.0 ise ondalıklı sayıdır (float)."
         },
         {
@@ -404,11 +404,11 @@
           "soru": "f\"Hoş geldin {ad}\" ifadesindeki f harfi ne işe yarar?",
           "secenekler": [
             "Yeni bir fonksiyon tanımlar",
-            "Metni büyük harfe çevirir",
             "Süslü parantez içindeki değişkeni metne yerleştirir (f-string)",
+            "Metni büyük harfe çevirir",
             "Hata mesajlarını kapatır"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "f-string, metin içinde {degisken} yazarak değerleri kolayca birleştirmeni sağlar."
         },
         {
@@ -417,22 +417,22 @@
           "secenekler": [
             "toplam_puan",
             "_gecici",
-            "2_seviye",
-            "kullaniciAdi"
+            "kullaniciAdi",
+            "2_seviye"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 3,
           "aciklama": "Python'da değişken isimleri rakamla başlayamaz; 2_seviye yazım hatası verir."
         },
         {
           "id": "d2-q4",
           "soru": "type(True) ifadesinin çıktısı hangi veri tipini gösterir?",
           "secenekler": [
-            "bool",
             "str",
+            "bool",
             "int",
             "float"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 1,
           "aciklama": "True ve False değerleri mantıksal veri tipi olan bool sınıfına aittir."
         },
         {
@@ -440,11 +440,11 @@
           "soru": "int(\"15\") + 5 işleminin sonucu nedir?",
           "secenekler": [
             "\"155\"",
-            "20",
+            "TypeError verir",
             "15.5",
-            "TypeError verir"
+            "20"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "int(\"15\") metni 15 tam sayısına dönüştürür; 15 + 5 işlemi 20 sonucunu verir."
         },
         {
@@ -463,12 +463,12 @@
           "id": "d2-q7",
           "soru": "PEP 8 standardına göre çok kelimeli değişken isimleri nasıl yazılmalıdır?",
           "secenekler": [
-            "HEPSİ_BÜYÜK",
-            "bosluk birakarak",
             "kucuk_harf_ve_alt_cizgi (snake_case)",
+            "bosluk birakarak",
+            "HEPSİ_BÜYÜK",
             "Rakamla baslayarak"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 0,
           "aciklama": "Python'da PEP 8 stili değişkenler için ogrenci_notu gibi snake_case kullanımını önerir."
         }
       ],
@@ -638,24 +638,24 @@
           "id": "d3s-q1",
           "soru": "dil = \"Python\" iken dil[0:2] ifadesi hangi sonucu verir?",
           "secenekler": [
-            "\"Pyt\"",
             "\"Py\"",
+            "\"Pyt\"",
             "\"yt\"",
             "\"P\""
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "Dilimlemede başlangıç indeksi (0) dahil, bitiş indeksi (2) hariçtir; bu yüzden 0 ve 1. karakterler (\"Py\") döner."
         },
         {
           "id": "d3s-q2",
           "soru": "Bir metnin başındaki ve sonundaki gereksiz boşlukları temizleyen metot hangisidir?",
           "secenekler": [
-            ".strip()",
-            ".split()",
             ".upper()",
+            ".split()",
+            ".strip()",
             ".replace()"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": ".strip() metodu metnin başındaki ve sonundaki boşluk ve satır sonu karakterlerini temizler."
         },
         {
@@ -687,35 +687,35 @@
           "soru": "\"elma,armut,muz\".split(\",\") ifadesinin sonucu nedir?",
           "secenekler": [
             "\"elma armut muz\"",
-            "[\"elma\", \"armut\", \"muz\"]",
+            "(\"elma\", \"armut\")",
             "3",
-            "(\"elma\", \"armut\")"
+            "[\"elma\", \"armut\", \"muz\"]"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": ".split(',') metni her virgülden bölerek bir liste oluşturur."
         },
         {
           "id": "d3s-q6",
           "soru": "\"merhaba\".replace(\"a\", \"e\") çıktısı nedir?",
           "secenekler": [
-            "\"merhebe\"",
+            "\"marhaba\"",
             "\"merheba\"",
             "\"merhaba\"",
-            "\"marhaba\""
+            "\"merhebe\""
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 3,
           "aciklama": ".replace(\"a\", \"e\") metindeki tüm \"a\" harflerini \"e\" ile değiştirir."
         },
         {
           "id": "d3s-q7",
           "soru": "ad = \"Pyss\" tanımlıysa ad[0] = \"B\" yazdığımızda ne olur?",
           "secenekler": [
-            "ad artık \"Byss\" olur",
             "TypeError verir çünkü karakter dizileri değiştirilemez (immutable)",
+            "ad artık \"Byss\" olur",
             "ad silinir",
             "ad \"BPyss\" olur"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "String nesneleri yerinde değiştirilemez; yeni bir metin oluşturup atama yapmalısın."
         }
       ],
@@ -889,12 +889,12 @@
           "id": "d4o-q1",
           "soru": "15 % 4 işleminin sonucu nedir?",
           "secenekler": [
-            "3.75",
-            "4",
             "3",
+            "4",
+            "3.75",
             "1"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 0,
           "aciklama": "% (mod) operatörü bölme işleminden kalanı verir. 15'in 4'e bölümünden kalan 3'tür."
         },
         {
@@ -926,11 +926,11 @@
           "soru": "10 / 2 işleminin sonucu ve veri tipi nedir?",
           "secenekler": [
             "5 (int)",
-            "5.0 (float)",
+            "\"5.0\" (str)",
             "2 (int)",
-            "\"5.0\" (str)"
+            "5.0 (float)"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "Python 3'te tek eğik çizgi (/) bölme işlemi tam bölünse bile her zaman float döndürür."
         },
         {
@@ -938,11 +938,11 @@
           "soru": "x = 12 ardından x += 8 çalıştırılırsa x kaç olur?",
           "secenekler": [
             "8",
-            "12",
             "20",
+            "12",
             "96"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "x += 8 ifadesi x = x + 8 ile aynıdır; 12 + 8 = 20 olur."
         },
         {
@@ -950,11 +950,11 @@
           "soru": "2 + 3 * 5 işleminin sonucu kaçtır?",
           "secenekler": [
             "25",
-            "17",
             "10",
+            "17",
             "30"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "Çarpma işlemi toplamadan önce yapılır: 3 * 5 = 15, ardından 2 + 15 = 17."
         },
         {
@@ -962,11 +962,11 @@
           "soru": "not (5 > 10) ifadesinin sonucu nedir?",
           "secenekler": [
             "False",
-            "None",
             "True",
+            "None",
             "5"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "5 > 10 ifadesi False'tur; başındaki not bunu tersine çevirip True yapar."
         }
       ],
@@ -1137,24 +1137,24 @@
           "id": "d5c-q1",
           "soru": "İki değerin birbirine eşit olup olmadığını kontrol eden operatör hangisidir?",
           "secenekler": [
-            "=",
             "==",
+            "=",
             "!=",
             "=>"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "Tek eşittir (=) değer atamak içindir; çift eşittir (==) ise eşitlik karşılaştırması yapar."
         },
         {
           "id": "d5c-q2",
           "soru": "Python'da if bloğunun içindeki kodlar neden içeriden (girintili) yazılır?",
           "secenekler": [
-            "Python hangi satırların if bloğuna ait olduğunu girintiden anlar",
+            "Kodun daha hızlı çalışması için",
             "Sadece estetik görünmesi için, zorunlu değildir",
             "Sadece sayıları yazdırırken gerekir",
-            "Kodun daha hızlı çalışması için"
+            "Python hangi satırların if bloğuna ait olduğunu girintiden anlar"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 3,
           "aciklama": "Python kod bloklarını girinti ile tanımlar; girinti hatası IndentationError oluşturur."
         },
         {
@@ -1162,11 +1162,11 @@
           "soru": "if / elif / else zincirinde birden fazla koşul doğruysa hangisi çalışır?",
           "secenekler": [
             "Hepsi sırayla çalışır",
-            "En sondaki çalışır",
             "Sadece doğru olan ilk blok çalışır",
+            "En sondaki çalışır",
             "Hata verir"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "Python yukarıdan aşağıya doğru ilk True olan dalı çalıştırır ve zincirden çıkar."
         },
         {
@@ -1174,11 +1174,11 @@
           "soru": "if, elif ve else satırlarının sonunda hangi noktalama işareti zorunludur?",
           "secenekler": [
             ";",
-            ".",
             ":",
+            ".",
             ","
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "Python'da blok başlatan tüm satırların sonuna iki nokta üst üste (:) konur."
         },
         {
@@ -1210,11 +1210,11 @@
           "soru": "Bir if yapısında else bloğu kullanmak zorunlu mudur?",
           "secenekler": [
             "Evet, else olmadan çalışmaz",
-            "Sadece elif varsa zorunludur",
             "Hayır, isteğe bağlıdır",
+            "Sadece elif varsa zorunludur",
             "Sadece sayılarla zorunludur"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "Yalnızca tek bir durumu kontrol etmek istediğinde tek başına if bloğu yeterlidir."
         }
       ],
@@ -1378,12 +1378,12 @@
           "id": "d6l-q1",
           "soru": "range(1, 4) ifadesi hangi sayıları üretir?",
           "secenekler": [
-            "1, 2, 3, 4",
-            "0, 1, 2, 3",
             "1, 2, 3",
+            "0, 1, 2, 3",
+            "1, 2, 3, 4",
             "1 ve 4"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 0,
           "aciklama": "range(baslangic, bitis) başlangıç sayısını dahil eder, bitiş sayısını dahil etmez."
         },
         {
@@ -1402,12 +1402,12 @@
           "id": "d6l-q3",
           "soru": "range(0, 10, 3) ifadesi hangi sayıları üretir?",
           "secenekler": [
-            "0, 3, 6, 9",
+            "0, 1, 2, 3",
             "0, 3, 6, 9, 10",
             "3, 6, 9",
-            "0, 1, 2, 3"
+            "0, 3, 6, 9"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 3,
           "aciklama": "0'dan başlayıp 3'er artarak 10'dan küçük olan 0, 3, 6, 9 sayılarını üretir."
         },
         {
@@ -1415,11 +1415,11 @@
           "soru": "Döngü içinde continue komutu çalıştığında ne olur?",
           "secenekler": [
             "Program tamamen kapanır",
-            "Döngü tamamen biter",
             "O turun kalanı atlanır ve bir sonraki tura geçilir",
+            "Döngü tamamen biter",
             "Döngü baştan başlar"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "continue sadece mevcut adımı atlar, döngüyü sonlandırmaz."
         },
         {
@@ -1427,11 +1427,11 @@
           "soru": "while döngüsünde sayaç değişkeni güncellenmezse genellikle ne olur?",
           "secenekler": [
             "Döngü 1 kez çalışıp durur",
-            "Sonsuz döngü oluşur",
+            "SyntaxError verir",
             "Python sayacı kendi artırır",
-            "SyntaxError verir"
+            "Sonsuz döngü oluşur"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "Koşulu değiştiren bir işlem yoksa koşul hep True kalır ve döngü sonsuza kadar döner."
         },
         {
@@ -1439,11 +1439,11 @@
           "soru": "for i in range(4): döngüsü toplam kaç kez çalışır?",
           "secenekler": [
             "3",
-            "5",
             "4",
+            "5",
             "1"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "range(4) ifadesi 0, 1, 2, 3 olmak üzere toplam 4 kez döner."
         },
         {
@@ -1626,24 +1626,24 @@
           "id": "d7li-q1",
           "soru": "renkler = [\"kırmızı\", \"mavi\", \"yeşil\"] listesinde renkler[0] hangisini verir?",
           "secenekler": [
-            "\"mavi\"",
-            "\"yeşil\"",
             "\"kırmızı\"",
+            "\"yeşil\"",
+            "\"mavi\"",
             "Hata verir"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 0,
           "aciklama": "Python'da liste indeksleri 0'dan başlar; ilk eleman her zaman [0] indeksindedir."
         },
         {
           "id": "d7li-q2",
           "soru": "Bir listenin sonuna yeni bir eleman eklemek için hangi metot kullanılır?",
           "secenekler": [
-            ".append()",
+            ".extend_one()",
             ".add()",
             ".push()",
-            ".extend_one()"
+            ".append()"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 3,
           "aciklama": ".append() metodu verilen değeri listenin sonuna tek bir eleman olarak ekler."
         },
         {
@@ -1651,11 +1651,11 @@
           "soru": "sayilar = [10, 20, 30] listesinde sayilar.pop() çağrılırsa ne olur?",
           "secenekler": [
             "10 silinir",
-            "30 listeden çıkarılır ve döndürülür",
             "Liste tamamen silinir",
+            "30 listeden çıkarılır ve döndürülür",
             "30 kopyalanır"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "Parametresiz .pop() listenin son elemanını çıkarır ve o değeri geri döndürür."
         },
         {
@@ -1663,11 +1663,11 @@
           "soru": "3 elemanlı bir listede liste[3] ifadesine erişmeye çalışırsak hangi hata oluşur?",
           "secenekler": [
             "KeyError",
-            "ValueError",
             "IndexError",
+            "ValueError",
             "TypeError"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "3 elemanlı listenin geçerli indeksleri 0, 1 ve 2'dir; 3 sınır dışı olduğu için IndexError verir."
         },
         {
@@ -1675,11 +1675,11 @@
           "soru": "[x * 2 for x in [1, 2, 3]] ifadesi hangi listeyi üretir?",
           "secenekler": [
             "[1, 2, 3, 1, 2, 3]",
-            "[2, 4, 6]",
+            "[3, 4, 5]",
             "[1, 4, 9]",
-            "[3, 4, 5]"
+            "[2, 4, 6]"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "Liste üreteci her elemanı 2 ile çarparak [2, 4, 6] listesini oluşturur."
         },
         {
@@ -1887,10 +1887,10 @@
           "secenekler": [
             "print",
             "break",
-            "return",
-            "pass"
+            "pass",
+            "return"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 3,
           "aciklama": "return ifadesi fonksiyonu sonlandırır ve ürettiği değeri çağıran yere geri gönderir."
         },
         {
@@ -1911,10 +1911,10 @@
           "secenekler": [
             "0",
             "\"\"",
-            "False",
-            "None"
+            "None",
+            "False"
           ],
-          "dogru_indeks": 3,
+          "dogru_indeks": 2,
           "aciklama": "return ifadesi yoksa Python fonksiyonları otomatik olarak None döndürür."
         },
         {
@@ -1959,10 +1959,10 @@
           "secenekler": [
             "12",
             "4",
-            "7",
-            "Hata verir"
+            "Hata verir",
+            "7"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 3,
           "aciklama": "lambda tek satırlık fonksiyon tanımlar; x=4 için 4 + 3 = 7 döndürür."
         }
       ],
@@ -2146,47 +2146,47 @@
           "soru": "Hata oluşsa da oluşmasa da her durumda çalışan blok hangisidir?",
           "secenekler": [
             "except",
-            "finally",
+            "try",
             "else",
-            "try"
+            "finally"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "finally bloğu hata durumundan bağımsız olarak her zaman en sonda çalışır."
         },
         {
           "id": "d9e-q2",
           "soru": "Bir sayıyı 0'a bölmeye çalıştığımızda hangi Python hatası oluşur?",
           "secenekler": [
-            "ZeroDivisionError",
-            "ValueError",
             "TypeError",
+            "ValueError",
+            "ZeroDivisionError",
             "IndexError"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "Sıfıra bölme girişimleri Python'da ZeroDivisionError fırlatır."
         },
         {
           "id": "d9e-q3",
           "soru": "int(\"merhaba\") kodu çalıştığında hangi hata türü oluşur?",
           "secenekler": [
-            "NameError",
-            "KeyError",
             "ValueError",
+            "KeyError",
+            "NameError",
             "ZeroDivisionError"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 0,
           "aciklama": "int() doğru tipte (str) ama sayıya çevrilemeyen geçersiz bir değer aldığında ValueError verir."
         },
         {
           "id": "d9e-q4",
           "soru": "try / except yapısındaki else bloğu ne zaman çalışır?",
           "secenekler": [
-            "Her zaman çalışır",
-            "Sadece hata oluştuğunda",
             "try bloğunda hiç hata oluşmadığında",
+            "Sadece hata oluştuğunda",
+            "Her zaman çalışır",
             "finally bloğundan sonra"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 0,
           "aciklama": "else bloğu yalnızca try içindeki kod hatasız tamamlandığında çalışır."
         },
         {
@@ -2206,23 +2206,23 @@
           "soru": "Birden fazla hata türünü tek bir except satırında nasıl yakalarız?",
           "secenekler": [
             "except ValueError and TypeError:",
-            "except [ValueError, TypeError]:",
             "except (ValueError, TypeError):",
+            "except [ValueError, TypeError]:",
             "except ValueError + TypeError:"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "Birden fazla istisna türü parantez içinde demet (tuple) olarak yazılır."
         },
         {
           "id": "d9e-q7",
           "soru": "Hata nesnesinin detay mesajını bir değişkene almak için hangisi doğrudur?",
           "secenekler": [
-            "except ValueError as hata:",
+            "except hata in ValueError:",
             "except ValueError -> hata:",
             "except ValueError = hata:",
-            "except hata in ValueError:"
+            "except ValueError as hata:"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 3,
           "aciklama": "as anahtar kelimesi yakalanan hata nesnesini değişkene bağlar."
         }
       ],
@@ -2389,23 +2389,23 @@
           "soru": "Bir modülden yalnızca sqrt fonksiyonunu içeri aktarmak için hangisi kullanılır?",
           "secenekler": [
             "include math.sqrt",
-            "from math import sqrt",
+            "import sqrt(math)",
             "use sqrt from math",
-            "import sqrt(math)"
+            "from math import sqrt"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "from <modül> import <isim> sözdizimiyle sadece belirli bir fonksiyonu içeri aktarabiliriz."
         },
         {
           "id": "d10m-q2",
           "soru": "Rastgele sayı üretmek için Python standart kütüphanesindeki hangi modül kullanılır?",
           "secenekler": [
-            "random",
             "math",
+            "random",
             "json",
             "string"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 1,
           "aciklama": "random modülü rastgele sayı seçmek, liste karıştırmak ve rastgele seçim yapmak için kullanılır."
         },
         {
@@ -2413,23 +2413,23 @@
           "soru": "import datetime as dt satırındaki 'as dt' ne işe yarar?",
           "secenekler": [
             "Modülü siler",
-            "Modüle kod içinde kullanılacak kısa bir takma ad verir",
             "Sadece tarihleri siler",
+            "Modüle kod içinde kullanılacak kısa bir takma ad verir",
             "Yeni bir dosya oluşturur"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "as anahtar kelimesi modül veya fonksiyonlara kısa ve pratik bir takma ad (alias) tanımlar."
         },
         {
           "id": "d10m-q4",
           "soru": "math.ceil(3.1) ifadesi hangi sonucu verir?",
           "secenekler": [
-            "3",
-            "3.1",
             "4",
+            "3.1",
+            "3",
             "3.0"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 0,
           "aciklama": "math.ceil() (tavan) sayıyı her zaman kendisinden büyük veya eşit en yakın tam sayıya yukarı yuvarlar."
         },
         {
@@ -2438,10 +2438,10 @@
           "secenekler": [
             "5",
             "4.9",
-            "4",
-            "4.5"
+            "4.5",
+            "4"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 3,
           "aciklama": "math.floor() (taban) sayıyı aşağı doğru en yakın tam sayıya yuvarlar."
         },
         {
@@ -2449,23 +2449,23 @@
           "soru": "Var olmayan bir modülü import etmeye çalışırsak hangi hata oluşur?",
           "secenekler": [
             "ValueError",
-            "ModuleNotFoundError",
             "SyntaxError",
+            "ModuleNotFoundError",
             "IndexError"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "Python belirtilen modülü bulamadığında ModuleNotFoundError hatası verir."
         },
         {
           "id": "d10m-q7",
           "soru": "Python sözlüğünü JSON metnine dönüştürmek için hangi fonksiyon kullanılır?",
           "secenekler": [
-            "json.dumps()",
-            "json.read()",
             "json.to_str()",
+            "json.read()",
+            "json.dumps()",
             "json.open()"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "json.dumps() Python verisini JSON biçimli metne (string) çevirir."
         }
       ],
@@ -2639,23 +2639,23 @@
           "soru": "Var olan bir dosyanın içeriğini silmeden sonuna yeni veri eklemek için hangi mod kullanılır?",
           "secenekler": [
             "\"w\"",
-            "\"r\"",
             "\"a\"",
+            "\"r\"",
             "\"d\""
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "\"a\" (append) modu mevcut içeriği koruyup dosyanın sonuna ekleme yapar."
         },
         {
           "id": "d11f-q2",
           "soru": "with open(...) as dosya: kullanımının en büyük avantajı nedir?",
           "secenekler": [
-            "Blok bittiğinde dosyayı otomatik olarak kapatır",
-            "Dosyayı internete yükler",
             "Dosyayı otomatik şifreler",
+            "Dosyayı internete yükler",
+            "Blok bittiğinde dosyayı otomatik olarak kapatır",
             "Sadece sayıları kaydeder"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "with bloğu, hata oluşsa bile çıkışta dosyayı güvenli şekilde otomatik kapatır."
         },
         {
@@ -2675,11 +2675,11 @@
           "soru": "Dolu bir dosyayı \"w\" moduyla açtığımızda eski içeriğe ne olur?",
           "secenekler": [
             "Sona eklenir",
-            "Yedeklenir",
             "Silinir ve dosya sıfırdan yazılır",
+            "Yedeklenir",
             "Sadece ilk satır silinir"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "\"w\" modu var olan dosyanın içeriğini tamamen sıfırlar."
         },
         {
@@ -2687,23 +2687,23 @@
           "soru": "open() fonksiyonunda encoding=\"utf-8\" parametresi neden önerilir?",
           "secenekler": [
             "Dosyayı sıkıştırmak için",
-            "Türkçe ve uluslararası karakterlerin bozulmaması için",
+            "Dosya boyutunu sınırlamak için",
             "Dosyayı salt okunur yapmak için",
-            "Dosya boyutunu sınırlamak için"
+            "Türkçe ve uluslararası karakterlerin bozulmaması için"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "UTF-8 kodlaması ş, ğ, ü, ö, ç, İ gibi karakterlerin her işletim sisteminde doğru okunmasını sağlar."
         },
         {
           "id": "d11f-q6",
           "soru": "Çok büyük bir metin dosyasını belleği doldurmadan okumanın en iyi yolu hangisidir?",
           "secenekler": [
-            "dosya.read() ile tek seferde yüklemek",
             "for satir in dosya: ile satır satır okumak",
+            "dosya.read() ile tek seferde yüklemek",
             "dosya.write() çağırmak",
             "Dosyayı 10 kez açmak"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "for satir in dosya: dosyayı bir kerede RAM'e yüklemeden satır satır işler."
         },
         {
@@ -2711,11 +2711,11 @@
           "soru": "dosya.readlines() metodu ne döndürür?",
           "secenekler": [
             "Satır sayısını (int)",
-            "Her satırın bir eleman olduğu liste (list)",
             "Sadece ilk harfi",
+            "Her satırın bir eleman olduğu liste (list)",
             "Sözlük (dict)"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": ".readlines() dosyanın tüm satırlarını bir liste halinde döndürür."
         }
       ],
@@ -2887,12 +2887,12 @@
           "id": "d12o-q1",
           "soru": "Bir sınıftan yeni nesne üretildiğinde otomatik olarak çalışan özel metot hangisidir?",
           "secenekler": [
-            "__start__",
             "__init__",
+            "__start__",
             "__create__",
             "__build__"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "__init__ (kurucu metot), nesne oluşturulduğunda başlangıç özelliklerini ayarlamak için otomatik çalışır."
         },
         {
@@ -2924,11 +2924,11 @@
           "soru": "Alt sınıf içinde üst sınıfın kurucusunu veya metodunu çağırmak için hangisi kullanılır?",
           "secenekler": [
             "parent()",
-            "super()",
             "base()",
+            "super()",
             "upper()"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "super() fonksiyonu üst sınıfa güvenli erişim sağlar (ör. super().__init__(ad))."
         },
         {
@@ -2937,10 +2937,10 @@
           "secenekler": [
             "__text__",
             "__print__",
-            "__str__",
-            "__show__"
+            "__show__",
+            "__str__"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 3,
           "aciklama": "__str__(self) metodu nesne metne çevrildiğinde veya yazdırıldığında dönecek metni belirler."
         },
         {
@@ -2960,11 +2960,11 @@
           "soru": "Bir sınıfın kalıbından üretilen somut varlığa ne ad verilir?",
           "secenekler": [
             "Modül",
-            "Nesne (Instance)",
             "Operatör",
+            "Nesne (Instance)",
             "Döngü"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "Sınıf şablondur; Ogrenci('Ali', 90) şeklinde üretilen her kopya bir nesnedir (instance)."
         }
       ],
@@ -3137,23 +3137,23 @@
           "soru": "SQL'de bir tablodan kayıtları okumak için hangi komut kullanılır?",
           "secenekler": [
             "INSERT",
-            "SELECT",
+            "DELETE",
             "CREATE",
-            "DELETE"
+            "SELECT"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "SELECT komutu tablodaki verileri sorgulayıp okumak için kullanılır."
         },
         {
           "id": "d13db-q2",
           "soru": "SQL sorgularında kullanıcı verisini doğrudan metne eklemek yerine neden '?' yer tutucusu kullanılır?",
           "secenekler": [
-            "SQL Injection güvenlik açığını önlemek için",
-            "Sorgunun rengini değiştirmek için",
             "Sadece sayısal alanlarda zorunlu olduğu için",
+            "Sorgunun rengini değiştirmek için",
+            "SQL Injection güvenlik açığını önlemek için",
             "Tablo silmek için"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "Parametreli sorgular (?) veriyi SQL komutundan ayırarak SQL Injection saldırılarına karşı koruma sağlar."
         },
         {
@@ -3161,11 +3161,11 @@
           "soru": "INSERT, UPDATE veya DELETE işlemlerinin veri tabanına kalıcı işlenmesi için hangisi çağrılır?",
           "secenekler": [
             "baglanti.save()",
-            "baglanti.commit()",
             "imlec.write()",
+            "baglanti.commit()",
             "sqlite3.push()"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "baglanti.commit() yapılan değişiklikleri veri tabanına kesinleştirip kaydeder."
         },
         {
@@ -3174,22 +3174,22 @@
           "secenekler": [
             "Diskte dev bir dosya açar",
             "İnternetteki bir sunucuya bağlanır",
-            "Yalnızca RAM üzerinde çalışan geçici bir veri tabanı açar",
-            "Hata verir"
+            "Hata verir",
+            "Yalnızca RAM üzerinde çalışan geçici bir veri tabanı açar"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 3,
           "aciklama": "\":memory:\" diske dosya yazmadan bellekte çok hızlı geçici bir SQLite veri tabanı oluşturur."
         },
         {
           "id": "d13db-q5",
           "soru": "SELECT sorgusu sonrası dönen tüm satırları liste olarak almak için hangi metot kullanılır?",
           "secenekler": [
-            "fetchall()",
-            "getall()",
             "readall()",
+            "getall()",
+            "fetchall()",
             "selectall()"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "imlec.fetchall() sorgu sonucundaki tüm kayıtları bir liste olarak döndürür."
         },
         {
@@ -3197,11 +3197,11 @@
           "soru": "DELETE FROM ogrenciler sorgusunda WHERE koşulu unutulursa ne olur?",
           "secenekler": [
             "Sadece ilk satır silinir",
-            "Tablodaki tüm kayıtlar silinir",
+            "Tablo kopyalanır",
             "Hiçbir satır silinmez",
-            "Tablo kopyalanır"
+            "Tablodaki tüm kayıtlar silinir"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "WHERE olmadan çalıştırılan DELETE veya UPDATE tablodaki tüm satırları etkiler."
         },
         {
@@ -3209,11 +3209,11 @@
           "soru": "Tek parametreli SQLite sorgusunda ('Python',) şeklinde sonda neden virgül bulunur?",
           "secenekler": [
             "Sadece süs içindir",
-            "Python'ın bunu tek elemanlı demet (tuple) olarak tanıması için",
+            "SQL zorunlu kıldığı için",
             "Metni ikiye bölmek için",
-            "SQL zorunlu kıldığı için"
+            "Python'ın bunu tek elemanlı demet (tuple) olarak tanıması için"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "Virgül olmazsa ('Python') sadece parantez içinde bir string olur; virgül onu 1 elemanlı tuple yapar."
         }
       ],
@@ -3392,11 +3392,11 @@
           "soru": "Sözlükte (dict) olmayan bir anahtara hata almadan erişmek için hangi metot kullanılır?",
           "secenekler": [
             ".find()",
-            ".get()",
+            ".keys()",
             ".pop()",
-            ".keys()"
+            ".get()"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": ".get(anahtar, varsayilan) anahtar yoksa KeyError vermek yerine varsayılan değeri döndürür."
         },
         {
@@ -3404,11 +3404,11 @@
           "soru": "Aşağıdaki veri yapılarından hangisi oluşturulduktan sonra DEĞİŞTİRİLEMEZ (immutable)?",
           "secenekler": [
             "list",
-            "dict",
             "tuple",
+            "dict",
             "set"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "Demetler (tuple) değiştirilemezdir; sabit verileri güvenle korumak için kullanılır."
         },
         {
@@ -3416,23 +3416,23 @@
           "soru": "len(set([1, 2, 2, 3, 3, 3])) ifadesinin sonucu kaçtır?",
           "secenekler": [
             "6",
-            "3",
+            "1",
             "2",
-            "1"
+            "3"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "set() tekrar eden değerleri siler ve yalnızca benzersiz {1, 2, 3} elemanlarını tutar."
         },
         {
           "id": "d14d-q4",
           "soru": "Bir sözlüğün hem anahtarlarını hem değerlerini aynı döngüde gezmek için hangi metot kullanılır?",
           "secenekler": [
-            ".items()",
-            ".all()",
             ".pairs()",
+            ".all()",
+            ".items()",
             ".both()"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "for k, v in sozluk.items(): her turda (anahtar, değer) çiftini verir."
         },
         {
@@ -3452,23 +3452,23 @@
           "soru": "a = {1, 2, 3} ve b = {2, 3, 4} kümeleri için a & b (kesişim) sonucu nedir?",
           "secenekler": [
             "{1, 2, 3, 4}",
-            "{2, 3}",
             "{1, 4}",
+            "{2, 3}",
             "{1}"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "& operatörü iki kümede ortak olan elemanları ({2, 3}) döndürür."
         },
         {
           "id": "d14d-q7",
           "soru": "x, y = (15, 30) işlemine Python'da ne ad verilir?",
           "secenekler": [
-            "Paketten açma (Tuple Unpacking)",
-            "Kalıtım",
             "Dilimleme",
+            "Kalıtım",
+            "Paketten açma (Tuple Unpacking)",
             "Sıralama"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "Demetteki değerleri tek satırda ayrı değişkenlere dağıtma işlemine tuple unpacking denir."
         }
       ],
@@ -3649,35 +3649,35 @@
           "soru": "[x * 2 for x in range(1, 5) if x > 2] ifadesinin sonucu nedir?",
           "secenekler": [
             "[2, 4, 6, 8]",
-            "[6, 8]",
             "[4, 6, 8]",
+            "[6, 8]",
             "[3, 4]"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "range(1, 5) -> 1,2,3,4 üretir; x > 2 koşuluna 3 ve 4 uyar, 2 ile çarpılınca [6, 8] olur."
         },
         {
           "id": "d15-q2",
           "soru": "Liste üretecinde if / else ile değer seçimi yaparken if/else nereye yazılır?",
           "secenekler": [
-            "for ifadesinden ÖNCE",
             "for ifadesinden SONRA",
+            "for ifadesinden ÖNCE",
             "Köşeli parantezin dışına",
             "Üreteçlerde else kullanılamaz"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 1,
           "aciklama": "Değer seçimi [A if kosul else B for x in liste] şeklinde for'dan önce yazılır."
         },
         {
           "id": "d15-q3",
           "soru": "{x: x ** 2 for x in [2, 3]} ifadesi hangi sonucu verir?",
           "secenekler": [
-            "[4, 9]",
-            "{4, 9}",
             "{2: 4, 3: 9}",
+            "{4, 9}",
+            "[4, 9]",
             "(2, 4, 3, 9)"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 0,
           "aciklama": "Anahtar: değer biçimi kullanıldığı için {2: 4, 3: 9} sözlüğü oluşur."
         },
         {
@@ -3685,47 +3685,47 @@
           "soru": "{len(k) for k in ['ali', 'ece', 'pyss']} ifadesinin sonucu nedir?",
           "secenekler": [
             "[3, 3, 4]",
-            "{3, 4}",
+            "Hata verir",
             "{3: 2, 4: 1}",
-            "Hata verir"
+            "{3, 4}"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "Küme üreteci tekrar eden 3 uzunluğunu tekilleştirir ve {3, 4} kümesini döndürür."
         },
         {
           "id": "d15-q5",
           "soru": "matris = [[1, 2], [3, 4]] listesini tek listeye ([1, 2, 3, 4]) çeviren ifade hangisidir?",
           "secenekler": [
-            "[x for satir in matris for x in satir]",
+            "matris.flat()",
             "[satir for x in matris]",
             "[x for x in matris]",
-            "matris.flat()"
+            "[x for satir in matris for x in satir]"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 3,
           "aciklama": "Dış döngü solda (for satir in matris), iç döngü sağda (for x in satir) yazılır."
         },
         {
           "id": "d15-q6",
           "soru": "Liste üreteçleri neden genellikle aynı işi yapan for + .append() döngüsünden daha hızlıdır?",
           "secenekler": [
-            "Python yorumlayıcısı üreteçleri iç düzeyde optimize edilmiş döngüyle çalıştırır",
+            "Sadece tam sayılarda çalışır",
             "İnternet kullanır",
             "Listeyi sıralamaz",
-            "Sadece tam sayılarda çalışır"
+            "Python yorumlayıcısı üreteçleri iç düzeyde optimize edilmiş döngüyle çalıştırır"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 3,
           "aciklama": "Her adımda Python seviyesinde .append() metodunu arayıp çağırmak yerine doğrudan bytecode LIST_APPEND kullanır."
         },
         {
           "id": "d15-q7",
           "soru": "Çok karmaşık 3-4 iç içe döngü gerektiren bir durumda en iyi pratik hangisidir?",
           "secenekler": [
-            "Tek satırda 300 karakterlik üreteç yazmak",
             "Okunabilirlik için normal for döngüsü veya yardımcı fonksiyon yazmak",
+            "Tek satırda 300 karakterlik üreteç yazmak",
             "Tüm kodları eval() içine almak",
             "Döngü kullanmaktan vazgeçmek"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "Python felsefesinde (Zen of Python) okunabilirlik her zaman kısalıktan önemlidir."
         }
       ],
@@ -3897,11 +3897,11 @@
           "soru": "Bir fonksiyondaki **kwargs parametresi gönderilen isimli argümanları hangi veri tipinde tutar?",
           "secenekler": [
             "list",
-            "tuple",
             "dict",
+            "tuple",
             "set"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "**kwargs anahtar=değer biçimindeki argümanları bir sözlük (dict) içinde toplar."
         },
         {
@@ -3909,11 +3909,11 @@
           "soru": "sorted(['elma', 'su', 'karpuz'], key=lambda k: len(k)) hangi sırayı verir?",
           "secenekler": [
             "['elma', 'karpuz', 'su']",
-            "['su', 'elma', 'karpuz']",
             "['karpuz', 'elma', 'su']",
+            "['su', 'elma', 'karpuz']",
             "Hata verir"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "key=len uzunluğa göre küçükten büyüğe sıralar: 2 ('su'), 4 ('elma'), 6 ('karpuz')."
         },
         {
@@ -3932,12 +3932,12 @@
           "id": "d16-q4",
           "soru": "*args parametresi fonksiyon içinde hangi veri tipindedir?",
           "secenekler": [
-            "tuple",
+            "int",
             "dict",
             "str",
-            "int"
+            "tuple"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 3,
           "aciklama": "*args pozisyonel argümanları bir demet (tuple) olarak toplar."
         },
         {
@@ -3957,23 +3957,23 @@
           "soru": "def topla(a, b): return a + b fonksiyonunu sayilar = [4, 6] listesiyle nasıl çağırırız?",
           "secenekler": [
             "topla(sayilar)",
-            "topla(*sayilar)",
+            "topla(&sayilar)",
             "topla(**sayilar)",
-            "topla(&sayilar)"
+            "topla(*sayilar)"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "*sayilar listeyi 4 ve 6 şeklinde iki ayrı pozisyonel argümana açar."
         },
         {
           "id": "d16-q7",
           "soru": "list(map(lambda x: x + 1, [10, 20, 30])) ifadesinin sonucu nedir?",
           "secenekler": [
-            "[11, 21, 31]",
             "60",
+            "[11, 21, 31]",
             "[10, 20, 30, 1]",
             "[1, 1, 1]"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 1,
           "aciklama": "map() listedeki her elemana x + 1 işlemini uygular ve [11, 21, 31] üretir."
         }
       ],
@@ -4143,12 +4143,12 @@
           "id": "d17-q1",
           "soru": "Bir fonksiyonu generator (üreteç) haline getiren anahtar kelime hangisidir?",
           "secenekler": [
-            "return",
             "yield",
+            "return",
             "break",
             "async"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "İçinde yield bulunan her Python fonksiyonu çağrıldığında bir generator nesnesi döndürür."
         },
         {
@@ -4167,12 +4167,12 @@
           "id": "d17-q3",
           "soru": "Bir fonksiyonun üstüne @logla yazmak ne ile eşdeğerdir?",
           "secenekler": [
-            "fonk = logla(fonk)",
-            "logla = fonk()",
             "import logla",
+            "logla = fonk()",
+            "fonk = logla(fonk)",
             "fonk.logla()"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "@decorator sözdizimi, altındaki fonksiyonu decorator fonksiyonuna geçirip sonucu aynı isme atar."
         },
         {
@@ -4180,23 +4180,23 @@
           "soru": "Generator tükendikten sonra tekrar next(g) çağrılırsa hangi istisna oluşur?",
           "secenekler": [
             "IndexError",
-            "StopIteration",
+            "KeyError",
             "ValueError",
-            "KeyError"
+            "StopIteration"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "Üretecek eleman kalmadığında next() StopIteration hatası fırlatır."
         },
         {
           "id": "d17-q5",
           "soru": "Decorator yazarken @functools.wraps(fonk) ne işe yarar?",
           "secenekler": [
-            "Fonksiyonu 2 kez çalıştırır",
             "Orijinal fonksiyonun __name__ ve __doc__ bilgilerini korur",
+            "Fonksiyonu 2 kez çalıştırır",
             "Hataları gizler",
             "Fonksiyonu siler"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "@wraps sarmalanan fonksiyonun kimlik ve dokümantasyon bilgilerinin kaybolmasını önler."
         },
         {
@@ -4216,11 +4216,11 @@
           "soru": "Bir generator üzerinden for döngüsüyle bir kez geçtikten sonra aynı generator'ı tekrar for ile gezersen ne olur?",
           "secenekler": [
             "Baştan tekrar tüm elemanları verir",
-            "Tükenmiş olduğu için hiçbir eleman üretmez",
             "Ters sırayla verir",
+            "Tükenmiş olduğu için hiçbir eleman üretmez",
             "SyntaxError verir"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 2,
           "aciklama": "Generator tek kullanımlıktır; tekrar gezmek için fonksiyonu yeniden çağırmak gerekir."
         }
       ],
@@ -4392,35 +4392,35 @@
           "soru": "@dataclass dekoratörü bir sınıf için hangi metotları otomatik oluşturur?",
           "secenekler": [
             "Yalnızca __del__",
-            "__init__, __repr__ ve __eq__",
+            "Hiçbirini",
             "Sadece __add__",
-            "Hiçbirini"
+            "__init__, __repr__ ve __eq__"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 3,
           "aciklama": "@dataclass kurucu (__init__), temsil (__repr__) ve eşitlik (__eq__) metotlarını otomatik üretir."
         },
         {
           "id": "d18-q2",
           "soru": "Bir metodu parantezsiz özellik gibi (nesne.bakiye) okumamızı sağlayan dekoratör hangisidir?",
           "secenekler": [
-            "@property",
-            "@staticmethod",
             "@classmethod",
+            "@staticmethod",
+            "@property",
             "@wraps"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "@property metodu getter özelliğine çevirir ve doğrulamalı kapsülleme sağlar."
         },
         {
           "id": "d18-q3",
           "soru": "Kendi sınıfımızda len(nesne) çağrısının çalışması için hangi özel metodu tanımlamalıyız?",
           "secenekler": [
-            "__size__",
-            "__count__",
             "__len__",
+            "__count__",
+            "__size__",
             "__length__"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 0,
           "aciklama": "Python'da yerleşik len() fonksiyonu nesnenin __len__(self) metodunu çağırır."
         },
         {
@@ -4463,12 +4463,12 @@
           "id": "d18-q7",
           "soru": "@staticmethod hakkında hangisi doğrudur?",
           "secenekler": [
-            "İlk parametre olarak mutlaka self alır",
             "Ne self ne de cls parametresi alır",
+            "İlk parametre olarak mutlaka self alır",
             "Sadece dataclass içinde çalışır",
             "Nesne üzerinden çağrılamaz"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "@staticmethod sınıf ad alanı içinde duran ama self/cls gerektirmeyen yardımcı fonksiyondur."
         }
       ],
@@ -4639,12 +4639,12 @@
           "id": "d19-q1",
           "soru": "Bir JSON metnini Python sözlüğüne (dict) dönüştüren fonksiyon hangisidir?",
           "secenekler": [
-            "json.dumps()",
             "json.loads()",
+            "json.dumps()",
             "json.write()",
             "json.parse()"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "json.loads() (load string) JSON biçimli bir metni Python nesnesine çevirir."
         },
         {
@@ -4663,12 +4663,12 @@
           "id": "d19-q3",
           "soru": "Bir metindeki eşleşen desenleri başka bir metinle değiştiren re fonksiyonu hangisidir?",
           "secenekler": [
-            "re.replace()",
             "re.sub()",
+            "re.replace()",
             "re.change()",
             "re.swap()"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "re.sub(desen, yeni_metin, kaynak) regex tabanlı değiştirme yapar."
         },
         {
@@ -4699,12 +4699,12 @@
           "id": "d19-q6",
           "soru": "Regex'te ^ ve $ karakterleri neyi temsil eder?",
           "secenekler": [
-            "Üs alma ve para birimi",
             "Metnin başlangıcı ve sonu",
+            "Üs alma ve para birimi",
             "Başlık ve alt bilgi",
             "Toplama ve çıkarma"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "^ başlangıcı, $ ise sonu sabitleyerek tüm metnin kalıba uymasını kontrol eder."
         },
         {
@@ -4712,11 +4712,11 @@
           "soru": "json.dumps() içinde Türkçe karakterlerin \\u015f gibi kaçış koduna dönmemesi için hangi parametre verilir?",
           "secenekler": [
             "utf8=True",
-            "turkish=True",
             "ensure_ascii=False",
+            "turkish=True",
             "raw=True"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "ensure_ascii=False parametresi Türkçe harflerin JSON çıktısında okunaklı kalmasını sağlar."
         }
       ],
@@ -4886,12 +4886,12 @@
           "id": "d20-q1",
           "soru": "Bir listedeki öğelerin tekrar sayılarını en pratik hesaplayan standart sınıf hangisidir?",
           "secenekler": [
-            "collections.Counter",
+            "list.tally",
             "math.count",
             "sys.freq",
-            "list.tally"
+            "collections.Counter"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 3,
           "aciklama": "collections.Counter herhangi bir yinelenebilir nesnedeki frekansları otomatik sayar."
         },
         {
@@ -4899,23 +4899,23 @@
           "soru": "Büyük bir veri grubunda 'deger in koleksiyon' üyelik kontrolü en hızlı (O(1)) hangisinde çalışır?",
           "secenekler": [
             "list",
-            "tuple",
             "set veya dict",
+            "tuple",
             "str"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 1,
           "aciklama": "set ve dict arka planda hash tablosu kullandığı için ortalama O(1) sürede arama yapar."
         },
         {
           "id": "d20-q3",
           "soru": "Kuyruğun en başından O(1) hızında eleman çıkarmak için hangi yapı tercih edilmelidir?",
           "secenekler": [
-            "collections.deque (.popleft())",
-            "list (.pop(0))",
             "tuple",
+            "list (.pop(0))",
+            "collections.deque (.popleft())",
             "int"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "list.pop(0) tüm elemanları kaydırdığı için O(n) sürer; deque.popleft() ise O(1) sabit zamandadır."
         },
         {
@@ -4924,22 +4924,22 @@
           "secenekler": [
             "O(n²)",
             "O(n)",
-            "O(log n)",
-            "O(n!)"
+            "O(n!)",
+            "O(log n)"
           ],
-          "dogru_indeks": 2,
+          "dogru_indeks": 3,
           "aciklama": "Her adımda arama aralığını yarıya indirdiği için O(log n) karmaşıklığa sahiptir."
         },
         {
           "id": "d20-q5",
           "soru": "assert 2 + 2 == 5 satırı çalıştırıldığında hangi hata fırlatılır?",
           "secenekler": [
-            "ValueError",
             "AssertionError",
+            "ValueError",
             "SyntaxError",
             "TypeError"
           ],
-          "dogru_indeks": 1,
+          "dogru_indeks": 0,
           "aciklama": "assert yanındaki koşul False olursa Python AssertionError üretir."
         },
         {
@@ -4958,12 +4958,12 @@
           "id": "d20-q7",
           "soru": "def hesapla(x: int) -> float: satırındaki ': int' ve '-> float' ne işe yarar?",
           "secenekler": [
-            "Tip ipuçlarıdır (type hints); okunabilirliği ve editör analizini güçlendirir",
-            "Kodu C diline çevirir",
             "Sadece döngüleri hızlandırır",
+            "Kodu C diline çevirir",
+            "Tip ipuçlarıdır (type hints); okunabilirliği ve editör analizini güçlendirir",
             "Yorum satırı olduğu için silinir"
           ],
-          "dogru_indeks": 0,
+          "dogru_indeks": 2,
           "aciklama": "Tip ipuçları (PEP 484) kodun hangi tipleri bekleyip döndürdüğünü netleştirir ve hata yakalamayı kolaylaştırır."
         }
       ],

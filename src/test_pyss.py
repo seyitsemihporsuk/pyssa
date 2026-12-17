@@ -604,5 +604,27 @@ class TestPyss(unittest.TestCase):
             self.assertIsInstance(json.loads(yol.read_text(encoding="utf-8")), dict)
 
 
+    def test_p2_ast_dogrulama_ve_quiz_dengesi(self) -> None:
+        # 1. Yorum veya metin icinde anahtar kelime yazarak AST kontrolu asilamamali
+        ders6 = next(d for d in self.dersler if d["id"] == "ders-6")
+        sahte_dongu = '# for range\nprint("1\\n2\\n3\\n4\\n5")'
+        sonuc6 = gorevi_kontrol_et(sahte_dongu, ders6)
+        self.assertFalse(sonuc6["gecti"])
+
+        ders8 = next(d for d in self.dersler if d["id"] == "ders-8")
+        sahte_fonk = '# def topla return\nprint(15)'
+        sonuc8 = gorevi_kontrol_et(sahte_fonk, ders8)
+        self.assertFalse(sonuc8["gecti"])
+
+        # 2. 140 quiz sorusunda A/B/C/D dogru sik dagilimi dengeli olmali
+        sayac = {0: 0, 1: 0, 2: 0, 3: 0}
+        for ders in self.dersler:
+            for soru in ders["quiz"]:
+                sayac[soru["dogru_indeks"]] += 1
+        for indeks, adet in sayac.items():
+            self.assertGreaterEqual(adet, 30, msg=f"Şık {indeks} çok az ({adet})")
+            self.assertLessEqual(adet, 40, msg=f"Şık {indeks} çok fazla ({adet})")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

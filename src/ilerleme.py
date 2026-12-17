@@ -7,6 +7,7 @@ import json
 import os
 import tempfile
 import threading
+import time
 from pathlib import Path
 from typing import Any
 
@@ -615,7 +616,14 @@ class IlerlemeYoneticisi:
                 json.dump(veri, gecici, ensure_ascii=False, indent=2)
                 gecici.flush()
                 os.fsync(gecici.fileno())
-            os.replace(gecici_yol, self.dosya_yolu)
+            for deneme in range(5):
+                try:
+                    os.replace(gecici_yol, self.dosya_yolu)
+                    break
+                except PermissionError:
+                    if deneme == 4:
+                        raise
+                    time.sleep(0.015)
         except Exception:
             if gecici_yol and gecici_yol.exists():
                 try:
