@@ -23,6 +23,7 @@ const state = {
   serbestKod: '# Pyss Serbest Kod Alanı\nprint("Merhaba, burada özgürce Python deneyebilirsin!")\n',
   calisiyor: false,
   bekleyenGuncelleme: null,
+  izleme: { adimlar: [], indeks: 0 },
   hiz: {
     zorluk: "classic",
     aktif: false,
@@ -197,6 +198,7 @@ const el = {
   codeEditor: document.getElementById("codeEditor"),
   resetCodeBtn: document.getElementById("resetCodeBtn"),
   runCodeBtn: document.getElementById("runCodeBtn"),
+  traceCodeBtn: document.getElementById("traceCodeBtn"),
   checkTaskBtn: document.getElementById("checkTaskBtn"),
   execTime: document.getElementById("execTime"),
   consoleBody: document.getElementById("consoleBody"),
@@ -216,6 +218,14 @@ const el = {
   updateBannerNotes: document.getElementById("updateBannerNotes"),
   updateBannerApplyBtn: document.getElementById("updateBannerApplyBtn"),
   updateBannerCloseBtn: document.getElementById("updateBannerCloseBtn"),
+  reviewSection: document.getElementById("reviewSection"),
+  reviewCountText: document.getElementById("reviewCountText"),
+  reviewList: document.getElementById("reviewList"),
+  exportProgressBtn: document.getElementById("exportProgressBtn"),
+  importProgressBtn: document.getElementById("importProgressBtn"),
+  importProgressFile: document.getElementById("importProgressFile"),
+  quickTokensBar: document.getElementById("quickTokensBar"),
+  mobileBottomNav: document.getElementById("mobileBottomNav"),
   resetProgressBtn: document.getElementById("resetProgressBtn"),
   confettiLayer: document.getElementById("confettiLayer"),
   toastContainer: document.getElementById("toastContainer"),
@@ -559,6 +569,31 @@ function gunlukGorevleriCiz() {
 
 function yanMenuyuCiz() {
   const il = state.ilerleme;
+
+  // Aralikli tekrar (Spaced Repetition) onerileri
+  if (el.reviewSection && el.reviewList) {
+    const oneriler = il.tekrar_onerileri || [];
+    el.reviewSection.classList.toggle("hidden", oneriler.length === 0);
+    if (el.reviewCountText) el.reviewCountText.textContent = `${oneriler.length} Ders`;
+    el.reviewList.innerHTML = oneriler
+      .map((o) => {
+        const ders = state.dersler.find((d) => d.id === o.ders_id);
+        if (!ders) return "";
+        return `
+          <button class="review-item-btn" data-review-ders="${escapeHtml(ders.id)}" type="button">
+            <span>🔁 Ders ${ders.sira}: ${escapeHtml(ders.baslik)}</span>
+            <span class="review-meta">${o.aralik_gun}g</span>
+          </button>
+        `;
+      })
+      .join("");
+    el.reviewList.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dersSec(btn.getAttribute("data-review-ders"));
+        mobilMenuyuKapat();
+      });
+    });
+  }
 
   // Boss listesi
   el.bossSidebarList.innerHTML = "";
@@ -1319,6 +1354,12 @@ function arenaIceriginiCiz(vurusAnimasyonu = false) {
   bossIpuclariniCiz();
 }
 
+function kademeliIpucuEtiketi(idx) {
+  if (idx === 0) return { sinif: "tier-1", etiket: "💡 Seviye 1 · Kavramsal İpucu" };
+  if (idx === 1) return { sinif: "tier-2", etiket: "🧩 Seviye 2 · Yapı / Adım İpucu" };
+  return { sinif: "tier-3", etiket: "🔑 Seviye 3 · Çözüm Yolu" };
+}
+
 function ipuclariniCiz() {
   const ders = aktifDersiGetir();
   const ipuclari = ders?.gorev?.ipuclari || [];
@@ -1327,10 +1368,10 @@ function ipuclariniCiz() {
 
   el.hintsList.innerHTML = ipuclari
     .slice(0, state.acikIpucuSayisi)
-    .map(
-      (ipucu, idx) =>
-        `<div class="hint-item"><strong>İpucu ${idx + 1}:</strong> ${escapeHtml(ipucu)}</div>`
-    )
+    .map((ipucu, idx) => {
+      const k = kademeliIpucuEtiketi(idx);
+      return `<div class="hint-item ${k.sinif}"><span class="hint-tier-badge">${k.etiket}</span><p>${escapeHtml(ipucu)}</p></div>`;
+    })
     .join("");
 }
 
@@ -2167,8 +2208,183 @@ function olaylariBagla() {
     satirNumaralariniGuncelle();
   });
 
+function izlemeAdiminiCiz() {
+  const { adimlar, indeks } = state.izleme;
+  if (!adimlar || adimlar.length === 0) {
+    el.consoleBody.innerHTML = `<div class="console-empty">İzlenecek çalıştırılabilir satır bulunamadı.</div>`;
+    return;
+  }
+  const aktif = adimlar[Math.max(0, Math.min(indeks, adimlar.length - 1))];
+  const degiskenSatirlari = Object.entries(aktif.degiskenler || {});
+  const degiskenHtml = degiskenSatirlari.length
+    ? `<table class="trace-vars"><tbody>${degiskenSatirlari
+        .map(
+          ([k, v]) =>
+            `<tr><td class="trace-var-name">${escapeHtml(k)}</td><td class="trace-var-val">${escapeHtml(v)}</td></tr>`
+        )
+        .join("")}</tbody></table>`
+    : `<div class="trace-empty-vars">Bu adımda tanımlı değişken yok.</div>`;
+
+  el.consoleBody.innerHTML = `
+    <div class="trace-panel">
+      <div class="trace-toolbar">
+        <span class="trace-counter">👣 Adım ${aktif.adim} / ${adimlar.length} · Satır ${aktif.satir}</span>
+        <div class="trace-nav">
+          <button class="btn btn-xs btn-ghost" id="tracePrevBtn" type="button" ${indeks <= 0 ? "disabled" : ""}>◀ Önceki</button>
+          <button class="btn btn-xs btn-secondary" id="traceNextBtn" type="button" ${indeks >= adimlar.length - 1 ? "disabled" : ""}>Sonraki ▶</button>
+        </div>
+      </div>
+      <div class="trace-line-box"><code>${koduRenklendirHtml(aktif.kod || "(satır sonu)")}</code></div>
+      <div class="trace-section-title">Değişkenler</div>
+      ${degiskenHtml}
+      ${
+        aktif.cikti
+          ? `<div class="trace-section-title">O Ana Kadarki Çıktı</div><pre class="console-output">${escapeHtml(aktif.cikti)}</pre>`
+          : ""
+      }
+    </div>
+  `;
+
+  document.getElementById("tracePrevBtn")?.addEventListener("click", () => {
+    if (state.izleme.indeks > 0) {
+      state.izleme.indeks -= 1;
+      izlemeAdiminiCiz();
+    }
+  });
+  document.getElementById("traceNextBtn")?.addEventListener("click", () => {
+    if (state.izleme.indeks < state.izleme.adimlar.length - 1) {
+      state.izleme.indeks += 1;
+      izlemeAdiminiCiz();
+    }
+  });
+}
+
+async function koduIzleIslemi() {
+  if (state.calisiyor) return;
+  state.calisiyor = true;
+  if (el.traceCodeBtn) el.traceCodeBtn.disabled = true;
+  el.consoleBody.innerHTML = `<div class="console-empty">👣 Kod adım adım izleniyor...</div>`;
+  try {
+    const sonuc = await apiIstegi("/api/trace", {
+      method: "POST",
+      body: JSON.stringify({
+        kod: el.codeEditor.value,
+        girdiler: el.stdinInput ? el.stdinInput.value : "",
+      }),
+    });
+    if (!sonuc.basarili) {
+      el.consoleBody.innerHTML = `<div class="error-guide">${escapeHtml(sonuc.hata || "İzleme sırasında hata oluştu.")}</div>`;
+      return;
+    }
+    state.izleme = { adimlar: sonuc.adimlar || [], indeks: 0 };
+    izlemeAdiminiCiz();
+  } catch (err) {
+    el.consoleBody.innerHTML = `<div class="error-guide">İzleme hatası: ${escapeHtml(err.message)}</div>`;
+  } finally {
+    state.calisiyor = false;
+    if (el.traceCodeBtn) el.traceCodeBtn.disabled = false;
+  }
+}
+
+async function ilerlemeyiDisaAktar() {
+  try {
+    const veri = await apiIstegi("/api/export-progress");
+    const blob = new Blob([JSON.stringify(veri, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `pyss-ilerleme-${yerelTarihAl()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    bildirimGoster("📤 İlerleme yedeğin indirildi!");
+  } catch (err) {
+    bildirimGoster(`Dışa aktarma hatası: ${err.message}`);
+  }
+}
+
+async function ilerlemeyiIceAktar(dosya) {
+  if (!dosya) return;
+  try {
+    const metin = await dosya.text();
+    const veri = JSON.parse(metin);
+    const ilerleme = veri.ilerleme && typeof veri.ilerleme === "object" ? veri.ilerleme : veri;
+    const sonuc = await apiIstegi("/api/import-progress", {
+      method: "POST",
+      body: JSON.stringify({ ilerleme }),
+    });
+    if (sonuc.ilerleme) {
+      state.ilerleme = sonuc.ilerleme;
+      ustCubuguCiz();
+      yanMenuyuCiz();
+      dersIceriginiCiz();
+      bildirimGoster("📥 İlerleme yedeği başarıyla geri yüklendi!");
+    }
+  } catch (err) {
+    bildirimGoster(`İçe aktarma hatası: ${err.message}`);
+  }
+}
+
+function hizliTokenEkle(token) {
+  const editor = el.codeEditor;
+  if (!editor) return;
+  const bas = editor.selectionStart ?? editor.value.length;
+  const son = editor.selectionEnd ?? editor.value.length;
+  const once = editor.value.slice(0, bas);
+  const sonra = editor.value.slice(son);
+  editor.value = `${once}${token}${sonra}`;
+  const imlecOfset = ["print()", "()", '""'].includes(token) ? token.length - 1 : token.length;
+  const yeniKonum = bas + imlecOfset;
+  editor.focus();
+  editor.selectionStart = editor.selectionEnd = yeniKonum;
+  satirNumaralariniGuncelle();
+}
+
+function altSekmeAktifYap(sekme) {
+  if (!el.mobileBottomNav) return;
+  el.mobileBottomNav.querySelectorAll(".bottom-nav-btn").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-mobile-tab") === sekme);
+  });
+}
+
+  el.quickTokensBar?.querySelectorAll(".token-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      hizliTokenEkle(btn.getAttribute("data-token") || "");
+    });
+  });
+
+  el.mobileBottomNav?.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sekme = btn.getAttribute("data-mobile-tab");
+      mobilMenuyuKapat();
+      altSekmeAktifYap(sekme);
+      if (sekme === "learn") {
+        if (state.mod !== "lesson") dersSec(state.aktifDersId || state.dersler[0]?.id);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (sekme === "code") {
+        if (state.mod === "speed") dersSec(state.aktifDersId || state.dersler[0]?.id);
+        document.querySelector(".editor-pane")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => el.codeEditor?.focus(), 250);
+      } else if (sekme === "games") {
+        oyunSec(state.aktifOyunId || state.oyunlar[0]?.id);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (sekme === "profile") {
+        rozetModaliniAc();
+      }
+    });
+  });
+
   el.runCodeBtn.addEventListener("click", koduCalistirIslemi);
+  el.traceCodeBtn?.addEventListener("click", koduIzleIslemi);
   el.checkTaskBtn.addEventListener("click", kontrolEtIslemi);
+  el.exportProgressBtn?.addEventListener("click", ilerlemeyiDisaAktar);
+  el.importProgressBtn?.addEventListener("click", () => el.importProgressFile?.click());
+  el.importProgressFile?.addEventListener("change", (ev) => {
+    const dosya = ev.target.files?.[0];
+    ilerlemeyiIceAktar(dosya);
+    ev.target.value = "";
+  });
   el.submitQuizBtn.addEventListener("click", quiziGonderIslemi);
 
   el.codeEditor.addEventListener("input", satirNumaralariniGuncelle);

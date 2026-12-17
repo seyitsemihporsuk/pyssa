@@ -823,3 +823,155 @@ def _ciktiyi_kirp(metin: str) -> str:
     if len(metin) > MAKS_CIKTI_KARAKTER:
         return metin[:MAKS_CIKTI_KARAKTER] + "\n... (çıktı çok uzun olduğu için kısaltıldı)"
     return metin
+
+
+def kodu_adim_adim_izle(
+    kod: str,
+    girdiler: str = "",
+    max_adim: int = 120,
+) -> dict[str, Any]:
+    """Kullanicinin Python kodunu sys.settrace ile satir satir izleyip degisken durumlarini dondurur."""
+    if not kod or not kod.strip():
+        return {
+            "basarili": False,
+            "adimlar": [],
+            "cikti": "",
+            "hata": "İzlemek için önce Python kodu yazmalısın.",
+            "hata_rehberi": None,
+        }
+
+    guvenlik_hatasi = guvenlik_kontrolu(kod)
+    if guvenlik_hatasi:
+        return {
+            "basarili": False,
+            "adimlar": [],
+            "cikti": "",
+            "hata": guvenlik_hatasi,
+            "hata_rehberi": hatayi_yorumla(guvenlik_hatasi),
+        }
+
+    adimlar: list[dict[str, Any]] = []
+    sonuc_kutusu: dict[str, Any] = {"bitti": False, "cikti": "", "hata": "", "basarili": False}
+    satir_listesi = kod.splitlines()
+
+    with _GOMULU_KILIT:
+        with tempfile.TemporaryDirectory(prefix="pyss_trace_") as gecici_dizin:
+            eski_cwd = os.getcwd()
+            orig_open = builtins.open
+            orig_input = builtins.input
+            stdout_buf = io.StringIO()
+            stdin_satirlari = iter(girdiler.splitlines())
+
+            def _iz_input(prompt: Any = "") -> str:
+                if prompt:
+                    stdout_buf.write(str(prompt))
+                try:
+                    deger = next(stdin_satirlari)
+                except StopIteration as exc:
+                    raise EOFError("input() için girdi satırı kalmadı.") from exc
+                stdout_buf.write(deger + "\n")
+                return deger
+
+            def _degiskenleri_ozetle(yerel: dict[str, Any]) -> dict[str, str]:
+                ozet: dict[str, str] = {}
+                for k, v in yerel.items():
+                    if k.startswith("__") or callable(v) or isinstance(v, type(os)):
+                        continue
+                    try:
+                        metin = repr(v)
+                    except Exception:
+                        metin = f"<{type(v).__name__}>"
+                    if len(metin) > 80:
+                        metin = metin[:77] + "..."
+                    ozet[k] = metin
+                return ozet
+
+            def _izleyici(frame: Any, event: str, arg: Any) -> Any:
+                if frame.f_code.co_filename != "kodun.py":
+                    return None
+                if event in {"line", "return"}:
+                    if len(adimlar) >= max_adim:
+                        return None
+                    satir_no = frame.f_lineno
+                    satir_metni = (
+                        satir_listesi[satir_no - 1]
+                        if 1 <= satir_no <= len(satir_listesi)
+                        else ""
+                    )
+                    adimlar.append(
+                        {
+                            "adim": len(adimlar) + 1,
+                            "satir": satir_no,
+                            "kod": satir_metni.strip(),
+                            "degiskenler": _degiskenleri_ozetle(frame.f_locals),
+                            "cikti": _ciktiyi_kirp(stdout_buf.getvalue()),
+                        }
+                    )
+                return _izleyici
+
+            def _hedef() -> None:
+                try:
+                    os.chdir(gecici_dizin)
+                    builtins.open = _guvenli_open_olustur(gecici_dizin, orig_open)
+                    builtins.input = _iz_input
+                    ns: dict[str, Any] = {"__name__": "__main__"}
+                    derli = compile(kod, "kodun.py", "exec")
+                    with redirect_stdout(stdout_buf):
+                        sys.settrace(_izleyici)
+                        try:
+                            exec(derli, ns)
+                        finally:
+                            sys.settrace(None)
+                    sonuc_kutusu["basarili"] = True
+                except Exception:
+                    sys.settrace(None)
+                    tb = traceback.format_exc().splitlines()
+                    filtreli = [s for s in tb if "kod_calistirici.py" not in s]
+                    sonuc_kutusu["hata"] = "\n".join(filtreli)
+                    sonuc_kutusu["basarili"] = False
+                finally:
+                    sys.settrace(None)
+                    builtins.open = orig_open
+                    builtins.input = orig_input
+                    try:
+                        os.chdir(eski_cwd)
+                    except OSError:
+                        pass
+                    sonuc_kutusu["cikti"] = _ciktiyi_kirp(stdout_buf.getvalue())
+                    sonuc_kutusu["bitti"] = True
+
+            t = threading.Thread(target=_hedef, daemon=True)
+            t.start()
+            t.join(timeout=ZAMAN_ASIMI_SN)
+
+            if not sonuc_kutusu["bitti"]:
+                builtins.open = orig_open
+                builtins.input = orig_input
+                try:
+                    os.chdir(eski_cwd)
+                except OSError:
+                    pass
+                hata_mesaji = "TimeoutError: Adım adım izleme 3 saniyeden uzun sürdü."
+                return {
+                    "basarili": False,
+                    "adimlar": adimlar,
+                    "cikti": _ciktiyi_kirp(stdout_buf.getvalue()),
+                    "hata": hata_mesaji,
+                    "hata_rehberi": hatayi_yorumla(hata_mesaji),
+                }
+
+    if not sonuc_kutusu["basarili"]:
+        return {
+            "basarili": False,
+            "adimlar": adimlar,
+            "cikti": sonuc_kutusu["cikti"],
+            "hata": sonuc_kutusu["hata"],
+            "hata_rehberi": hatayi_yorumla(sonuc_kutusu["hata"]),
+        }
+    return {
+        "basarili": True,
+        "adimlar": adimlar,
+        "cikti": sonuc_kutusu["cikti"],
+        "hata": "",
+        "hata_rehberi": None,
+    }

@@ -31,7 +31,7 @@ from guncelleyici import (  # noqa: E402
     yerel_surum_oku,
 )
 from ilerleme import IlerlemeYoneticisi, varsayilan_ilerleme  # noqa: E402
-from kod_calistirici import gorevi_kontrol_et, kodu_calistir  # noqa: E402
+from kod_calistirici import gorevi_kontrol_et, kodu_adim_adim_izle, kodu_calistir  # noqa: E402
 
 CLIENT_ID_DESENI = re.compile(r"^[A-Za-z0-9_-]{6,48}$")
 MAX_ISTEK_BOYUTU = 64 * 1024  # 64 KB
@@ -313,6 +313,17 @@ def sunucu_olustur(
                 self._json_gonder({"durum": "ok", "uygulama": "Pyss"})
                 return
 
+            if yol == "/api/export-progress":
+                yonetici = self._aktif_yonetici()
+                self._json_gonder(
+                    {
+                        "uygulama": "Pyss",
+                        "surum": yerel_surum_oku(aktif_data).get("surum", "1.8.0"),
+                        "ilerleme": yonetici.yukle(),
+                    }
+                )
+                return
+
             if yol == "/api/check-update":
                 self._json_gonder(guncelleme_kontrol_et(aktif_data))
                 return
@@ -364,8 +375,8 @@ def sunucu_olustur(
 
             yonetici = self._aktif_yonetici()
 
-            if yol == "/api/sync":
-                # Ucretsiz bulut sunucusu uyuduktan sonra telefondaki yedekten ilerlemeyi dogrulayip geri yukler
+            if yol in {"/api/sync", "/api/import-progress"}:
+                # Yedekten veya disa aktarilan dosyadan ilerlemeyi dogrulayip geri yukler
                 yedek = govde.get("ilerleme")
                 if not isinstance(yedek, dict):
                     self._json_gonder(
@@ -378,7 +389,8 @@ def sunucu_olustur(
                 if xp_hata or yedek_xp is None:
                     self._json_gonder({"hata": xp_hata or "Geçersiz XP değeri."}, HTTPStatus.BAD_REQUEST)
                     return
-                if yedek_xp > int(mevcut.get("xp", 0)):
+                zorla_ice_aktar = yol == "/api/import-progress"
+                if zorla_ice_aktar or yedek_xp > int(mevcut.get("xp", 0)):
                     temiz = varsayilan_ilerleme()
                     gecerli_dersler = set(ders_haritasi.keys())
                     gecerli_oyunlar = set(oyun_haritasi.keys())
@@ -428,7 +440,7 @@ def sunucu_olustur(
                 self._json_gonder({"ilerleme": yonetici.ozet_olustur()})
                 return
 
-            if yol in {"/api/run", "/api/check", "/api/boss-check", "/api/bug-check"} and kod_calistirma_engelli:
+            if yol in {"/api/run", "/api/trace", "/api/check", "/api/boss-check", "/api/bug-check"} and kod_calistirma_engelli:
                 self._json_gonder(
                     {
                         "basarili": False,
@@ -436,6 +448,16 @@ def sunucu_olustur(
                     },
                     HTTPStatus.FORBIDDEN,
                 )
+                return
+
+            if yol == "/api/trace":
+                kod, kod_hata = _str_dogrula(govde, "kod", "")
+                girdiler, girdi_hata = _str_dogrula(govde, "girdiler", "", max_uzunluk=4096)
+                if kod_hata or girdi_hata or kod is None or girdiler is None:
+                    self._json_gonder({"hata": kod_hata or girdi_hata}, HTTPStatus.BAD_REQUEST)
+                    return
+                sonuc = kodu_adim_adim_izle(kod, girdiler=girdiler)
+                self._json_gonder(sonuc)
                 return
 
             if yol == "/api/run":
@@ -666,13 +688,14 @@ def sunucu_olustur(
                         int(ders.get("quiz_xp", 30)),
                     )
                     yanit.update(odul)
+                    yanit["ilerleme"] = yonetici.tekrar_kaydet(ders_id, basarili_mi=True)
                 else:
                     yonetici.kombo_sifirla()
                     yanit["kazanilan_xp"] = 0
                     yanit["kombo_bonusu"] = 0
                     yanit["yeni_rozetler"] = []
                     yanit["yeni_gunluk_oduller"] = []
-                    yanit["ilerleme"] = yonetici.ozet_olustur()
+                    yanit["ilerleme"] = yonetici.tekrar_kaydet(ders_id, basarili_mi=False)
 
                 self._json_gonder(yanit)
                 return

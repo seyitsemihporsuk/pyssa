@@ -32,7 +32,7 @@ import guncelleyici  # noqa: E402
 from guncelleyici import guncelleme_kontrol_et, guncelleme_uygula  # noqa: E402
 from hata_rehberi import hatayi_yorumla  # noqa: E402
 from ilerleme import IlerlemeYoneticisi, yerel_tarihi_dogrula  # noqa: E402
-from kod_calistirici import gorevi_kontrol_et, kodu_calistir  # noqa: E402
+from kod_calistirici import gorevi_kontrol_et, kodu_adim_adim_izle, kodu_calistir  # noqa: E402
 
 
 class TestPyss(unittest.TestCase):
@@ -624,6 +624,26 @@ class TestPyss(unittest.TestCase):
         for indeks, adet in sayac.items():
             self.assertGreaterEqual(adet, 30, msg=f"Şık {indeks} çok az ({adet})")
             self.assertLessEqual(adet, 40, msg=f"Şık {indeks} çok fazla ({adet})")
+
+
+    def test_p3_yeni_ozellikler(self) -> None:
+        # 1. Adim adim kod izleyici (sys.settrace)
+        iz = kodu_adim_adim_izle("toplam = 0\nfor i in range(1, 4):\n    toplam += i\nprint(toplam)\n")
+        self.assertTrue(iz["basarili"], msg=str(iz))
+        self.assertGreaterEqual(len(iz["adimlar"]), 4)
+        self.assertEqual(iz["cikti"].strip(), "6")
+        self.assertEqual(iz["adimlar"][-1]["degiskenler"].get("toplam"), "6")
+
+        # 2. Aralikli tekrar (Spaced Repetition)
+        with tempfile.TemporaryDirectory() as gecici:
+            yol = Path(gecici) / "ilerleme.json"
+            y = IlerlemeYoneticisi(yol, toplam_ders_sayisi=20)
+            ozet1 = y.tekrar_kaydet("ders-3", basarili_mi=False)
+            self.assertTrue(any(o["ders_id"] == "ders-3" for o in ozet1["tekrar_onerileri"]))
+
+            ozet2 = y.tekrar_kaydet("ders-3", basarili_mi=True)
+            self.assertFalse(any(o["ders_id"] == "ders-3" for o in ozet2["tekrar_onerileri"]))
+            self.assertEqual(ozet2["tekrar_kuyrugu"]["ders-3"]["aralik_gun"], 3)
 
 
 if __name__ == "__main__":

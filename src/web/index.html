@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icon.svg" />
   <title>Pyss — Sıfırdan Python Öğren &amp; Oyun Arenası</title>
-  <link rel="stylesheet" href="/styles.css?v=171" />
+  <link rel="stylesheet" href="/styles.css?v=181" />
 </head>
 <body>
   <div class="app-shell">
@@ -131,6 +131,14 @@
           <div class="daily-quests-list" id="dailyQuestsList"></div>
         </div>
 
+        <div class="sidebar-section review-box hidden" id="reviewSection">
+          <div class="sidebar-header">
+            <h2>🔁 Tekrar Zamanı</h2>
+            <span class="progress-text" id="reviewCountText">0 Ders</span>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+
         <div class="sidebar-divider"></div>
 
         <div class="sidebar-section">
@@ -171,10 +179,19 @@
 
         <div class="sidebar-footer">
           <div class="ota-footer-row">
-            <span class="version-pill" id="appVersionPill">v1.7.1</span>
+            <span class="version-pill" id="appVersionPill">v1.8.1</span>
             <button class="btn btn-xs btn-secondary" id="checkUpdateBtn" type="button" title="GitHub üzerinden yeni ders ve güncellemeleri kontrol et">
               🔄 Güncelle
             </button>
+          </div>
+          <div class="backup-footer-row">
+            <button class="btn btn-xs btn-ghost" id="exportProgressBtn" type="button" title="İlerlemeyi JSON dosyası olarak indir">
+              📤 Dışa Aktar
+            </button>
+            <button class="btn btn-xs btn-ghost" id="importProgressBtn" type="button" title="JSON yedeğinden ilerlemeyi geri yükle">
+              📥 İçe Aktar
+            </button>
+            <input type="file" id="importProgressFile" accept=".json,application/json" class="hidden" />
           </div>
           <button class="btn-link-danger" id="resetProgressBtn" type="button">
             İlerlemeyi Sıfırla
@@ -574,6 +591,20 @@
           </div>
         </div>
 
+        <div class="quick-tokens-bar" id="quickTokensBar" aria-label="Hızlı Python tuşları">
+          <button class="token-chip" data-token="print()" type="button">print()</button>
+          <button class="token-chip" data-token=" = " type="button">=</button>
+          <button class="token-chip" data-token='""' type="button">""</button>
+          <button class="token-chip" data-token="()" type="button">()</button>
+          <button class="token-chip" data-token=":" type="button">:</button>
+          <button class="token-chip" data-token="    " type="button">Tab</button>
+          <button class="token-chip" data-token="if " type="button">if</button>
+          <button class="token-chip" data-token="for " type="button">for</button>
+          <button class="token-chip" data-token="def " type="button">def</button>
+          <button class="token-chip" data-token="return " type="button">return</button>
+          <button class="token-chip" data-token="# " type="button">#</button>
+        </div>
+
         <div class="stdin-bar">
           <details id="stdinDetails">
             <summary>⌨️ Girdi (<code>input()</code> değerleri — her satır bir girdi)</summary>
@@ -589,6 +620,9 @@
         <div class="editor-actions">
           <button class="btn btn-secondary" id="runCodeBtn" type="button">
             ▶ Çalıştır
+          </button>
+          <button class="btn btn-ghost" id="traceCodeBtn" type="button" title="Kodu satır satır çalıştır ve değişken değerlerini izle">
+            👣 Adım Adım İzle
           </button>
           <button class="btn btn-primary" id="checkTaskBtn" type="button">
             ✓ Görevi Kontrol Et
@@ -609,6 +643,26 @@
         </div>
       </section>
     </div>
+
+    <!-- Mobil Alt Gezinme Çubuğu -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobil alt menü">
+      <button class="bottom-nav-btn active" data-mobile-tab="learn" type="button">
+        <span class="bottom-nav-icon">🐍</span>
+        <span class="bottom-nav-label">Dersler</span>
+      </button>
+      <button class="bottom-nav-btn" data-mobile-tab="code" type="button">
+        <span class="bottom-nav-icon">💻</span>
+        <span class="bottom-nav-label">Kodla</span>
+      </button>
+      <button class="bottom-nav-btn" data-mobile-tab="games" type="button">
+        <span class="bottom-nav-icon">⚔️</span>
+        <span class="bottom-nav-label">Oyunlar</span>
+      </button>
+      <button class="bottom-nav-btn" data-mobile-tab="profile" type="button">
+        <span class="bottom-nav-icon">👤</span>
+        <span class="bottom-nav-label">Profil</span>
+      </button>
+    </nav>
   </div>
 
   <!-- Rozetler Modalı -->
@@ -646,7 +700,7 @@
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/syntax.js?v=171"></script>
-  <script src="/app.js?v=171"></script>
+  <script src="/syntax.js?v=181"></script>
+  <script src="/app.js?v=181"></script>
 </body>
 </html>

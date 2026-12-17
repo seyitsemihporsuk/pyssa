@@ -1,7 +1,7 @@
 {
   "uygulama": "Pyss",
-  "surum": "1.7.1",
-  "notlar": "Uygulama açılışında otomatik güncelleme bildirimi eklendi: yeni sürüm geldiğinde üstte tek tıkla güncellenebilen bildirim bandı ve menü rozeti görünür (+ v1.7.0 derinleştirilmiş 20 ders)!",
+  "surum": "1.8.1",
+  "notlar": "Modern mobil arayüz (2 satırlı kompakt üst bar, yatay kaydırılabilir oyun hapları, editör altı hızlı Python tuş çubuğu ve 4 sekmeli alt gezinme menüsü) + P0-P3 güvenlik ve yeni özellikler!",
   "kaynak_url": "https://raw.githubusercontent.com/seyitsemihporsuk/pyssa/main",
   "dosyalar": [
     "data/dersler.json",

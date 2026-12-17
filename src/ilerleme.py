@@ -167,6 +167,7 @@ def varsayilan_ilerleme() -> dict[str, Any]:
         "gunluk_bug_sayisi": 0,
         "gunluk_hiz_en_iyi": 0,
         "tamamlanan_gunluk_gorevler": [],
+        "tekrar_kuyrugu": {},
     }
 
 
@@ -322,6 +323,25 @@ class IlerlemeYoneticisi:
             if seviye >= sinir:
                 unvan = ad
 
+        bugun_str = self.yerel_tarih or datetime.date.today().isoformat()
+        tekrar_kuyrugu = gorunum.get("tekrar_kuyrugu")
+        if not isinstance(tekrar_kuyrugu, dict):
+            tekrar_kuyrugu = {}
+        tekrar_onerileri = []
+        for ders_id, kayit in tekrar_kuyrugu.items():
+            if not isinstance(kayit, dict):
+                continue
+            sonraki = str(kayit.get("sonraki_tarih", ""))
+            if sonraki and sonraki <= bugun_str:
+                tekrar_onerileri.append(
+                    {
+                        "ders_id": ders_id,
+                        "sonraki_tarih": sonraki,
+                        "aralik_gun": int(kayit.get("aralik_gun", 1)),
+                        "hata_sayisi": int(kayit.get("hata_sayisi", 0)),
+                    }
+                )
+
         return {
             **gorunum,
             "seviye": seviye,
@@ -332,8 +352,42 @@ class IlerlemeYoneticisi:
             "toplam_oyun_sayisi": self.toplam_oyun_sayisi,
             "toplam_bug_sayisi": self.toplam_bug_sayisi,
             "gunluk_gorevler": _gunluk_gorev_listesi(gorunum),
+            "tekrar_onerileri": tekrar_onerileri,
             "rozet_katalogu": ROZET_KATALOGU,
         }
+
+    def tekrar_kaydet(self, ders_id: str, basarili_mi: bool) -> dict[str, Any]:
+        """Aralikli tekrar (spaced repetition) kuyrugunu gunceller (1 -> 3 -> 7 -> 14 gun)."""
+        with self._kilit:
+            veri = self.yukle()
+            kuyruk = veri.setdefault("tekrar_kuyrugu", {})
+            if not isinstance(kuyruk, dict):
+                kuyruk = {}
+                veri["tekrar_kuyrugu"] = kuyruk
+            bugun = (
+                datetime.date.fromisoformat(self.yerel_tarih)
+                if self.yerel_tarih
+                else datetime.date.today()
+            )
+            mevcut = kuyruk.get(ders_id) if isinstance(kuyruk.get(ders_id), dict) else {}
+            if basarili_mi:
+                eski_aralik = int(mevcut.get("aralik_gun", 1))
+                adimlar = {1: 3, 3: 7, 7: 14, 14: 30}
+                yeni_aralik = adimlar.get(eski_aralik, 14)
+                kuyruk[ders_id] = {
+                    "aralik_gun": yeni_aralik,
+                    "sonraki_tarih": (bugun + datetime.timedelta(days=yeni_aralik)).isoformat(),
+                    "hata_sayisi": int(mevcut.get("hata_sayisi", 0)),
+                }
+            else:
+                # Basarisiz denemede hemen bugun tekrar listesine dusur
+                kuyruk[ders_id] = {
+                    "aralik_gun": 1,
+                    "sonraki_tarih": bugun.isoformat(),
+                    "hata_sayisi": int(mevcut.get("hata_sayisi", 0)) + 1,
+                }
+            self._kaydet(veri)
+            return self.ozet_olustur(veri)
 
     def hatali_deneme_kaydet(self, hedef_id: str) -> None:
         """Kullanicinin hata ile karsilastigini isaretler ve komboyu sifirlar."""
